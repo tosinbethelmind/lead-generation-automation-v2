@@ -223,6 +223,7 @@ export async function listEnquiries(): Promise<EnquiryRecord[]> {
     if (!error && Array.isArray(data) && data.length > 0) {
       return data.map((r: any) => ({
         id: r.id,
+        tenantId: r.tenant_id || undefined,
         name: r.name,
         whatsapp: r.whatsapp,
         businessName: r.business_name || undefined,
@@ -237,6 +238,10 @@ export async function listEnquiries(): Promise<EnquiryRecord[]> {
         wbraid: r.wbraid || undefined,
         utmCampaign: r.utm_campaign || undefined,
         status: r.status,
+        assignedAgent: r.assigned_agent || undefined,
+        qualificationStatus: r.qualification_status || undefined,
+        lostReason: r.lost_reason || undefined,
+        nextFollowUpAt: r.next_follow_up_at || undefined,
         followUpNotes: r.follow_up_notes || undefined,
         createdAt: r.created_at,
         updatedAt: r.updated_at,

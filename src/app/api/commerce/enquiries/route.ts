@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
   const format = req.nextUrl.searchParams.get('format');
 
   if (format === 'csv') {
-    const header = 'ID,Name,Business,WhatsApp,Email,Service,Package,Budget,PreferredContact,Status,Source,Campaign,CreatedAt\n';
+    const header = 'ID,Name,Business,WhatsApp,Email,Service,Package,Budget,PreferredContact,Status,Qualification,AssignedAgent,LostReason,NextFollowUp,Source,Campaign,CreatedAt\n';
     const rows = enquiries
       .map((e) =>
         [
@@ -46,6 +46,10 @@ export async function GET(req: NextRequest) {
           `"${(e.estimatedBudget || '').replace(/"/g, '""')}"`,
           e.preferredContactMethod || 'WhatsApp',
           e.status,
+          e.qualificationStatus || '',
+          `"${(e.assignedAgent || '').replace(/"/g, '""')}"`,
+          `"${(e.lostReason || '').replace(/"/g, '""')}"`,
+          e.nextFollowUpAt || '',
           e.utmSource || e.source || '',
           e.utmCampaign || '',
           e.createdAt,
@@ -72,13 +76,26 @@ export async function PATCH(req: NextRequest) {
   }
 
   const body = await req.json().catch(() => ({}));
-  const { id, status, followUpNotes } = body;
+  const {
+    id,
+    status,
+    followUpNotes,
+    assignedAgent,
+    qualificationStatus,
+    lostReason,
+    nextFollowUpAt,
+  } = body;
 
   if (!id || !VALID_STATUSES.has(status)) {
     return NextResponse.json({ success: false, error: 'Valid id and status are required' }, { status: 400 });
   }
 
-  const updated = await updateEnquiryStatus(id, status, followUpNotes);
+  const updated = await updateEnquiryStatus(id, status, followUpNotes, {
+    assignedAgent,
+    qualificationStatus,
+    lostReason,
+    nextFollowUpAt,
+  });
   if (!updated) {
     return NextResponse.json({ success: false, error: 'Enquiry not found' }, { status: 404 });
   }

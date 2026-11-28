@@ -20,6 +20,10 @@ import type {
   LeadPipelineStatus,
   PortfolioEntry,
 } from '@/lib/commerce/enquiries';
+import AdminQuotationsPanel from '@/components/commerce/AdminQuotationsPanel';
+import AdminInventoryPanel from '@/components/commerce/AdminInventoryPanel';
+
+type AdminTab = 'overview' | 'crm' | 'quotations' | 'inventory' | 'catalog';
 
 const LEAD_STATUSES: LeadPipelineStatus[] = [
   'NEW',
@@ -46,6 +50,7 @@ export default function AdminCommercePage() {
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
   const [portfolio, setPortfolio] = useState<PortfolioEntry[]>([]);
   const [adminToken, setAdminToken] = useState('');
+  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -240,16 +245,22 @@ export default function AdminCommercePage() {
   const handleUpdateEnquiry = async (
     id: string,
     status: LeadPipelineStatus,
-    followUpNotes?: string
+    followUpNotes?: string,
+    extra?: {
+      assignedAgent?: string;
+      qualificationStatus?: 'new' | 'qualified' | 'unqualified' | 'lost' | 'won';
+      lostReason?: string;
+      nextFollowUpAt?: string;
+    }
   ) => {
     const res = await fetch('/api/commerce/enquiries', {
       method: 'PATCH',
       headers: authHeaders(),
-      body: JSON.stringify({ id, status, followUpNotes }),
+      body: JSON.stringify({ id, status, followUpNotes, ...extra }),
     });
     const data = await res.json();
     if (data?.success) {
-      setStatusMsg(`Enquiry ${id} updated to ${status}`);
+      setStatusMsg(`Enquiry ${id} updated (${status})`);
       loadData();
     } else {
       setStatusMsg(`Error: ${data?.error}`);
@@ -319,7 +330,45 @@ export default function AdminCommercePage() {
         </div>
       )}
 
-      {summary && (
+      {/* Workspace Tabs */}
+      <nav aria-label="Admin workspace tabs" className="flex flex-wrap gap-2 border-b border-slate-800 pb-3 text-xs">
+        {(
+          [
+            { id: 'overview', label: 'Overview & ROAS' },
+            { id: 'crm', label: `Product C: Sales Recovery CRM (${enquiries.length})` },
+            { id: 'quotations', label: 'Product A: Quotations & Balances' },
+            { id: 'inventory', label: 'Product B: Operations & Inventory' },
+            { id: 'catalog', label: `Packages & Portfolio (${products.length})` },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`px-3.5 py-2 rounded-xl font-bold transition ${
+              activeTab === tab.id
+                ? 'bg-[#d4af37] text-slate-950'
+                : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </nav>
+
+      {activeTab === 'quotations' && (
+        <AdminQuotationsPanel
+          adminToken={adminToken}
+          onStatusMsg={setStatusMsg}
+          onOrderCreated={loadData}
+        />
+      )}
+
+      {activeTab === 'inventory' && (
+        <AdminInventoryPanel adminToken={adminToken} onStatusMsg={setStatusMsg} />
+      )}
+
+      {activeTab === 'overview' && summary && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div className="text-xs text-slate-400">Verified Revenue</div>
@@ -348,7 +397,7 @@ export default function AdminCommercePage() {
       )}
 
       {/* Central Advertising, Campaign Source & ROAS Dashboard */}
-      {salesMetrics && (
+      {activeTab === 'overview' && salesMetrics && (
         <section className="space-y-4 p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -478,11 +527,12 @@ export default function AdminCommercePage() {
         </section>
       )}
 
-      {/* Incoming Enquiries & Lead Pipeline */}
+      {/* Incoming Enquiries & Lead Pipeline (Product C CRM) */}
+      {activeTab === 'crm' && (
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-white">
-            Incoming Enquiries &amp; Lead Pipeline ({enquiries.length})
+            Product C — Sales Recovery CRM &amp; Lead Pipeline ({enquiries.length})
           </h2>
           <a
             href="/api/commerce/enquiries?format=csv"
@@ -497,55 +547,134 @@ export default function AdminCommercePage() {
             No enquiries recorded yet.
           </div>
         ) : (
-          <div className="space-y-2">
-            {enquiries.map((enq) => (
+          <div className="space-y-3">
+            {enquiries.map((enq, idx) => (
               <div
                 key={enq.id}
-                className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
+                className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 text-xs"
               >
-                <div className="space-y-1">
-                  <div className="font-bold text-white">
-                    {enq.name} {enq.businessName ? `(${enq.businessName})` : ''} &bull; {enq.whatsapp}
-                    {enq.email ? ` • ${enq.email}` : ''}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="font-bold text-white">
+                      {enq.name} {enq.businessName ? `(${enq.businessName})` : ''} &bull; {enq.whatsapp}
+                      {enq.email ? ` • ${enq.email}` : ''}
+                    </div>
+                    <div className="text-slate-400">
+                      Service: <strong className="text-[#d4af37]">{enq.selectedService}</strong>
+                      {enq.selectedPackage ? ` — ${enq.selectedPackage}` : ''}
+                      {enq.estimatedBudget ? ` • Budget: ${enq.estimatedBudget}` : ''}
+                      {enq.preferredContactMethod ? ` • Via: ${enq.preferredContactMethod}` : ''}
+                    </div>
+                    {enq.message && <div className="text-slate-300">{enq.message}</div>}
+                    <div className="text-[11px] text-slate-500">
+                      Ref: {enq.id} &bull; Source: {enq.utmSource || enq.source}
+                      {enq.utmCampaign ? ` (${enq.utmCampaign})` : ''} &bull;{' '}
+                      {new Date(enq.createdAt).toLocaleString()}
+                    </div>
                   </div>
-                  <div className="text-slate-400">
-                    Service: <strong className="text-[#d4af37]">{enq.selectedService}</strong>
-                    {enq.selectedPackage ? ` — ${enq.selectedPackage}` : ''}
-                    {enq.estimatedBudget ? ` • Budget: ${enq.estimatedBudget}` : ''}
-                    {enq.preferredContactMethod ? ` • Via: ${enq.preferredContactMethod}` : ''}
-                  </div>
-                  {enq.message && <div className="text-slate-300">{enq.message}</div>}
-                  <div className="text-[11px] text-slate-500">
-                    Ref: {enq.id} &bull; Source: {enq.utmSource || enq.source}
-                    {enq.utmCampaign ? ` (${enq.utmCampaign})` : ''} &bull;{' '}
-                    {new Date(enq.createdAt).toLocaleString()}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <select
+                      value={enq.status}
+                      onChange={(e) =>
+                        handleUpdateEnquiry(enq.id, e.target.value as LeadPipelineStatus, enq.followUpNotes, {
+                          assignedAgent: enq.assignedAgent,
+                          qualificationStatus: enq.qualificationStatus,
+                          lostReason: enq.lostReason,
+                          nextFollowUpAt: enq.nextFollowUpAt,
+                        })
+                      }
+                      className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                    >
+                      {!LEAD_STATUSES.includes(enq.status) && (
+                        <option value={enq.status}>{enq.status}</option>
+                      )}
+                      {LEAD_STATUSES.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+
+                {/* CRM Qualification, Agent Assignment, Follow-Up & Lost Reason */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-2 border-t border-slate-800/80">
                   <select
-                    value={enq.status}
-                    onChange={(e) =>
-                      handleUpdateEnquiry(enq.id, e.target.value as LeadPipelineStatus, enq.followUpNotes)
-                    }
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                    value={enq.qualificationStatus || 'new'}
+                    onChange={(e) => {
+                      const next = [...enquiries];
+                      next[idx] = { ...enq, qualificationStatus: e.target.value as any };
+                      setEnquiries(next);
+                    }}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white"
                   >
-                    {!LEAD_STATUSES.includes(enq.status) && (
-                      <option value={enq.status}>{enq.status}</option>
-                    )}
-                    {LEAD_STATUSES.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
+                    <option value="new">Qual: New</option>
+                    <option value="qualified">Qual: Qualified</option>
+                    <option value="unqualified">Qual: Unqualified</option>
+                    <option value="won">Qual: Won</option>
+                    <option value="lost">Qual: Lost</option>
                   </select>
+                  <input
+                    placeholder="Assigned Agent"
+                    value={enq.assignedAgent || ''}
+                    onChange={(e) => {
+                      const next = [...enquiries];
+                      next[idx] = { ...enq, assignedAgent: e.target.value };
+                      setEnquiries(next);
+                    }}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white"
+                  />
+                  <input
+                    type="date"
+                    title="Next Follow-Up Date"
+                    value={enq.nextFollowUpAt ? enq.nextFollowUpAt.slice(0, 10) : ''}
+                    onChange={(e) => {
+                      const next = [...enquiries];
+                      next[idx] = { ...enq, nextFollowUpAt: e.target.value };
+                      setEnquiries(next);
+                    }}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white"
+                  />
+                  <input
+                    placeholder={enq.status === 'LOST' ? 'Lost reason *' : 'Follow-up notes / Lost reason'}
+                    value={enq.status === 'LOST' ? (enq.lostReason || '') : (enq.followUpNotes || '')}
+                    onChange={(e) => {
+                      const next = [...enquiries];
+                      if (enq.status === 'LOST') {
+                        next[idx] = { ...enq, lostReason: e.target.value };
+                      } else {
+                        next[idx] = { ...enq, followUpNotes: e.target.value };
+                      }
+                      setEnquiries(next);
+                    }}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleUpdateEnquiry(enq.id, enq.status, enq.followUpNotes, {
+                        assignedAgent: enq.assignedAgent,
+                        qualificationStatus: enq.qualificationStatus,
+                        lostReason: enq.lostReason,
+                        nextFollowUpAt: enq.nextFollowUpAt,
+                      })
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#d4af37] font-bold inline-flex items-center justify-center gap-1"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Save CRM</span>
+                  </button>
                 </div>
               </div>
             ))}
           </div>
         )}
       </section>
+      )}
 
       {/* Flexible Pricing Management: Add & Edit Packages */}
+      {activeTab === 'catalog' && (
+      <>
       <section className="space-y-5">
         <div>
           <h2 className="text-lg font-bold text-white">
@@ -852,9 +981,11 @@ export default function AdminCommercePage() {
           </button>
         </form>
       </section>
+      </>
+      )}
 
       {/* Recent Orders & Manual Verification Queue */}
-      {summary?.recentOrders?.length > 0 && (
+      {activeTab === 'overview' && summary?.recentOrders?.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-lg font-bold text-white">
             Recent Orders &amp; Manual Verification Queue
