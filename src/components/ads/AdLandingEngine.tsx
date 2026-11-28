@@ -75,8 +75,9 @@ export default function AdLandingEngine({ spec }: { spec: AdCampaignSpec }) {
     const attr = captureAdAttribution();
     if (!attr.ab_variant) {
       try {
-        const nextAttr = { ...attr, ab_variant: `${detectedChannel}_${variant}` };
-        sessionStorage.setItem('bma_ads_attribution_v1', JSON.stringify(nextAttr));
+        const nextAttr = JSON.stringify({ ...attr, ab_variant: `${detectedChannel}_${variant}` });
+        sessionStorage.setItem('bma_ads_attribution_v1', nextAttr);
+        localStorage.setItem('bma_ads_attribution_v1', nextAttr);
       } catch {}
     }
 

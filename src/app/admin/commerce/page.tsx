@@ -504,6 +504,38 @@ export default function AdminCommercePage() {
               </div>
             )}
 
+            {Array.isArray(salesMetrics.abVariantBreakdown) && salesMetrics.abVariantBreakdown.length > 0 && (
+              <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 text-xs">
+                <div className="px-3 py-2 border-b border-slate-800 font-bold text-[#d4af37]">
+                  A/B Test Variant Performance (Live Split Telemetry)
+                </div>
+                <table className="w-full text-left">
+                  <thead className="bg-slate-900/90 text-slate-400">
+                    <tr>
+                      <th className="p-2.5">Variant</th>
+                      <th className="p-2.5">Visitors</th>
+                      <th className="p-2.5">WhatsApp Clicks</th>
+                      <th className="p-2.5">Form Leads</th>
+                      <th className="p-2.5">Purchases</th>
+                      <th className="p-2.5">Lead Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800 text-slate-200">
+                    {salesMetrics.abVariantBreakdown.map((v: any) => (
+                      <tr key={v.variant}>
+                        <td className="p-2.5 font-bold text-white">{v.variant}</td>
+                        <td className="p-2.5">{v.visitors}</td>
+                        <td className="p-2.5 text-emerald-400">{v.whatsappClicks}</td>
+                        <td className="p-2.5">{v.leads}</td>
+                        <td className="p-2.5 text-[#d4af37] font-bold">{v.purchases}</td>
+                        <td className="p-2.5">{v.leadRatePct}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
           <form onSubmit={handleSaveAdSpend} className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             <input
               type="text"

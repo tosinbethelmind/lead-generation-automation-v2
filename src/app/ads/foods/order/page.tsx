@@ -27,6 +27,7 @@ export default function AdsFoodsOrderPage() {
         initialProducts={publicStore.products}
         initialProteins={publicStore.proteins}
         initialSettings={publicStore.settings}
+        hideHero
       />
     </div>
   );

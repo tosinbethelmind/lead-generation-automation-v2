@@ -194,6 +194,23 @@ export async function getSalesDashboardMetrics(filters?: {
     };
   });
 
+  const abVariants = Array.from(new Set(filteredEvents.map((e) => e.abVariant || 'control'))).filter(Boolean);
+  const abVariantBreakdown = abVariants.map((variant) => {
+    const vEvents = filteredEvents.filter((e) => (e.abVariant || 'control') === variant);
+    const vVisitors = vEvents.filter((e) => e.eventName === 'page_view').length;
+    const vWhatsapp = vEvents.filter((e) => e.eventName === 'click_whatsapp').length;
+    const vLeads = vEvents.filter((e) => e.eventName === 'generate_lead').length;
+    const vPurchases = vEvents.filter((e) => e.eventName === 'purchase').length;
+    return {
+      variant,
+      visitors: vVisitors,
+      whatsappClicks: vWhatsapp,
+      leads: vLeads,
+      purchases: vPurchases,
+      leadRatePct: vVisitors > 0 ? Number(((vLeads / vVisitors) * 100).toFixed(1)) : 0,
+    };
+  });
+
   return {
     visitors: filteredEvents.filter((e) => e.eventName === 'page_view').length,
     whatsappEnquiries: filteredEvents.filter((e) => e.eventName === 'click_whatsapp').length,
@@ -207,6 +224,7 @@ export async function getSalesDashboardMetrics(filters?: {
     roas,
     campaigns,
     campaignBreakdown,
+    abVariantBreakdown,
     adSpendRecords: state.adSpend,
   };
 }
