@@ -44,8 +44,8 @@ declare global {
 }
 
 export function resolveDivisionFromPath(pathname: string = ''): BusinessDivisionKey {
-  if (pathname.startsWith('/foods')) return 'bethelmind_foods';
-  if (pathname.startsWith('/academic-research')) return 'academic_research';
+  if (pathname.startsWith('/foods') || pathname.startsWith('/ads/foods')) return 'bethelmind_foods';
+  if (pathname.startsWith('/academic-research') || pathname.startsWith('/ads/academic')) return 'academic_research';
   return 'business_solutions';
 }
 
@@ -203,19 +203,25 @@ export function trackConversionEvent(
     }
   }
 
-  // 3. Meta Pixel (never record WhatsApp click as Purchase)
+  const eventId =
+    options?.dedupeKey || params.transaction_id || `${eventName}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+  // 3. Meta Pixel (never record WhatsApp click as Purchase; share eventID with CAPI for deduplication)
   if (typeof window.fbq === 'function') {
-    if (eventName === 'page_view') window.fbq('track', 'PageView');
+    const metaOpt = { eventID: eventId };
+    if (eventName === 'page_view') window.fbq('track', 'PageView', {}, metaOpt);
     else if (eventName === 'view_service' || eventName === 'view_package') {
-      window.fbq('track', 'ViewContent', { content_category: division, value: params.value || 0, currency: 'NGN' });
+      window.fbq('track', 'ViewContent', { content_category: division, value: params.value || 0, currency: 'NGN' }, metaOpt);
     } else if (eventName === 'click_whatsapp') {
-      window.fbq('track', 'Contact', { content_category: division });
+      window.fbq('track', 'Contact', { content_category: division }, metaOpt);
+    } else if (eventName === 'book_consultation') {
+      window.fbq('track', 'Schedule', { content_category: division, value: params.value || 0, currency: 'NGN' }, metaOpt);
     } else if (eventName === 'generate_lead') {
-      window.fbq('track', 'Lead', { content_category: division, value: params.value || 0, currency: 'NGN' });
+      window.fbq('track', 'Lead', { content_category: division, value: params.value || 0, currency: 'NGN' }, metaOpt);
     } else if (eventName === 'begin_checkout') {
-      window.fbq('track', 'InitiateCheckout', { content_category: division, value: params.value || 0, currency: 'NGN' });
+      window.fbq('track', 'InitiateCheckout', { content_category: division, value: params.value || 0, currency: 'NGN' }, metaOpt);
     } else if (eventName === 'purchase') {
-      window.fbq('track', 'Purchase', { content_category: division, value: params.value || 0, currency: 'NGN' });
+      window.fbq('track', 'Purchase', { content_category: division, value: params.value || 0, currency: 'NGN' }, metaOpt);
     }
   }
 
@@ -247,7 +253,7 @@ export function trackConversionEvent(
         keepalive: true,
         body: JSON.stringify({
           eventName,
-          eventId: options?.dedupeKey || params.transaction_id || `${eventName}_${Date.now()}`,
+          eventId,
           businessDivision: division,
           valueNgn: Number(params.value || 0),
           email: options?.userData?.email,
