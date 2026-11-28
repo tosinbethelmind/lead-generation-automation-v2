@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   if (!admin) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
 
   const tenantId = request.nextUrl.searchParams.get('tenantId') || 'bethelmind_internal';
-  const snapshot = getTenantInventorySnapshot(tenantId);
+  const snapshot = await getTenantInventorySnapshot(tenantId);
   return NextResponse.json({ success: true, ...snapshot });
 }
 
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
       if (!body.name || !body.phone) {
         return NextResponse.json({ success: false, error: 'Supplier name and phone required.' }, { status: 400 });
       }
-      const supplier = addTenantSupplier({
+      const supplier = await addTenantSupplier({
         tenantId,
         name: String(body.name),
         phone: String(body.phone),
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
           { status: 400 }
         );
       }
-      const result = recordStockMovement({
+      const result = await recordStockMovement({
         tenantId,
         itemId: String(body.itemId),
         movementType: body.movementType,
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'sku and name are required.' }, { status: 400 });
     }
 
-    const item = upsertInventoryItem({
+    const item = await upsertInventoryItem({
       tenantId,
       id: body.id ? String(body.id) : undefined,
       branchId: body.branchId ? String(body.branchId) : 'main',

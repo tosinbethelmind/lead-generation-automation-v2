@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   if (!admin) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
 
   const tenantId = request.nextUrl.searchParams.get('tenantId') || undefined;
-  const quotes = listQuotations(tenantId);
+  const quotes = await listQuotations(tenantId);
   const ledger = getLedgerSummary();
 
   const outstandingBalances = ledger.recentOrders
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const quote = createQuotation({
+    const quote = await createQuotation({
       tenantId: body.tenantId,
       customerName: String(body.customerName),
       customerEmail: body.customerEmail ? String(body.customerEmail) : undefined,
