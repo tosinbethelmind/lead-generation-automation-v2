@@ -4,8 +4,37 @@
  * and enforces per-subscription feature gating across all tools.
  */
 
+import fs from 'fs';
+import path from 'path';
 import { NextRequest } from 'next/server';
 import { getSupabaseClient } from './supabaseClient';
+
+const LOCAL_TENANTS_PATH = path.join(process.cwd(), 'local_db', 'tenants_db.json');
+const TMP_TENANTS_PATH = path.join('/tmp', 'tenants_db.json');
+
+function readLocalTenants(): TenantRecord[] {
+  for (const p of [TMP_TENANTS_PATH, LOCAL_TENANTS_PATH]) {
+    try {
+      if (fs.existsSync(p)) {
+        const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {}
+  }
+  return [];
+}
+
+function writeLocalTenants(tenants: TenantRecord[]): void {
+  const payload = JSON.stringify(tenants, null, 2);
+  for (const p of [LOCAL_TENANTS_PATH, TMP_TENANTS_PATH]) {
+    try {
+      const dir = path.dirname(p);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(p, payload, 'utf8');
+      return;
+    } catch {}
+  }
+}
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -115,6 +144,7 @@ export function getTenantTokenFromRequest(req: NextRequest): string | null {
  */
 export async function getTenantByToken(token: string): Promise<TenantRecord | null> {
   if (!token) return null;
+  const localMatch = readLocalTenants().find((t) => t.access_token === token);
   try {
     const supabase = getSupabaseClient();
     const { data, error } = await supabase
@@ -122,11 +152,9 @@ export async function getTenantByToken(token: string): Promise<TenantRecord | nu
       .select('*')
       .eq('access_token', token)
       .single();
-    if (error || !data) return null;
-    return data as TenantRecord;
-  } catch (_) {
-    return null;
-  }
+    if (!error && data) return data as TenantRecord;
+  } catch (_) {}
+  return localMatch || null;
 }
 
 /**
@@ -134,6 +162,7 @@ export async function getTenantByToken(token: string): Promise<TenantRecord | nu
  */
 export async function getTenantById(tenantId: string): Promise<TenantRecord | null> {
   if (!tenantId || tenantId === 'default') return null;
+  const localMatch = readLocalTenants().find((t) => t.id === tenantId);
   try {
     const supabase = getSupabaseClient();
     const { data, error } = await supabase
@@ -141,11 +170,9 @@ export async function getTenantById(tenantId: string): Promise<TenantRecord | nu
       .select('*')
       .eq('id', tenantId)
       .single();
-    if (error || !data) return null;
-    return data as TenantRecord;
-  } catch (_) {
-    return null;
-  }
+    if (!error && data) return data as TenantRecord;
+  } catch (_) {}
+  return localMatch || null;
 }
 
 /**
@@ -253,11 +280,25 @@ export async function createTenant(params: {
     custom_domain: undefined,
   };
 
-  const { data, error } = await supabase.from('tenants').insert(newTenant).select().single();
-  if (error) throw new Error(`[createTenant] Supabase error: ${error.message}`);
+  const localRecord: TenantRecord = {
+    ...newTenant,
+    created_at: now.toISOString(),
+    updated_at: now.toISOString(),
+  };
+
+  let createdRecord: TenantRecord = localRecord;
+  try {
+    const { data, error } = await supabase.from('tenants').insert(newTenant).select().single();
+    if (!error && data) {
+      createdRecord = data as TenantRecord;
+    }
+  } catch {}
+
+  const existingLocal = readLocalTenants().filter((t) => t.id !== createdRecord.id);
+  writeLocalTenants([createdRecord, ...existingLocal]);
 
   console.log(`[TenantContext] ✅ New tenant created: ${tenant_id} (${params.business_name}, ${params.package_tier})`);
-  return data as TenantRecord;
+  return createdRecord;
 }
 
 /**
