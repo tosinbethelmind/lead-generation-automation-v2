@@ -36,7 +36,7 @@ const SPEC: FlagshipProductSpec = {
   ],
   trainingAndSupport: [
     'Hands-on training for warehouse clerks, branch managers, and accountants',
-    'Optional pay-as-you-go support for new branches or SKU imports (₦0 monthly retainer)',
+    '₦0 monthly subscriptions — Year 1 cloud hosting included; optional pay-as-you-go updates or Dedicated Self-Hosted License available',
   ],
   optionalAddOns: [
     { name: 'Additional Branch Workspace', note: 'Configurable per depot or retail outlet' },

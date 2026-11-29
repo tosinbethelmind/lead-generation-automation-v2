@@ -37,7 +37,7 @@ const SPEC: FlagshipProductSpec = {
   trainingAndSupport: [
     'Live remote training session for owner & accounts staff',
     'WhatsApp & email support during business hours (Mon–Sat)',
-    'Monthly maintenance covers webhook monitoring, updates, and backup checks',
+    '₦0 monthly subscriptions — Year 1 cloud hosting included; optional pay-as-you-go updates or Dedicated Self-Hosted License available',
   ],
   optionalAddOns: [
     { name: 'Custom .com Domain & Branded Email', note: 'Quoted based on domain registrar availability' },

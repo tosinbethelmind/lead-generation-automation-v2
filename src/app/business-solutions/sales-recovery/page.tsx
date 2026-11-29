@@ -36,7 +36,7 @@ const SPEC: FlagshipProductSpec = {
   ],
   trainingAndSupport: [
     'Sales team onboarding & follow-up playbook walkthrough',
-    'Monthly monitoring of webhook health, attribution accuracy, and CRM updates',
+    '₦0 monthly subscriptions — Year 1 cloud hosting included; optional pay-as-you-go updates or Dedicated Self-Hosted License available',
   ],
   optionalAddOns: [
     { name: 'Dedicated Conversion Landing Page', note: 'Custom ad-focused landing page for Google/Meta campaigns' },
