@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 const BUSINESS_OFFERS = [
-  { slug: 'revenue-management', label: '1. Revenue & Payments (₦150k)' },
-  { slug: 'inventory-control', label: '2. Inventory Control (₦220k)' },
-  { slug: 'sales-recovery', label: '3. Sales Recovery CRM (₦140k)' },
-  { slug: 'whatsapp-automation', label: '4. WhatsApp AI (₦100k+)' },
+  { slug: 'revenue-management', label: '1. Revenue & Payments (₦185k Once)' },
+  { slug: 'inventory-control', label: '2. Inventory Control (₦265k Once)' },
+  { slug: 'sales-recovery', label: '3. Sales Recovery CRM (₦175k Once)' },
+  { slug: 'whatsapp-automation', label: '4. WhatsApp AI (From ₦135k Once)' },
 ];
 
 export default function AdsBusinessGroupPage() {
