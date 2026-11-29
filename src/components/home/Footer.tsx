@@ -14,11 +14,11 @@ const LEGAL_LINKS = [
 ];
 
 const DIVISION_LINKS = [
-  { label: 'Digital Business Solutions', href: '/business-solutions' },
-  { label: 'Business Automation', href: '/business-automation' },
-  { label: 'Business Intelligence', href: '/business-intelligence' },
-  { label: 'Portfolio & Live Demos', href: '/portfolio' },
+  { label: 'Food (Bethelmind Foods)', href: '/foods' },
+  { label: 'Academic Research', href: '/academic-research' },
+  { label: 'Business Solutions', href: '/business-solutions' },
   { label: 'Commercial Pricing', href: '/pricing' },
+  { label: 'Portfolio & Live Demos', href: '/portfolio' },
   { label: 'Contact & Consultation', href: '/contact' },
 ];
 
@@ -40,7 +40,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-[#8e887e] font-light leading-relaxed max-w-md">
-              Nigerian business growth, digital automation, and intelligence solutions provider — operating across Digital Business Solutions, Business Automation, and Business Intelligence.
+              Consolidated Nigerian solutions hub across three core divisions: Bethelmind Foods, Postgraduate Academic Research, and Digital Business Solutions.
             </p>
             <div className="pt-1 flex flex-wrap items-center gap-3 text-[11px] text-[#c5a880]">
               <span className="inline-flex items-center gap-1.5">

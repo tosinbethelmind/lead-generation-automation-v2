@@ -30,7 +30,7 @@ const SPEC: FlagshipProductSpec = {
   ],
   onboardingSteps: [
     'Business assessment & invoice/tax template review',
-    '60% setup deposit & workspace provisioning',
+    '50% milestone deposit & workspace provisioning',
     'Import active customer list & configure Paystack/Moniepoint settlement details',
     'Staff walkthrough, test transaction verification & go-live',
   ],

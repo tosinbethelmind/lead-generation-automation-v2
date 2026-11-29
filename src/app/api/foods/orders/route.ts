@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isFoodsAdminAuthenticated } from '@/lib/foods-auth';
+import { getFoodsAdminSession } from '@/lib/foods-auth';
 import {
   buildWhatsAppOrderMessage,
   calculateOrderTotals,
@@ -14,12 +14,12 @@ import {
 import { FoodOrder, ORDER_STATUSES, OrderStatus } from '@/lib/foods-types';
 
 export async function GET() {
-  const authed = await isFoodsAdminAuthenticated();
-  if (!authed) {
+  const session = await getFoodsAdminSession();
+  if (!session.authenticated) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const store = readFoodsStore();
-  return NextResponse.json({ orders: store.orders });
+  return NextResponse.json({ orders: store.orders, role: session.role });
 }
 
 export async function POST(req: NextRequest) {
@@ -58,18 +58,19 @@ export async function POST(req: NextRequest) {
     }
     if (selections.length === 0) {
       return NextResponse.json(
-        { error: 'Please select at least one food item before placing your order.' },
+        { error: 'Please select at least one food item (minimum 3 litres per food type).' },
         { status: 400 }
       );
     }
 
     const store = readFoodsStore();
+
     const zones = store.settings.deliveryZones || [];
     const matchedZone = zones.find((z) => z.id === deliveryZoneId && z.enabled);
 
     let resolvedDeliveryFee: number | null = store.settings.deliveryFee;
     let deliveryConfirmed = resolvedDeliveryFee !== null;
-    let deliveryZoneName = matchedZone?.name || 'Custom / Unlisted Location';
+    const deliveryZoneName = matchedZone?.name || 'Custom / Unlisted Location';
 
     if (matchedZone) {
       if (matchedZone.isFreePromo) {
@@ -87,15 +88,12 @@ export async function POST(req: NextRequest) {
       deliveryConfirmed = false;
     }
 
+    // Strict per-product 3-litre minimum validation (NEVER combine across products)
     const calculated = calculateOrderTotals(
       selections,
       store.products,
       store.proteins,
-      resolvedDeliveryFee,
-      {
-        minimumOrderValueNgn: store.settings.minimumOrderValueNgn,
-        minimumSoupLitres: store.settings.minimumSoupLitres,
-      }
+      resolvedDeliveryFee
     );
 
     if (calculated.items.length === 0) {
@@ -105,19 +103,60 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Hard server-side enforcement of ₦50,000 minimum food subtotal (excluding delivery) & 3-litre soup minimum
     if (!calculated.isOrderEligible) {
       return NextResponse.json(
         {
           error: calculated.minimumOrderMessage,
+          validationErrors: calculated.validationErrors,
           code: 'MINIMUM_ORDER_NOT_MET',
-          subtotal: calculated.subtotal,
-          minimumOrderValueNgn: calculated.minimumOrderValueNgn,
-          soupLitresTotal: calculated.soupLitresTotal,
-          minimumSoupLitres: calculated.minimumSoupLitres,
         },
         { status: 400 }
       );
+    }
+
+    // Duplicate-order protection (30-second window for same phone + same item count)
+    const nowMs = Date.now();
+    const recentDup = store.orders.find((o) => {
+      const samePhone = o.customerPhone.replace(/\D/g, '') === phoneDigits;
+      const ageMs = nowMs - new Date(o.createdAt).getTime();
+      return samePhone && ageMs >= 0 && ageMs < 30_000 && o.items.length === selections.length;
+    });
+    if (recentDup) {
+      const whatsappMessage = buildWhatsAppOrderMessage({
+        orderId: recentDup.id,
+        customerName: recentDup.customerName,
+        customerPhone: recentDup.customerPhone,
+        deliveryAddress: recentDup.deliveryAddress,
+        deliveryZoneName: recentDup.deliveryZoneName,
+        deliveryDate: recentDup.deliveryDate,
+        deliveryTime: recentDup.deliveryTime,
+        additionalInstructions: recentDup.additionalInstructions,
+        calculated: {
+          items: recentDup.items,
+          subtotal: recentDup.subtotal,
+          deliveryFee: recentDup.deliveryFee,
+          totalPayable: recentDup.totalPayable,
+          hasUnpricedItems: recentDup.hasUnpricedItems,
+          totalLitres: 0,
+          isOrderEligible: true,
+          validationErrors: [],
+          minimumOrderMessage: '',
+          estimatedCostNgn: recentDup.estimatedCostNgn || 0,
+          estimatedProfitNgn: recentDup.estimatedProfitNgn || 0,
+        },
+        attribution: recentDup.attribution,
+      });
+      const primaryIntl = normalizeNigerianWhatsapp(store.settings.primaryWhatsapp);
+      const secondaryIntl = normalizeNigerianWhatsapp(store.settings.secondaryWhatsapp);
+      const encodedMsg = encodeURIComponent(whatsappMessage);
+      return NextResponse.json({
+        ok: true,
+        deduplicated: true,
+        order: recentDup,
+        whatsappUrl: `https://wa.me/${primaryIntl}?text=${encodedMsg}`,
+        secondaryWhatsappUrl: `https://wa.me/${secondaryIntl}?text=${encodedMsg}`,
+        whatsappMessage,
+      });
     }
 
     const now = new Date();
@@ -178,13 +217,13 @@ export async function POST(req: NextRequest) {
       whatsappMessage,
     });
   } catch {
-    return NextResponse.json({ error: 'Unable to submit order. Please try again.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid order submission' }, { status: 400 });
   }
 }
 
 export async function PATCH(req: NextRequest) {
-  const authed = await isFoodsAdminAuthenticated();
-  if (!authed) {
+  const session = await getFoodsAdminSession();
+  if (!session.authenticated) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -193,66 +232,169 @@ export async function PATCH(req: NextRequest) {
       orderId?: string;
       status?: OrderStatus;
       paymentVerified?: boolean;
+      depositPaidNgn?: number;
+      totalPaidNgn?: number;
+      paymentMethod?: string;
+      paymentReference?: string;
+      actualIngredientCostNgn?: number;
+      actualProductionCostNgn?: number;
       deliveryFee?: number | null;
       deliveryConfirmed?: boolean;
+      adminNotes?: string;
     };
 
     if (!body.orderId) {
-      return NextResponse.json({ error: 'Missing orderId' }, { status: 400 });
+      return NextResponse.json({ error: 'orderId is required' }, { status: 400 });
+    }
+
+    const isFinancialUpdate =
+      typeof body.paymentVerified === 'boolean' ||
+      typeof body.depositPaidNgn === 'number' ||
+      typeof body.totalPaidNgn === 'number' ||
+      typeof body.actualIngredientCostNgn === 'number' ||
+      typeof body.actualProductionCostNgn === 'number' ||
+      body.deliveryFee !== undefined;
+
+    if (session.role === 'kitchen' && isFinancialUpdate) {
+      return NextResponse.json(
+        { error: 'Kitchen staff cannot modify payments or cost figures.' },
+        { status: 403 }
+      );
     }
 
     const store = readFoodsStore();
-    const idx = store.orders.findIndex((o) => o.id === body.orderId);
-    if (idx === -1) {
+    const index = store.orders.findIndex((o) => o.id === body.orderId);
+    if (index === -1) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }
 
-    const existing = store.orders[idx];
+    const current = store.orders[index];
+    const auditEntries: Array<{
+      actorRole?: Exclude<typeof session.role, null>;
+      action: 'order_status_change' | 'payment_verified' | 'cost_recorded';
+      entityName: string;
+      previousValue: string;
+      newValue: string;
+    }> = [];
 
-    if (body.deliveryFee !== undefined) {
-      const nextFee = body.deliveryFee === null ? null : Math.max(0, Number(body.deliveryFee));
-      if (existing.deliveryFee !== nextFee) {
-        appendFoodsAuditEntries([
-          {
-            action: 'order_delivery_change',
-            entityName: `Order ${existing.id}`,
-            previousValue: existing.deliveryFee !== null ? `₦${existing.deliveryFee}` : 'Unconfirmed',
-            newValue: nextFee !== null ? `₦${nextFee}` : 'Unconfirmed',
-          },
-        ]);
-      }
-      existing.deliveryFee = nextFee;
-      existing.deliveryConfirmed = nextFee !== null ? (body.deliveryConfirmed ?? true) : false;
-      existing.totalPayable =
-        existing.subtotal !== null && nextFee !== null ? existing.subtotal + nextFee : null;
-    } else if (typeof body.deliveryConfirmed === 'boolean') {
-      existing.deliveryConfirmed = body.deliveryConfirmed;
+    const nextStatus =
+      body.status && ORDER_STATUSES.includes(body.status) ? body.status : current.status;
+
+    const depositPaidNgn =
+      typeof body.depositPaidNgn === 'number' && !Number.isNaN(body.depositPaidNgn)
+        ? Math.max(0, body.depositPaidNgn)
+        : current.depositPaidNgn;
+
+    const totalPaidNgn =
+      typeof body.totalPaidNgn === 'number' && !Number.isNaN(body.totalPaidNgn)
+        ? Math.max(0, body.totalPaidNgn)
+        : current.totalPaidNgn;
+
+    const paymentVerified =
+      typeof body.paymentVerified === 'boolean'
+        ? body.paymentVerified
+        : current.paymentVerified;
+
+    let resolvedStatus = nextStatus;
+    if (paymentVerified && current.status === 'Awaiting Payment' && !body.status) {
+      resolvedStatus = 'Paid';
+    } else if (
+      typeof body.depositPaidNgn === 'number' &&
+      body.depositPaidNgn > 0 &&
+      !paymentVerified &&
+      !body.status &&
+      (current.status === 'Pending' || current.status === 'Awaiting Payment')
+    ) {
+      resolvedStatus = 'Deposit Paid';
     }
 
-    if (body.status && ORDER_STATUSES.includes(body.status)) {
-      if (body.status === 'Paid' && !existing.deliveryConfirmed) {
-        return NextResponse.json(
-          { error: 'Confirm delivery fee and availability before marking order as Paid.' },
-          { status: 400 }
-        );
-      }
-      existing.status = body.status;
+    const nextDeliveryFee =
+      body.deliveryFee === null
+        ? null
+        : typeof body.deliveryFee === 'number' && !Number.isNaN(body.deliveryFee)
+        ? Math.max(0, body.deliveryFee)
+        : current.deliveryFee;
+
+    const nextTotalPayable =
+      current.subtotal !== null && nextDeliveryFee !== null
+        ? current.subtotal + nextDeliveryFee
+        : current.subtotal;
+
+    const actualIngredientCostNgn =
+      typeof body.actualIngredientCostNgn === 'number' && !Number.isNaN(body.actualIngredientCostNgn)
+        ? Math.max(0, body.actualIngredientCostNgn)
+        : current.actualIngredientCostNgn;
+
+    const actualProductionCostNgn =
+      typeof body.actualProductionCostNgn === 'number' && !Number.isNaN(body.actualProductionCostNgn)
+        ? Math.max(0, body.actualProductionCostNgn)
+        : current.actualProductionCostNgn;
+
+    const totalActualCost =
+      (actualIngredientCostNgn ?? 0) + (actualProductionCostNgn ?? 0);
+    const hasActualCost =
+      actualIngredientCostNgn !== undefined || actualProductionCostNgn !== undefined;
+
+    const revenueBase = current.subtotal ?? current.totalPayable ?? 0;
+    const actualContributionNgn = hasActualCost
+      ? Math.round(revenueBase - totalActualCost)
+      : current.actualContributionNgn;
+
+    if (resolvedStatus !== current.status) {
+      auditEntries.push({
+        actorRole: session.role || 'owner',
+        action: 'order_status_change',
+        entityName: current.id,
+        previousValue: current.status,
+        newValue: resolvedStatus,
+      });
+    }
+    if (paymentVerified !== current.paymentVerified) {
+      auditEntries.push({
+        actorRole: session.role || 'owner',
+        action: 'payment_verified',
+        entityName: current.id,
+        previousValue: String(current.paymentVerified),
+        newValue: String(paymentVerified),
+      });
+    }
+    if (hasActualCost && actualContributionNgn !== current.actualContributionNgn) {
+      auditEntries.push({
+        actorRole: session.role || 'owner',
+        action: 'cost_recorded',
+        entityName: current.id,
+        previousValue: `₦${current.actualContributionNgn ?? 0}`,
+        newValue: `Contribution ₦${actualContributionNgn ?? 0}`,
+      });
     }
 
-    if (typeof body.paymentVerified === 'boolean') {
-      if (body.paymentVerified && !existing.deliveryConfirmed) {
-        return NextResponse.json(
-          { error: 'Cannot verify payment while delivery fee is unconfirmed.' },
-          { status: 400 }
-        );
-      }
-      existing.paymentVerified = body.paymentVerified;
-    }
+    store.orders[index] = {
+      ...current,
+      status: resolvedStatus,
+      paymentVerified,
+      depositPaidNgn,
+      totalPaidNgn,
+      paymentMethod: body.paymentMethod !== undefined ? body.paymentMethod : current.paymentMethod,
+      paymentReference:
+        body.paymentReference !== undefined ? body.paymentReference : current.paymentReference,
+      actualIngredientCostNgn,
+      actualProductionCostNgn,
+      actualContributionNgn,
+      deliveryFee: nextDeliveryFee,
+      deliveryConfirmed:
+        typeof body.deliveryConfirmed === 'boolean'
+          ? body.deliveryConfirmed
+          : nextDeliveryFee !== null,
+      totalPayable: nextTotalPayable,
+      adminNotes: body.adminNotes !== undefined ? body.adminNotes : current.adminNotes,
+      updatedAt: new Date().toISOString(),
+    };
 
-    existing.updatedAt = new Date().toISOString();
     writeFoodsStore(store);
-
-    return NextResponse.json({ ok: true, order: existing });
+    if (auditEntries.length > 0) {
+      appendFoodsAuditEntries(auditEntries);
+    }
+    return NextResponse.json({ ok: true, order: store.orders[index] });
   } catch {
     return NextResponse.json({ error: 'Failed to update order' }, { status: 400 });
   }

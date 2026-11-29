@@ -10,31 +10,11 @@
 
 import React, { use } from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { 
-  ArrowLeft, 
-  Sparkles, 
-  ShieldCheck, 
-  ExternalLink, 
-  Maximize2, 
-  CheckCircle2, 
-  Lock, 
-  Share2, 
+import {
+  ArrowLeft,
+  ShieldCheck,
+  CheckCircle2,
   MessageCircle,
-  Zap,
-  ShoppingBag,
-  Download,
-  Building,
-  Home,
-  Sun,
-  Car,
-  Scissors,
-  Utensils,
-  GraduationCap,
-  Activity,
-  Truck,
-  Scale,
-  Hotel
 } from 'lucide-react';
 import { SectorToolsWidget, SectorToolTab } from '@/components/SectorToolsWidget';
 import { RecruitmentEngineWidget } from '@/components/RecruitmentEngineWidget';
@@ -300,6 +280,27 @@ function getSectorProfile(rawSlug: string): SectorProfile {
     };
   }
 
+  if (/whatsapp-speed-lead|speed-lead|google-visibility/.test(slug)) {
+    return {
+      title: 'Google Visibility + 24/7 WhatsApp AI Closer',
+      category: 'Digital Presence & WhatsApp Commerce',
+      tag: 'Official Mobile Website + WhatsApp AI',
+      summary: 'Your pre-built Official Mobile Website + Google Business Profile (Maps) setup + 24/7 WhatsApp Speed-to-Lead & Catalog Closer that replies in under 3 seconds with prices, photos, and location. ₦80,000 One-Time (₦40,000 Deposit • ₦0 Monthly Fees).',
+      highlightPills: ['Pre-Built Mobile Website', 'Google Maps Visibility', '24/7 WhatsApp AI (< 3s)'],
+      sectorTab: 'retail',
+    };
+  }
+
+  if (/deposit-booking|booking-deposit|no-show|fake-alert/.test(slug)) {
+    return {
+      title: '24/7 Booking + Automated Deposit Lock',
+      category: 'Salons, Clinics & Shortlets',
+      tag: 'Fake-Alert Proof Deposit Calendar',
+      summary: 'A 24/7 mobile booking calendar that only locks slots after Paystack/Moniepoint verifies the booking deposit in real time. Zero no-shows, zero fake bank transfer screenshots. ₦80,000 One-Time (₦40,000 Deposit • ₦0 Monthly Fees).',
+      highlightPills: ['Verified Deposit Before Lock', 'Zero Fake Transfer Alerts', 'Automated WhatsApp Reminders'],
+      sectorTab: 'beauty',
+    };
+  }
 
   if (/solar|boq|inverter|energy/.test(slug)) {
     return {
@@ -543,30 +544,30 @@ export default function StandaloneToolPage({ params }: ToolPageProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              {/* Option 1: Starter Go-Live */}
+              {/* Option 1: Starter Turnkey */}
               <div className="p-6 rounded-2xl bg-[#070b14] border border-white/[0.08] hover:border-[#d4af37]/40 transition-colors space-y-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#8e887e] font-semibold">Tier 1 &bull; Fast Activation</span>
-                  <h3 className="font-serif text-lg font-normal text-[#f5f3ef]">Starter Go-Live Setup</h3>
+                  <span className="text-[10px] uppercase tracking-wider text-[#8e887e] font-semibold">Tier 1 &bull; ₦0 Monthly Fees Forever</span>
+                  <h3 className="font-serif text-lg font-normal text-[#f5f3ef]">Starter Turnkey Ownership</h3>
                   <div className="pt-1 flex items-baseline gap-2">
-                    <span className="text-2xl font-serif text-[#d4af37]">₦35,000</span>
-                    <span className="text-xs text-[#8e887e]">one-time setup (or ₦25,000/mo)</span>
+                    <span className="text-2xl font-serif text-[#d4af37]">₦40,000</span>
+                    <span className="text-xs text-[#8e887e]">50% milestone deposit (₦80k total)</span>
                   </div>
                 </div>
                 <ul className="space-y-2.5 text-xs text-[#c9c4bc] font-light">
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> Pre-built official mobile website</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> Pre-built official mobile website + Google Maps setup</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> 24/7 AI WhatsApp closer configured with your pricing</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> OPay & Moniepoint transfer verification</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> 48-Hour delivery guarantee</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> 48-Hour delivery • 1 year hosting included</li>
                 </ul>
                 <a
-                  href={`https://wa.me/2348022791227?text=${encodeURIComponent(`Hello Bethelmind Lagos Desk! I want to activate the Starter Setup (₦35,000) for our ${viralTool.category} business. Please connect with our team.`)}`}
+                  href={`https://wa.me/2348022791227?text=${encodeURIComponent(`Hello Bethelmind Lagos Desk! I want to activate the Starter Turnkey Ownership (₦40,000 milestone deposit / ₦80,000 total) for our ${viralTool.category} business. Please connect with our team.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#f5f3ef] border border-white/[0.12] text-xs font-semibold transition-all"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-[#d4af37]" />
-                  <span>Request Starter Activation (₦35k)</span>
+                  <span>Start with ₦40k Deposit (50%)</span>
                 </a>
               </div>
 
@@ -742,30 +743,30 @@ export default function StandaloneToolPage({ params }: ToolPageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-            {/* Option 1: Starter Go-Live */}
+            {/* Option 1: Starter Turnkey */}
             <div className="p-6 rounded-2xl bg-[#070b14] border border-white/[0.08] hover:border-[#d4af37]/40 transition-colors space-y-4">
               <div className="space-y-1">
-                <span className="text-[10px] uppercase tracking-wider text-[#8e887e] font-semibold">Tier 1 &bull; Fast Activation</span>
-                <h3 className="font-serif text-lg font-normal text-[#f5f3ef]">Starter Go-Live Setup</h3>
+                <span className="text-[10px] uppercase tracking-wider text-[#8e887e] font-semibold">Tier 1 &bull; ₦0 Monthly Fees Forever</span>
+                <h3 className="font-serif text-lg font-normal text-[#f5f3ef]">Starter Turnkey Ownership</h3>
                 <div className="pt-1 flex items-baseline gap-2">
-                  <span className="text-2xl font-serif text-[#d4af37]">₦35,000</span>
-                  <span className="text-xs text-[#8e887e]">one-time setup (or ₦25,000/mo)</span>
+                  <span className="text-2xl font-serif text-[#d4af37]">₦40,000</span>
+                  <span className="text-xs text-[#8e887e]">50% milestone deposit (₦80k total)</span>
                 </div>
               </div>
               <ul className="space-y-2.5 text-xs text-[#c9c4bc] font-light">
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> Pre-built official mobile website</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> Pre-built official mobile website + Google Maps setup</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> 24/7 AI WhatsApp closer configured with your pricing</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> OPay & Moniepoint transfer verification</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> 48-Hour delivery guarantee</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" /> 48-Hour delivery • 1 year hosting included</li>
               </ul>
               <a
-                href={`https://wa.me/2348022791227?text=${encodeURIComponent(`Hello Bethelmind Lagos Desk! I want to activate the Starter Setup (₦35,000) for our ${profile.category} business. Please connect with our team.`)}`}
+                href={`https://wa.me/2348022791227?text=${encodeURIComponent(`Hello Bethelmind Lagos Desk! I want to activate the Starter Turnkey Ownership (₦40,000 milestone deposit / ₦80,000 total) for our ${profile.category} business. Please connect with our team.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#f5f3ef] border border-white/[0.12] text-xs font-semibold transition-all"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-[#d4af37]" />
-                <span>Request Starter Activation (₦35k)</span>
+                <span>Start with ₦40k Deposit (50%)</span>
               </a>
             </div>
 

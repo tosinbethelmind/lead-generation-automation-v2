@@ -1,10 +1,15 @@
-export type FoodCategory = 'rice' | 'soup' | 'small_chops' | 'bundle';
+export type FoodCategory = 'soup' | 'rice' | 'bundle';
 
-export type FoodUnitType = 'litre' | 'serving' | 'pack' | 'portion' | 'tray';
+export type FoodUnitType = 'litre' | 'pack';
+
+export type FoodsAdminRole = 'owner' | 'manager' | 'kitchen';
+
+export type ProteinTier = 'standard' | 'premium';
 
 export type OrderStatus =
   | 'Pending'
   | 'Awaiting Payment'
+  | 'Deposit Paid'
   | 'Paid'
   | 'Preparing'
   | 'Ready'
@@ -19,6 +24,7 @@ export type OrderStatus =
 export const ORDER_STATUSES: OrderStatus[] = [
   'Pending',
   'Awaiting Payment',
+  'Deposit Paid',
   'Paid',
   'Preparing',
   'Ready',
@@ -34,6 +40,12 @@ export interface ProductCostBreakdown {
   prepCost: number;
 }
 
+export interface BundleComponent {
+  productId: string;
+  productName: string;
+  litres: number;
+}
+
 export interface FoodProduct {
   id: string;
   name: string;
@@ -43,9 +55,19 @@ export interface FoodProduct {
   unitType: FoodUnitType;
   pricePerUnit: number | null;
   promoPrice?: number | null;
+  /** Enforced minimum litres (at least 3 for all litre-based products) */
   minQuantity: number;
-  enabled: boolean;
+  /** Available litre increments, e.g. [3, 4, 5, 6, 7, 8, 9, 10] */
+  litreIncrements?: number[];
+  /** Standard vs Premium protein configuration */
   supportsProteins: boolean;
+  standardProteinDesc?: string;
+  premiumProteinDesc?: string;
+  premiumProteinPrice?: number;
+  /** For family packages: each component must independently meet >= 3L */
+  bundleComponents?: BundleComponent[];
+  packageContents?: string[];
+  enabled: boolean;
   /** Internal only — stripped before sending to public storefront */
   costBreakdown?: ProductCostBreakdown;
 }
@@ -72,6 +94,7 @@ export interface TrackingConfig {
   ga4MeasurementId: string;
   googleAdsId: string;
   googleAdsConversionLabel: string;
+  metaPixelId?: string;
 }
 
 export interface GenuineTestimonial {
@@ -80,6 +103,27 @@ export interface GenuineTestimonial {
   location: string;
   quote: string;
   date: string;
+  photoUrl?: string;
+  permissionGranted?: boolean;
+  verifiedOrderId?: string;
+}
+
+export interface CateringEnquiry {
+  id: string;
+  createdAt: string;
+  status: 'New' | 'Quoted' | 'Confirmed' | 'Completed' | 'Cancelled';
+  customerName: string;
+  customerPhone: string;
+  eventType: string;
+  eventDate: string;
+  guestCount: number;
+  location: string;
+  preferredDishes: string;
+  includeSmallChops: boolean;
+  smallChopsNotes?: string;
+  budgetRange?: string;
+  additionalNotes?: string;
+  adminNotes?: string;
 }
 
 export interface FoodsSettings {
@@ -106,8 +150,12 @@ export interface OrderItemInput {
   category: FoodCategory;
   unitType: FoodUnitType;
   quantity: number;
+  proteinTier: ProteinTier;
+  proteinSummary: string;
+  proteinUpgradeNgn: number;
   unitPrice: number | null;
   lineTotal: number | null;
+  /** Legacy compatibility */
   proteins: Array<{
     id: string;
     name: string;
@@ -131,6 +179,13 @@ export interface FoodOrder {
   updatedAt: string;
   status: OrderStatus;
   paymentVerified: boolean;
+  depositPaidNgn?: number;
+  totalPaidNgn?: number;
+  paymentMethod?: string;
+  paymentReference?: string;
+  actualIngredientCostNgn?: number;
+  actualProductionCostNgn?: number;
+  actualContributionNgn?: number;
   customerName: string;
   customerPhone: string;
   deliveryAddress: string;
@@ -147,14 +202,23 @@ export interface FoodOrder {
   hasUnpricedItems: boolean;
   estimatedCostNgn?: number;
   estimatedProfitNgn?: number;
-  attribution: AttributionData;
+  attribution?: AttributionData;
   whatsappOpened: boolean;
+  adminNotes?: string;
 }
 
 export interface FoodsAuditEntry {
   id: string;
   timestamp: string;
-  action: 'product_price_change' | 'protein_price_change' | 'delivery_zone_change' | 'order_delivery_change';
+  actorRole?: FoodsAdminRole;
+  action:
+    | 'product_price_change'
+    | 'protein_price_change'
+    | 'delivery_zone_change'
+    | 'order_status_change'
+    | 'payment_verified'
+    | 'cost_recorded'
+    | 'catering_status_change';
   entityName: string;
   previousValue: string;
   newValue: string;
@@ -165,5 +229,6 @@ export interface FoodsStoreData {
   proteins: ProteinOption[];
   settings: FoodsSettings;
   orders: FoodOrder[];
+  cateringEnquiries?: CateringEnquiry[];
   auditLog?: FoodsAuditEntry[];
 }

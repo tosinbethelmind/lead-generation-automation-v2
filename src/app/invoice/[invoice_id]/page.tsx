@@ -51,7 +51,7 @@ export default async function CommercialInvoicePage({
                 🇳🇬 Official Commercial Proforma Invoice & SLA
               </div>
               <h1 className="text-2xl md:text-3xl font-extrabold text-white print:text-black">
-                Bethelmind Analytics &amp; Digital Solutions
+                Bethelmind Digital Solutions
               </h1>
               <p className="text-xs text-slate-300 mt-1 print:text-slate-600">
                 CAC Certified Enterprise (Reg: 9912717) · Nigerian Digital Growth, Automation &amp; Intelligence Desk

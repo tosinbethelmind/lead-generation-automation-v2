@@ -16,7 +16,7 @@ const CONFIG: DivisionConfig = {
   solutions: [
     'Built on the official WhatsApp Business Cloud API / authorised routing with opt-in, opt-out, and message audit records.',
     'Automated FAQs, product/service catalogues, booking workflows, order capture, and Paystack payment links.',
-    'Human approval gates for sensitive financial or customer-facing actions, plus monthly maintenance & monitoring.',
+    'Human approval gates for sensitive financial or customer-facing actions, built as a one-time setup with ₦0 monthly retainers.',
   ],
   demoTitle: 'How Our Automation Workflow Operates',
   demoDescription:
@@ -30,8 +30,8 @@ const CONFIG: DivisionConfig = {
   demoCtaHref: '/pricing',
   faqs: [
     {
-      q: 'Why is monthly maintenance (₦20,000–₦50,000) required?',
-      a: 'Monthly maintenance covers API monitoring, template updates, workflow adjustments, renewal notifications, and reliable uptime support.',
+      q: 'Are there any forced monthly retainers or subscriptions?',
+      a: 'No. You pay a one-time setup fee with ₦0 monthly retainers to Bethelmind Digital Solutions. If you ever need future workflow changes, you can request optional pay-as-you-go updates anytime.',
     },
     {
       q: 'Do you use compliant WhatsApp infrastructure?',
@@ -43,7 +43,7 @@ const CONFIG: DivisionConfig = {
     },
     {
       q: 'What is the onboarding process?',
-      a: 'Enquiry → Business assessment → Package selection → 60% deposit → Workflow setup & testing → Client approval → Activation.',
+      a: 'Enquiry → Business assessment → Package selection → 50% milestone deposit → Workflow setup & testing → Live approval on your phone → Final 50% balance.',
     },
   ],
 };

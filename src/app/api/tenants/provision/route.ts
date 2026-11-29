@@ -100,14 +100,15 @@ export async function POST(req: NextRequest) {
 
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.bethelmindanalytics.com';
     const portalUrl = `${baseUrl}/portal/${tenant.id}`;
-    const dashboardUrl = `${baseUrl}/admin`;
+    const magicPortalUrl = `${portalUrl}?token=${encodeURIComponent(tenant.access_token)}`;
+    const dashboardUrl = portalUrl;
 
     // Send onboarding credentials via email if configured
     try {
       const { sendNotificationEmail } = await import('@/lib/email');
       const tierDetails = NIGERIAN_MARKET_TIERS.find(t => t.id === package_tier);
       const subject = `🚀 Welcome to Bethelmind Digital Solutions! Your ${tierDetails?.name || package_tier} is Ready`;
-      const emailBody = `Welcome, ${owner_name || business_name}!\n\nYour ${tierDetails?.badge || package_tier.toUpperCase()} is fully provisioned.\n\nPortal URL: ${portalUrl}\nAccess Token: ${tenant.access_token}\n\nKeep this token private as it grants access to your workspace.`;
+      const emailBody = `Welcome, ${owner_name || business_name}!\n\nYour ${tierDetails?.badge || package_tier.toUpperCase()} is fully provisioned.\n\n1-Click Workspace Login: ${magicPortalUrl}\nPortal URL: ${portalUrl}\nAccess Token: ${tenant.access_token}\n\nKeep this token private as it grants access to your workspace.`;
       await sendNotificationEmail(owner_email, subject, emailBody);
 
     } catch (emailErr: any) {
@@ -123,6 +124,7 @@ export async function POST(req: NextRequest) {
       package_tier: tenant.package_tier,
       plan_type: tenant.plan_type,
       portal_url: portalUrl,
+      magic_portal_url: magicPortalUrl,
       dashboard_url: dashboardUrl,
       features: tenant.features_enabled,
       expiry: tenant.subscription_expiry_iso,

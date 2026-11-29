@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     description:
       'From websites and WhatsApp automation to business analytics and lead generation, Bethelmind helps Nigerian businesses attract customers, improve operations and increase sales.',
     url: 'https://www.bethelmindanalytics.com/business-solutions',
-    siteName: 'Bethelmind Analytics & Digital Solutions',
+    siteName: 'Bethelmind Digital Solutions',
     locale: 'en_NG',
     type: 'website',
   },

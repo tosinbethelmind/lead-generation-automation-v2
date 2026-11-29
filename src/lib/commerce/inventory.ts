@@ -113,7 +113,7 @@ export async function getTenantInventorySnapshot(tenantId: string) {
         .limit(200),
     ]);
 
-    if (!iRes.error && Array.isArray(iRes.data)) {
+    if (!iRes.error && Array.isArray(iRes.data) && iRes.data.length > 0) {
       loadedFromCloud = true;
       branches = (bRes.data || []).map((b: any) => ({
         id: b.id,

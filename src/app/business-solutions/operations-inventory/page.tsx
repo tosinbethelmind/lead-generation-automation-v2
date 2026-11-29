@@ -30,13 +30,13 @@ const SPEC: FlagshipProductSpec = {
   ],
   onboardingSteps: [
     'Operations & branch structure assessment',
-    '60% setup deposit & SKU/unit template preparation',
+    '50% milestone deposit & SKU/unit template preparation',
     'Opening stock & supplier import + role permissions setup (owner, manager, clerk, accountant)',
     'Staff practical training & daily report handover',
   ],
   trainingAndSupport: [
     'Hands-on training for warehouse clerks, branch managers, and accountants',
-    'Ongoing monthly support for new branches, SKU imports, and system uptime',
+    'Optional pay-as-you-go support for new branches or SKU imports (₦0 monthly retainer)',
   ],
   optionalAddOns: [
     { name: 'Additional Branch Workspace', note: 'Configurable per depot or retail outlet' },

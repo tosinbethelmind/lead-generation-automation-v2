@@ -130,6 +130,7 @@ export function validateNigerianPhone(raw: string): { valid: boolean; normalized
 }
 
 export async function createEnquiry(input: {
+  tenantId?: string;
   name: string;
   whatsapp: string;
   businessName?: string;
@@ -152,6 +153,7 @@ export async function createEnquiry(input: {
   const now = new Date().toISOString();
   const record: EnquiryRecord = {
     id: `ENQ-${Date.now().toString().slice(-6)}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
+    tenantId: input.tenantId || undefined,
     name: input.name.trim(),
     whatsapp: input.whatsapp,
     businessName: input.businessName?.trim() || undefined,
@@ -181,6 +183,7 @@ export async function createEnquiry(input: {
     const supabase = getSupabaseClient();
     await (supabase.from('enquiries') as any).insert({
       id: record.id,
+      tenant_id: record.tenantId || null,
       name: record.name,
       whatsapp: record.whatsapp,
       business_name: record.businessName || null,
@@ -212,14 +215,18 @@ export async function createEnquiry(input: {
   return record;
 }
 
-export async function listEnquiries(): Promise<EnquiryRecord[]> {
+export async function listEnquiries(tenantId?: string): Promise<EnquiryRecord[]> {
   try {
     const supabase = getSupabaseClient();
-    const { data, error } = await supabase
+    let query = supabase
       .from('enquiries')
       .select('*')
       .order('created_at', { ascending: false })
       .limit(200);
+    if (tenantId) {
+      query = query.eq('tenant_id', tenantId);
+    }
+    const { data, error } = await query;
     if (!error && Array.isArray(data) && data.length > 0) {
       return data.map((r: any) => ({
         id: r.id,
@@ -248,7 +255,8 @@ export async function listEnquiries(): Promise<EnquiryRecord[]> {
       }));
     }
   } catch {}
-  return readJson<EnquiryRecord[]>(ENQUIRIES_PATH, []).slice().reverse();
+  const local = readJson<EnquiryRecord[]>(ENQUIRIES_PATH, []).slice().reverse();
+  return tenantId ? local.filter((e) => e.tenantId === tenantId) : local;
 }
 
 export async function updateEnquiryStatus(

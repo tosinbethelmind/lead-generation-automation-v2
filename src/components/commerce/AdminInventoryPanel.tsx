@@ -27,15 +27,19 @@ interface InventorySnapshotSummary {
 }
 
 interface AdminInventoryPanelProps {
-  adminToken: string;
+  adminToken?: string;
+  tenantToken?: string;
+  lockedTenantId?: string;
   onStatusMsg: (msg: string | null) => void;
 }
 
 export default function AdminInventoryPanel({
-  adminToken,
+  adminToken = '',
+  tenantToken = '',
+  lockedTenantId,
   onStatusMsg,
 }: AdminInventoryPanelProps) {
-  const [tenantId, setTenantId] = useState('bethelmind_internal');
+  const [tenantId, setTenantId] = useState(lockedTenantId || 'bethelmind_internal');
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [suppliers, setSuppliers] = useState<InventorySupplier[]>([]);
   const [movements, setMovements] = useState<StockMovementRecord[]>([]);
@@ -67,16 +71,19 @@ export default function AdminInventoryPanel({
   const authHeaders = (): Record<string, string> => ({
     'Content-Type': 'application/json',
     ...(adminToken ? { Authorization: `Bearer ${adminToken}` } : {}),
+    ...(tenantToken ? { 'x-tenant-token': tenantToken } : {}),
   });
 
   const loadInventory = async () => {
     setLoading(true);
     try {
-      const headers: Record<string, string> = adminToken
-        ? { Authorization: `Bearer ${adminToken}` }
-        : {};
+      const headers: Record<string, string> = {
+        ...(adminToken ? { Authorization: `Bearer ${adminToken}` } : {}),
+        ...(tenantToken ? { 'x-tenant-token': tenantToken } : {}),
+      };
+      const effectiveTenantId = lockedTenantId || tenantId;
       const res = await fetch(
-        `/api/commerce/inventory?tenantId=${encodeURIComponent(tenantId)}`,
+        `/api/commerce/inventory?tenantId=${encodeURIComponent(effectiveTenantId)}`,
         { headers }
       );
       const data = await res.json();
@@ -101,7 +108,7 @@ export default function AdminInventoryPanel({
 
   useEffect(() => {
     loadInventory();
-  }, [adminToken, tenantId]);
+  }, [adminToken, tenantToken, lockedTenantId, tenantId]);
 
   const handleSaveItem = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,12 +207,14 @@ export default function AdminInventoryPanel({
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs">
-          <input
-            value={tenantId}
-            onChange={(e) => setTenantId(e.target.value)}
-            placeholder="Tenant ID"
-            className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white w-44"
-          />
+          {!lockedTenantId && (
+            <input
+              value={tenantId}
+              onChange={(e) => setTenantId(e.target.value)}
+              placeholder="Tenant ID"
+              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white w-44"
+            />
+          )}
           <button
             type="button"
             onClick={loadInventory}

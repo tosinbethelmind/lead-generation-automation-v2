@@ -30,7 +30,7 @@ const SPEC: FlagshipProductSpec = {
   ],
   onboardingSteps: [
     'Lead channel & sales team workflow audit',
-    '60% setup deposit & WhatsApp/form integration setup',
+    '50% milestone deposit & WhatsApp/form integration setup',
     'Qualification stage & agent assignment configuration',
     'Team training on follow-up discipline & lost-lead logging',
   ],

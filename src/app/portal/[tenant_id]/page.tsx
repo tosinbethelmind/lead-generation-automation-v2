@@ -1,32 +1,60 @@
 /**
  * @file src/app/portal/[tenant_id]/page.tsx
- * Client Portal Page — Allows tenant users to log in directly into their isolated workspace
+ * Isolated Multi-Tenant Client Workspace Portal
+ * Exposes all 4 Business Solutions (Revenue & Payments, Inventory Control,
+ * Sales Recovery CRM, and WhatsApp Business Automation) for immediate client use.
  */
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import React, { Suspense, useEffect, useState } from 'react';
+import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Sparkles, Key, ArrowRight, ShieldCheck, AlertCircle, Building2, CheckCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Bot,
+  Boxes,
+  Building2,
+  CheckCircle2,
+  FileText,
+  Key,
+  LayoutDashboard,
+  LogOut,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from 'lucide-react';
+import AdminQuotationsPanel from '@/components/commerce/AdminQuotationsPanel';
+import AdminInventoryPanel from '@/components/commerce/AdminInventoryPanel';
+import TenantSalesRecoveryPanel from '@/components/commerce/TenantSalesRecoveryPanel';
+import TenantWhatsAppPanel from '@/components/commerce/TenantWhatsAppPanel';
 
-export default function TenantPortalPage() {
+type PortalTab = 'overview' | 'revenue' | 'inventory' | 'crm' | 'whatsapp';
+
+interface TenantProfile {
+  id: string;
+  business_name: string;
+  package_tier: string;
+  plan_type: string;
+  status: string;
+  is_active: boolean;
+  days_remaining: number;
+  subscription_expiry_iso?: string;
+  site_url?: string;
+}
+
+function TenantPortalContent() {
   const params = useParams();
-  const router = useRouter();
+  const searchParams = useSearchParams();
   const tenantId = (params?.tenant_id as string) || '';
 
   const [accessToken, setAccessToken] = useState('');
+  const [activeToken, setActiveToken] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [tenantData, setTenantData] = useState<any>(null);
-
-  useEffect(() => {
-    // Check if cookie already holds token
-    const tokenCookie = document.cookie.split(';').find(c => c.trim().startsWith('tenant-token='))?.split('=')[1];
-    if (tokenCookie) {
-      setAccessToken(tokenCookie);
-      verifyAndLogin(tokenCookie);
-    }
-  }, []);
+  const [tenantData, setTenantData] = useState<TenantProfile | null>(null);
+  const [activeTab, setActiveTab] = useState<PortalTab>('overview');
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   const verifyAndLogin = async (token: string) => {
     setLoading(true);
@@ -37,22 +65,45 @@ export default function TenantPortalPage() {
       });
       const data = await res.json();
       if (data.success && data.tenant) {
+        if (!data.tenant.is_active) {
+          setError('This workspace subscription is currently suspended or expired.');
+          return;
+        }
         setTenantData(data.tenant);
-        // Save cookie
-        document.cookie = `tenant-token=${token}; path=/; max-age=2592000`;
-        // Redirect to admin dashboard after brief pause
-        setTimeout(() => {
-          router.push('/admin');
-        }, 1200);
+        setActiveToken(token);
+        document.cookie = `tenant-token=${token}; path=/; max-age=2592000; SameSite=Lax`;
       } else {
-        setError('Invalid access token or subscription expired.');
+        setError(data?.error || 'Invalid access token or subscription expired.');
       }
-    } catch (_) {
+    } catch {
       setError('Connection error. Please try again.');
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const queryToken = (searchParams?.get('token') || '').trim();
+    const tabParam = (searchParams?.get('tab') || '') as PortalTab;
+    if (['overview', 'revenue', 'inventory', 'crm', 'whatsapp'].includes(tabParam)) {
+      setActiveTab(tabParam);
+    }
+
+    if (queryToken) {
+      setAccessToken(queryToken);
+      verifyAndLogin(queryToken);
+      return;
+    }
+
+    const tokenCookie = document.cookie
+      .split(';')
+      .find((c) => c.trim().startsWith('tenant-token='))
+      ?.split('=')[1];
+    if (tokenCookie) {
+      setAccessToken(tokenCookie);
+      verifyAndLogin(tokenCookie);
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,69 +114,268 @@ export default function TenantPortalPage() {
     verifyAndLogin(accessToken.trim());
   };
 
-  return (
-    <div style={{ minHeight: '100vh', background: '#07090e', color: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, fontFamily: "'Inter', sans-serif" }}>
-      <div className="glass-panel" style={{ maxWidth: 440, width: '100%', padding: 36, borderRadius: 24, background: 'rgba(7,9,14,0.9)', border: '1px solid rgba(255,255,255,0.08)' }}>
-        
-        {/* Brand */}
-        <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{ width: 48, height: 48, borderRadius: 14, background: 'linear-gradient(135deg, #06b6d4, #8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
-            <Sparkles style={{ width: 24, height: 24, color: '#fff' }} />
-          </div>
-          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 6px', fontFamily: "'Outfit', sans-serif" }}>Client Portal Access</h1>
-          <p style={{ color: '#64748b', fontSize: '0.82rem', margin: 0 }}>
-            Workspace: <code style={{ color: '#06b6d4' }}>{tenantId || 'Default'}</code>
-          </p>
-        </div>
+  const handleLogout = () => {
+    document.cookie = 'tenant-token=; path=/; max-age=0';
+    setTenantData(null);
+    setActiveToken('');
+    setAccessToken('');
+  };
 
-        {tenantData ? (
-          <div style={{ textAlign: 'center', padding: '20px 0' }}>
-            <CheckCircle style={{ width: 48, height: 48, color: '#10b981', margin: '0 auto 12px' }} />
-            <h3 style={{ color: '#f8fafc', fontWeight: 700, margin: '0 0 4px' }}>Welcome, {tenantData.business_name}!</h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.85rem' }}>Logging you into your workspace dashboard...</p>
+  // ── Login Gate ─────────────────────────────────────────────────────────────
+  if (!tenantData) {
+    return (
+      <div className="min-h-screen bg-[#070b14] text-slate-100 flex items-center justify-center p-5">
+        <div className="max-w-md w-full p-8 rounded-3xl bg-slate-950/90 border border-slate-800 shadow-2xl">
+          <div className="text-center mb-7">
+            <div className="w-12 h-12 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center mx-auto mb-3.5">
+              <Sparkles className="w-6 h-6 text-[#d4af37]" />
+            </div>
+            <h1 className="text-2xl font-black text-white">Client Workspace Portal</h1>
+            <p className="text-xs text-slate-400 mt-1">
+              Workspace: <code className="text-[#d4af37]">{tenantId || 'Default'}</code>
+            </p>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label style={{ display: 'block', color: '#94a3b8', fontSize: '0.8rem', marginBottom: 6 }}>Tenant Access Token</label>
-              <div style={{ position: 'relative' }}>
-                <Key style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#64748b', width: 16, height: 16 }} />
+              <label className="block text-slate-300 text-xs font-semibold mb-1.5">
+                Tenant Access Token
+              </label>
+              <div className="relative">
+                <Key className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4" />
                 <input
                   type="password"
                   value={accessToken}
-                  onChange={e => setAccessToken(e.target.value)}
+                  onChange={(e) => setAccessToken(e.target.value)}
                   placeholder="tenant_tok_xxxxxxxxxxxx"
-                  style={{ width: '100%', padding: '12px 14px 12px 38px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, color: '#f8fafc', outline: 'none', boxSizing: 'border-box', fontSize: '0.85rem' }}
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm outline-none focus:border-[#d4af37]"
                 />
               </div>
-              <p style={{ color: '#475569', fontSize: '0.75rem', marginTop: 6, marginBottom: 0 }}>
-
-                Sent to your email upon subscription provisioning.
+              <p className="text-[11px] text-slate-500 mt-1.5">
+                Provided upon workspace provisioning by Bethelmind Digital Solutions.
               </p>
             </div>
 
             {error && (
-              <div style={{ padding: 12, background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: 8, color: '#ef4444', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <AlertCircle style={{ width: 14, height: 14, flexShrink: 0 }} /> {error}
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{error}</span>
               </div>
             )}
 
             <button
               type="submit"
               disabled={loading}
-              style={{ width: '100%', padding: '14px 0', borderRadius: 12, background: 'linear-gradient(135deg, #06b6d4, #8b5cf6)', color: '#fff', fontWeight: 800, fontSize: '0.95rem', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+              className="w-full py-3.5 rounded-xl bg-[#d4af37] hover:bg-[#e5c14d] text-[#070b14] font-extrabold text-sm flex items-center justify-center gap-2 transition"
             >
-              {loading ? 'Authenticating...' : <>Enter Workspace <ArrowRight style={{ width: 16, height: 16 }} /></>}
+              {loading ? 'Authenticating...' : (
+                <>
+                  Enter Workspace <ArrowRight className="w-4 h-4" />
+                </>
+              )}
             </button>
 
-            <div style={{ textAlign: 'center', marginTop: 12 }}>
-              <Link href="/marketplace" style={{ color: '#64748b', fontSize: '0.8rem', textDecoration: 'none' }}>
-                Don't have a token? View Pricing & Plans →
+            <div className="text-center pt-2">
+              <Link href="/ads/business" className="text-xs text-slate-400 hover:text-white">
+                Need a business workspace? View Solutions →
               </Link>
             </div>
           </form>
-        )}
+        </div>
       </div>
+    );
+  }
+
+  // ── Authenticated Multi-Module Workspace ───────────────────────────────────
+  const tabs: { id: PortalTab; label: string; icon: React.ReactNode }[] = [
+    { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-4 h-4" /> },
+    { id: 'revenue', label: 'Revenue & Payments', icon: <FileText className="w-4 h-4" /> },
+    { id: 'inventory', label: 'Inventory Control', icon: <Boxes className="w-4 h-4" /> },
+    { id: 'crm', label: 'Sales Recovery CRM', icon: <Users className="w-4 h-4" /> },
+    { id: 'whatsapp', label: 'WhatsApp Automation', icon: <Bot className="w-4 h-4" /> },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#070b14] text-slate-100">
+      {/* Top Bar */}
+      <header className="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center">
+              <Building2 className="w-5 h-5 text-[#d4af37]" />
+            </div>
+            <div>
+              <h1 className="text-sm sm:text-base font-black text-white">
+                {tenantData.business_name}
+              </h1>
+              <p className="text-[11px] text-slate-400">
+                Tenant: <code className="text-slate-300">{tenantData.id}</code> • Tier:{' '}
+                <span className="uppercase text-[#d4af37] font-bold">{tenantData.package_tier}</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 text-xs">
+            <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold inline-flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Active ({tenantData.days_remaining}d left)
+            </span>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 inline-flex items-center gap-1.5"
+            >
+              <LogOut className="w-3.5 h-3.5" /> Sign Out
+            </button>
+          </div>
+        </div>
+
+        {/* Navigation Tabs */}
+        <div className="max-w-6xl mx-auto px-4 pb-3 flex flex-wrap gap-1.5">
+          {tabs.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setStatusMsg(null);
+                  setActiveTab(tab.id);
+                }}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition ${
+                  active
+                    ? 'bg-[#d4af37] text-[#070b14]'
+                    : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
+                }`}
+              >
+                {tab.icon}
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
+        {statusMsg && (
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200 flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              {statusMsg}
+            </span>
+            <button
+              type="button"
+              onClick={() => setStatusMsg(null)}
+              className="text-slate-400 hover:text-white font-bold"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {activeTab === 'overview' && (
+          <div className="space-y-6">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+              <h2 className="text-lg font-extrabold text-white mb-1">
+                Welcome to Your Business Operations Suite
+              </h2>
+              <p className="text-xs text-slate-400 mb-5">
+                All four modules below are isolated to <strong className="text-white">{tenantData.business_name}</strong> and ready for immediate daily operations.
+              </p>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('revenue')}
+                  className="text-left rounded-xl border border-slate-800 bg-slate-950/80 p-4 hover:border-[#d4af37]/60 transition"
+                >
+                  <FileText className="w-5 h-5 text-[#d4af37] mb-2" />
+                  <p className="text-sm font-bold text-white">1. Revenue &amp; Payments</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Create quotations, convert to orders, and track 60/40 balances.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('inventory')}
+                  className="text-left rounded-xl border border-slate-800 bg-slate-950/80 p-4 hover:border-[#d4af37]/60 transition"
+                >
+                  <Boxes className="w-5 h-5 text-sky-400 mb-2" />
+                  <p className="text-sm font-bold text-white">2. Inventory Control</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Track SKUs, suppliers, stock movements, reorder alerts &amp; gross profit.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('crm')}
+                  className="text-left rounded-xl border border-slate-800 bg-slate-950/80 p-4 hover:border-[#d4af37]/60 transition"
+                >
+                  <Users className="w-5 h-5 text-amber-400 mb-2" />
+                  <p className="text-sm font-bold text-white">3. Sales Recovery CRM</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Assign leads, schedule follow-ups, and recover unclosed quotes.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('whatsapp')}
+                  className="text-left rounded-xl border border-slate-800 bg-slate-950/80 p-4 hover:border-[#d4af37]/60 transition"
+                >
+                  <Bot className="w-5 h-5 text-emerald-400 mb-2" />
+                  <p className="text-sm font-bold text-white">4. WhatsApp Automation</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Configure FAQ menus, booking prompts, handover desk &amp; test replies.
+                  </p>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'revenue' && (
+          <AdminQuotationsPanel
+            tenantToken={activeToken}
+            lockedTenantId={tenantData.id}
+            onStatusMsg={setStatusMsg}
+          />
+        )}
+
+        {activeTab === 'inventory' && (
+          <AdminInventoryPanel
+            tenantToken={activeToken}
+            lockedTenantId={tenantData.id}
+            onStatusMsg={setStatusMsg}
+          />
+        )}
+
+        {activeTab === 'crm' && (
+          <TenantSalesRecoveryPanel
+            tenantToken={activeToken}
+            tenantId={tenantData.id}
+            onStatusMsg={setStatusMsg}
+          />
+        )}
+
+        {activeTab === 'whatsapp' && (
+          <TenantWhatsAppPanel
+            tenantToken={activeToken}
+            tenantId={tenantData.id}
+            onStatusMsg={setStatusMsg}
+          />
+        )}
+      </main>
     </div>
+  );
+}
+
+export default function TenantPortalPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#070b14]" />}>
+      <TenantPortalContent />
+    </Suspense>
   );
 }

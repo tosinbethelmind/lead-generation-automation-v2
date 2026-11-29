@@ -1,9 +1,12 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  BarChart3,
+  Calendar,
   CheckCircle2,
   ClipboardList,
+  Download,
   Lock,
   LogOut,
   Plus,
@@ -11,13 +14,14 @@ import {
   Save,
   Settings,
   ShieldCheck,
-  Trash2,
   Utensils,
 } from 'lucide-react';
 import {
+  CateringEnquiry,
   FoodCategory,
   FoodOrder,
   FoodProduct,
+  FoodsAdminRole,
   FoodsAuditEntry,
   FoodsSettings,
   FoodUnitType,
@@ -25,33 +29,43 @@ import {
   OrderStatus,
   ProteinOption,
 } from '@/lib/foods-types';
-import { formatNaira, formatUnitLabel, normalizeNigerianWhatsapp } from '@/lib/foods-pricing';
+import { formatNaira, normalizeNigerianWhatsapp } from '@/lib/foods-pricing';
 
-type AdminTab = 'orders' | 'products' | 'proteins' | 'settings' | 'audit';
+type AdminTab =
+  | 'analytics'
+  | 'orders'
+  | 'catering'
+  | 'products'
+  | 'proteins'
+  | 'settings'
+  | 'audit';
 
 export default function FoodsAdminClient() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+  const [role, setRole] = useState<FoodsAdminRole | null>(null);
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
 
   const [tab, setTab] = useState<AdminTab>('orders');
   const [orders, setOrders] = useState<FoodOrder[]>([]);
+  const [cateringEnquiries, setCateringEnquiries] = useState<CateringEnquiry[]>([]);
   const [products, setProducts] = useState<FoodProduct[]>([]);
   const [proteins, setProteins] = useState<ProteinOption[]>([]);
   const [settings, setSettings] = useState<FoodsSettings | null>(null);
   const [auditLog, setAuditLog] = useState<FoodsAuditEntry[]>([]);
-  const [deliveryFeeDrafts, setDeliveryFeeDrafts] = useState<Record<string, string>>({});
   const [loadingData, setLoadingData] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveBanner, setSaveBanner] = useState('');
+  const [nowMs] = useState(() => Date.now());
 
   const loadAdminData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [catRes, ordRes] = await Promise.all([
+      const [catRes, ordRes, catEnqRes] = await Promise.all([
         fetch('/api/foods/catalog'),
         fetch('/api/foods/orders'),
+        fetch('/api/foods/catering'),
       ]);
       if (catRes.ok) {
         const cat = await catRes.json();
@@ -59,10 +73,15 @@ export default function FoodsAdminClient() {
         setProteins(cat.proteins || []);
         setSettings(cat.settings || null);
         setAuditLog(cat.auditLog || []);
+        if (cat.role) setRole(cat.role);
       }
       if (ordRes.ok) {
         const ord = await ordRes.json();
         setOrders(ord.orders || []);
+      }
+      if (catEnqRes.ok) {
+        const enq = await catEnqRes.json();
+        setCateringEnquiries(enq.enquiries || []);
       }
     } finally {
       setLoadingData(false);
@@ -74,6 +93,7 @@ export default function FoodsAdminClient() {
       .then((r) => r.json())
       .then((d) => {
         setAuthenticated(Boolean(d.authenticated));
+        setRole(d.role || null);
         if (d.authenticated) {
           loadAdminData();
         }
@@ -93,14 +113,15 @@ export default function FoodsAdminClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setAuthError(data.error || 'Invalid password');
+        setAuthError(data.error || 'Login failed');
         return;
       }
       setAuthenticated(true);
+      setRole(data.role || 'owner');
       setPassword('');
       loadAdminData();
     } catch {
-      setAuthError('Network error. Please try again.');
+      setAuthError('Network error during login');
     } finally {
       setLoggingIn(false);
     }
@@ -113,119 +134,195 @@ export default function FoodsAdminClient() {
       body: JSON.stringify({ action: 'logout' }),
     });
     setAuthenticated(false);
-    setOrders([]);
+    setRole(null);
   };
 
-  const handleSaveCatalog = async () => {
-    if (!settings) return;
+  const showBanner = (msg: string) => {
+    setSaveBanner(msg);
+    setTimeout(() => setSaveBanner(''), 3500);
+  };
+
+  const saveCatalog = async (
+    nextProducts = products,
+    nextProteins = proteins,
+    nextSettings = settings
+  ) => {
     setSaving(true);
-    setSaveBanner('');
     try {
       const res = await fetch('/api/foods/catalog', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ products, proteins, settings }),
+        body: JSON.stringify({
+          products: nextProducts,
+          proteins: nextProteins,
+          settings: nextSettings,
+        }),
       });
-      if (res.ok) {
-        const updated = await res.json();
-        setProducts(updated.products);
-        setProteins(updated.proteins);
-        setSettings(updated.settings);
-        setAuditLog(updated.auditLog || []);
-        setSaveBanner('All product, pricing, cost, and delivery changes saved.');
-        setTimeout(() => setSaveBanner(''), 3500);
-      } else {
-        setSaveBanner('Failed to save changes. Check your session.');
+      const data = await res.json();
+      if (!res.ok) {
+        showBanner(data.error || 'Failed to save changes');
+        return;
       }
+      setProducts(data.products || nextProducts);
+      setProteins(data.proteins || nextProteins);
+      setSettings(data.settings || nextSettings);
+      setAuditLog(data.auditLog || auditLog);
+      showBanner('Saved successfully! Storefront updated.');
     } finally {
       setSaving(false);
     }
   };
 
-  const handleUpdateOrder = async (
+  const updateOrder = async (
     orderId: string,
-    patch: {
-      status?: OrderStatus;
-      paymentVerified?: boolean;
-      deliveryFee?: number | null;
-      deliveryConfirmed?: boolean;
-    }
+    patch: Partial<{
+      status: OrderStatus;
+      paymentVerified: boolean;
+      depositPaidNgn: number;
+      totalPaidNgn: number;
+      actualIngredientCostNgn: number;
+      actualProductionCostNgn: number;
+      adminNotes: string;
+    }>
   ) => {
-    const res = await fetch('/api/foods/orders', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderId, ...patch }),
-    });
-    if (res.ok) {
+    setSaving(true);
+    try {
+      const res = await fetch('/api/foods/orders', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId, ...patch }),
+      });
       const data = await res.json();
-      setOrders((prev) =>
-        prev.map((o) => (o.id === orderId ? data.order : o))
-      );
-      if (patch.deliveryFee !== undefined) {
-        loadAdminData();
+      if (!res.ok) {
+        showBanner(data.error || 'Order update failed');
+        return;
       }
-    } else {
-      const err = await res.json().catch(() => ({}));
-      if (err?.error) {
-        setSaveBanner(err.error);
-        setTimeout(() => setSaveBanner(''), 4000);
-      }
+      setOrders((prev) => prev.map((o) => (o.id === orderId ? data.order : o)));
+      showBanner(`Updated ${orderId}`);
+    } finally {
+      setSaving(false);
     }
   };
 
-  const handleExportOrdersCsv = () => {
-    const headers = [
+  const updateCateringEnquiry = async (
+    id: string,
+    patch: Partial<{ status: CateringEnquiry['status']; adminNotes: string }>
+  ) => {
+    setSaving(true);
+    try {
+      const res = await fetch('/api/foods/catering', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, ...patch }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showBanner(data.error || 'Failed to update catering enquiry');
+        return;
+      }
+      setCateringEnquiries((prev) => prev.map((c) => (c.id === id ? data.enquiry : c)));
+      showBanner(`Updated catering enquiry ${id}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const analytics = useMemo(() => {
+    const activeOrders = orders.filter((o) => o.status !== 'Cancelled');
+    const dayAgo = nowMs - 86_400_000;
+    const weekAgo = nowMs - 7 * 86_400_000;
+    const monthAgo = nowMs - 30 * 86_400_000;
+
+    const sumWindow = (sinceMs: number) => {
+      const slice = activeOrders.filter((o) => new Date(o.createdAt).getTime() >= sinceMs);
+      const revenue = slice.reduce((s, o) => s + (o.totalPayable || 0), 0);
+      const collected = slice.reduce(
+        (s, o) => s + (o.totalPaidNgn ?? o.depositPaidNgn ?? 0),
+        0
+      );
+      const contribution = slice.reduce(
+        (s, o) => s + (o.actualContributionNgn ?? o.estimatedProfitNgn ?? 0),
+        0
+      );
+      return { count: slice.length, revenue, collected, contribution };
+    };
+
+    const productStats = new Map<
+      string,
+      { name: string; units: number; revenue: number; estProfit: number }
+    >();
+    for (const o of activeOrders) {
+      for (const item of o.items) {
+        const cur = productStats.get(item.productId) || {
+          name: item.productName,
+          units: 0,
+          revenue: 0,
+          estProfit: 0,
+        };
+        cur.units += item.quantity;
+        cur.revenue += item.lineTotal || 0;
+        const prod = products.find((p) => p.id === item.productId);
+        const unitCost = prod?.costBreakdown
+          ? prod.costBreakdown.ingredientCost +
+            prod.costBreakdown.proteinCost +
+            prod.costBreakdown.packagingCost +
+            prod.costBreakdown.prepCost
+          : (item.unitPrice || 0) * 0.62;
+        cur.estProfit += Math.max(0, (item.lineTotal || 0) - unitCost * item.quantity);
+        productStats.set(item.productId, cur);
+      }
+    }
+
+    const ranking = Array.from(productStats.values());
+    return {
+      daily: sumWindow(dayAgo),
+      weekly: sumWindow(weekAgo),
+      monthly: sumWindow(monthAgo),
+      bestSelling: [...ranking].sort((a, b) => b.units - a.units).slice(0, 5),
+      mostProfitable: [...ranking].sort((a, b) => b.estProfit - a.estProfit).slice(0, 5),
+    };
+  }, [orders, products, nowMs]);
+
+  const exportOrdersCsv = () => {
+    const header = [
       'Order ID',
       'Date',
-      'Status',
-      'Payment Verified',
       'Customer',
       'Phone',
       'Zone',
-      'Address',
-      'Food Subtotal (NGN)',
-      'Delivery Fee (NGN)',
-      'Total Payable (NGN)',
-      'Est Profit (NGN)',
-    ];
-    const rows = orders.map((o) => [
-      o.id,
-      o.createdAt,
-      o.status,
-      o.paymentVerified ? 'Yes' : 'No',
-      `"${(o.customerName || '').replace(/"/g, '""')}"`,
-      o.customerPhone,
-      `"${(o.deliveryZoneName || '').replace(/"/g, '""')}"`,
-      `"${(o.deliveryAddress || '').replace(/"/g, '""')}"`,
-      o.subtotal ?? '',
-      o.deliveryFee ?? 'Unconfirmed',
-      o.totalPayable ?? 'Pending',
-      o.estimatedProfitNgn ?? '',
-    ]);
-    const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      'Status',
+      'Subtotal',
+      'Delivery',
+      'Total Payable',
+      'Deposit Paid',
+      'Total Paid',
+      'Actual Cost',
+      'Contribution',
+    ].join(',');
+    const rows = orders.map((o) =>
+      [
+        o.id,
+        o.createdAt,
+        `"${o.customerName.replace(/"/g, '""')}"`,
+        o.customerPhone,
+        `"${(o.deliveryZoneName || '').replace(/"/g, '""')}"`,
+        o.status,
+        o.subtotal ?? 0,
+        o.deliveryFee ?? 0,
+        o.totalPayable ?? 0,
+        o.depositPaidNgn ?? 0,
+        o.totalPaidNgn ?? 0,
+        (o.actualIngredientCostNgn ?? 0) + (o.actualProductionCostNgn ?? 0),
+        o.actualContributionNgn ?? o.estimatedProfitNgn ?? 0,
+      ].join(',')
+    );
+    const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = `bethelmind-foods-orders-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-  };
-
-  const handleAddProduct = () => {
-    const newProd: FoodProduct = {
-      id: `custom-${Date.now()}`,
-      name: 'New Nigerian Dish',
-      category: 'soup',
-      description: 'Freshly prepared to order.',
-      image: '/foods/egusi-soup.jpg',
-      unitType: 'litre',
-      pricePerUnit: null,
-      minQuantity: 1,
-      enabled: true,
-      supportsProteins: true,
-    };
-    setProducts((prev) => [newProd, ...prev]);
   };
 
   if (authenticated === null) {
@@ -238,90 +335,99 @@ export default function FoodsAdminClient() {
 
   if (!authenticated) {
     return (
-      <div className="min-h-screen bg-[#062315] text-slate-900 flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-2xl p-6 sm:p-8 shadow-2xl border border-amber-400/30">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-900 text-amber-400 flex items-center justify-center">
+      <div className="min-h-screen bg-[#062315] flex items-center justify-center p-4">
+        <form
+          onSubmit={handleLogin}
+          className="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl space-y-4"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-emerald-900 text-amber-300 flex items-center justify-center">
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-lg font-black text-emerald-950">
+              <h1 className="text-lg font-extrabold text-emerald-950">
                 Bethelmind Foods Admin
               </h1>
               <p className="text-xs text-slate-500">
-                Protected Kitchen &amp; Pricing Control Panel
+                Role-based access (Owner, Manager, Kitchen)
               </p>
             </div>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            {authError ? (
-              <p className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
-                {authError}
-              </p>
-            ) : null}
-            <div>
-              <label
-                htmlFor="foods-admin-pw"
-                className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1"
-              >
-                Admin Password
-              </label>
-              <input
-                id="foods-admin-pw"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter admin password"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={loggingIn}
-              className="w-full py-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer"
-            >
-              {loggingIn ? 'Signing in...' : 'Sign In to Admin'}
-            </button>
-          </form>
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              Staff / Admin Password
+            </label>
+            <input
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter admin password"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+            />
+          </div>
 
-          <p className="text-xs text-slate-500 mt-4 text-center">
-            <a href="/foods" className="text-emerald-800 underline font-semibold">
-              ← Back to Ordering Landing Page
-            </a>
-          </p>
-        </div>
+          {authError ? <p className="text-xs text-red-600 font-semibold">{authError}</p> : null}
+
+          <button
+            type="submit"
+            disabled={loggingIn}
+            className="w-full py-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-extrabold text-sm cursor-pointer"
+          >
+            {loggingIn ? 'Signing In...' : 'Sign In to Kitchen & Sales Portal'}
+          </button>
+        </form>
       </div>
     );
   }
 
+  const isKitchen = role === 'kitchen';
+  const availableTabs: Array<{ id: AdminTab; label: string; icon: React.ReactNode }> = isKitchen
+    ? [
+        { id: 'orders', label: `Orders (${orders.length})`, icon: <ClipboardList className="w-4 h-4" /> },
+        { id: 'catering', label: `Catering (${cateringEnquiries.length})`, icon: <Calendar className="w-4 h-4" /> },
+        { id: 'audit', label: `Audit (${auditLog.length})`, icon: <ShieldCheck className="w-4 h-4" /> },
+      ]
+    : [
+        { id: 'analytics', label: 'Analytics', icon: <BarChart3 className="w-4 h-4" /> },
+        { id: 'orders', label: `Orders (${orders.length})`, icon: <ClipboardList className="w-4 h-4" /> },
+        { id: 'catering', label: `Catering (${cateringEnquiries.length})`, icon: <Calendar className="w-4 h-4" /> },
+        { id: 'products', label: `Products (${products.length})`, icon: <Utensils className="w-4 h-4" /> },
+        { id: 'proteins', label: `Proteins (${proteins.length})`, icon: <Plus className="w-4 h-4" /> },
+        { id: 'settings', label: 'Delivery & Settings', icon: <Settings className="w-4 h-4" /> },
+        { id: 'audit', label: `Audit (${auditLog.length})`, icon: <ShieldCheck className="w-4 h-4" /> },
+      ];
+
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
-      {/* Admin Top Bar */}
-      <header className="bg-[#051d11] text-white border-b border-amber-400/20 sticky top-0 z-20">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="font-black text-base sm:text-lg text-white">
-              BETHELMIND FOODS — ADMIN CONTROL
-            </h1>
-            <p className="text-xs text-amber-300">
-              Manage Orders, Litre Pricing, Proteins, Delivery &amp; Google Tracking
-            </p>
+    <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
+      <header className="bg-[#062315] text-white border-b border-emerald-800">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold">
+              <Utensils className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="font-extrabold text-base sm:text-lg">
+                  Bethelmind Foods — Bulk Operations & Catering
+                </h1>
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase">
+                  Role: {role || 'owner'}
+                </span>
+              </div>
+              <p className="text-xs text-emerald-200">
+                3-Litre Per-Product Minimum Policy • Standard/Premium Proteins • Catering Quotes
+              </p>
+            </div>
           </div>
+
           <div className="flex items-center gap-2">
-            <a
-              href="/foods"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold text-white"
-            >
-              View Live Page
-            </a>
             <button
               type="button"
               onClick={loadAdminData}
-              className="px-3 py-2 rounded-lg bg-emerald-900 border border-emerald-700 text-xs font-bold text-emerald-100 inline-flex items-center gap-1 cursor-pointer"
+              disabled={loadingData}
+              className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingData ? 'animate-spin' : ''}`} />
               Refresh
@@ -329,152 +435,161 @@ export default function FoodsAdminClient() {
             <button
               type="button"
               onClick={handleLogout}
-              className="px-3 py-2 rounded-lg bg-red-600/90 hover:bg-red-700 text-xs font-bold text-white inline-flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-red-900/70 hover:bg-red-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Logout
             </button>
           </div>
         </div>
-      </header>
 
-      <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        {/* Tabs + Save Button */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'orders', label: `Orders (${orders.length})`, icon: ClipboardList },
-              { id: 'products', label: `Products, Pricing & Costs (${products.length})`, icon: Utensils },
-              { id: 'proteins', label: `Proteins (${proteins.length})`, icon: ShieldCheck },
-              { id: 'settings', label: 'Delivery Zones & Policy', icon: Settings },
-              { id: 'audit', label: `Audit Log (${auditLog.length})`, icon: ShieldCheck },
-            ].map((item) => (
+        <div className="max-w-7xl mx-auto px-4 pb-3 flex flex-wrap gap-2">
+          {availableTabs.map((t) => {
+            const active = tab === t.id;
+            return (
               <button
-                key={item.id}
+                key={t.id}
                 type="button"
-                onClick={() => setTab(item.id as AdminTab)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition ${
-                  tab === item.id
-                    ? 'bg-emerald-900 text-amber-300 shadow'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                onClick={() => setTab(t.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                  active
+                    ? 'bg-amber-400 text-emerald-950 shadow-sm'
+                    : 'bg-emerald-900/80 text-emerald-100 hover:bg-emerald-800'
                 }`}
               >
-                <item.icon className="w-4 h-4" />
-                {item.label}
+                {t.icon}
+                <span>{t.label}</span>
               </button>
-            ))}
-          </div>
-
-          {tab !== 'orders' && tab !== 'audit' ? (
-            <button
-              type="button"
-              onClick={handleSaveCatalog}
-              disabled={saving}
-              className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm inline-flex items-center gap-2 shadow cursor-pointer"
-            >
-              <Save className="w-4 h-4" />
-              {saving ? 'Saving...' : 'Save All Changes'}
-            </button>
-          ) : null}
+            );
+          })}
         </div>
+      </header>
 
-        {saveBanner ? (
-          <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-500 text-emerald-900 text-sm font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-            {saveBanner}
+      {saveBanner ? (
+        <div className="max-w-7xl mx-auto px-4 pt-4">
+          <div className="rounded-xl bg-emerald-900 text-amber-300 px-4 py-2.5 text-xs font-bold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>{saveBanner}</span>
+          </div>
+        </div>
+      ) : null}
+
+      <main className="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+        {/* ── ANALYTICS TAB ─────────────────────────────────────────────── */}
+        {tab === 'analytics' && !isKitchen ? (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                { label: 'Last 24 Hours (Daily)', data: analytics.daily },
+                { label: 'Last 7 Days (Weekly)', data: analytics.weekly },
+                { label: 'Last 30 Days (Monthly)', data: analytics.monthly },
+              ].map((win) => (
+                <div
+                  key={win.label}
+                  className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2"
+                >
+                  <p className="text-xs font-bold uppercase text-slate-500">{win.label}</p>
+                  <p className="text-2xl font-extrabold text-emerald-950">
+                    {formatNaira(win.data.revenue)}
+                  </p>
+                  <div className="text-xs text-slate-600 space-y-0.5">
+                    <p>Orders: {win.data.count}</p>
+                    <p>Collected: {formatNaira(win.data.collected)}</p>
+                    <p className="font-bold text-emerald-700">
+                      Est./Actual Contribution: {formatNaira(win.data.contribution)}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-white rounded-2xl border border-slate-200 p-5">
+                <h2 className="font-extrabold text-sm text-emerald-950 mb-3">
+                  Best-Selling Products
+                </h2>
+                {analytics.bestSelling.length === 0 ? (
+                  <p className="text-xs text-slate-500">No orders recorded yet.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {analytics.bestSelling.map((p) => (
+                      <div key={p.name} className="flex justify-between text-xs border-b pb-1.5">
+                        <span className="font-semibold">{p.name}</span>
+                        <span className="font-bold text-emerald-800">
+                          {p.units} units ({formatNaira(p.revenue)})
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="bg-white rounded-2xl border border-slate-200 p-5">
+                <h2 className="font-extrabold text-sm text-emerald-950 mb-3">
+                  Most Profitable Products (Estimated Contribution)
+                </h2>
+                {analytics.mostProfitable.length === 0 ? (
+                  <p className="text-xs text-slate-500">No orders recorded yet.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {analytics.mostProfitable.map((p) => (
+                      <div key={p.name} className="flex justify-between text-xs border-b pb-1.5">
+                        <span className="font-semibold">{p.name}</span>
+                        <span className="font-bold text-emerald-800">
+                          {formatNaira(p.estProfit)} contribution
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         ) : null}
 
-        {/* ORDERS TAB */}
+        {/* ── ORDERS TAB ────────────────────────────────────────────────── */}
         {tab === 'orders' ? (
           <div className="space-y-4">
-            {/* Sales & Profit Summary + Export CSV */}
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-              <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                <div className="text-[11px] font-bold uppercase text-slate-500">Total Orders</div>
-                <div className="text-2xl font-black text-emerald-950">{orders.length}</div>
-              </div>
-              <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                <div className="text-[11px] font-bold uppercase text-slate-500">Verified Sales Revenue</div>
-                <div className="text-2xl font-black text-emerald-800">
-                  {formatNaira(orders.filter((o) => o.paymentVerified).reduce((s, o) => s + (o.totalPayable || o.subtotal || 0), 0))}
-                </div>
-              </div>
-              <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                <div className="text-[11px] font-bold uppercase text-slate-500">Est. Gross Profit (All)</div>
-                <div className="text-2xl font-black text-amber-700">
-                  {formatNaira(orders.reduce((s, o) => s + (o.estimatedProfitNgn || 0), 0))}
-                </div>
-              </div>
-              <div className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-center">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-extrabold text-emerald-950">Customer Bulk Orders</h2>
+              {!isKitchen ? (
                 <button
                   type="button"
-                  onClick={handleExportOrdersCsv}
-                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer"
+                  onClick={exportOrdersCsv}
+                  className="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-slate-100"
                 >
-                  Export Order Records (CSV)
+                  <Download className="w-3.5 h-3.5" />
+                  Export CSV
                 </button>
-              </div>
+              ) : null}
             </div>
 
             {orders.length === 0 ? (
-              <div className="bg-white rounded-2xl p-10 text-center border border-slate-200">
-                <p className="font-bold text-slate-800">No orders submitted yet.</p>
-                <p className="text-xs text-slate-500 mt-1">
-                  Submitted customer orders from `/foods` will appear here immediately.
-                </p>
+              <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+                No orders yet. Incoming WhatsApp orders will appear here automatically.
               </div>
             ) : (
-              orders.map((order) => {
-                const draftFee = deliveryFeeDrafts[order.id] ?? (order.deliveryFee !== null ? String(order.deliveryFee) : '');
-                const custWa = normalizeNigerianWhatsapp(order.customerPhone);
-                const paymentRequestWa = `https://wa.me/${custWa}?text=${encodeURIComponent(
-                  `Hello ${order.customerName}, your Bethelmind Foods order (${order.id}) is confirmed!\nFood Subtotal: ${formatNaira(order.subtotal)}\nDelivery Charge: ${order.deliveryFee !== null ? formatNaira(order.deliveryFee) : 'Pending'}\nFinal Total Payable: ${formatNaira(order.totalPayable)}\n\nPlease pay into Moniepoint Microfinance Bank — 6805375225 (Bethelmind Digital Solutions) and send your receipt.`
-                )}`;
-                return (
-                <div
-                  key={order.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-3">
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-black text-emerald-950 text-base">
-                          {order.id}
-                        </span>
-                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
-                          {order.status}
-                        </span>
-                        {order.paymentVerified ? (
-                          <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                            Payment Verified
-                          </span>
-                        ) : null}
-                        {!order.deliveryConfirmed ? (
-                          <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800">
-                            Delivery Fee Unconfirmed
-                          </span>
-                        ) : null}
-                        {order.attribution?.gclid ? (
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-50 text-blue-800">
-                            GCLID: {order.attribution.gclid.slice(0, 14)}…
-                          </span>
-                        ) : null}
+              <div className="space-y-3">
+                {orders.map((order) => (
+                  <div
+                    key={order.id}
+                    className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="font-extrabold text-sm text-emerald-950">
+                          {order.id} — {order.customerName} ({order.customerPhone})
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {order.deliveryZoneName} • {order.deliveryAddress} • {order.deliveryDate}{' '}
+                          {order.deliveryTime}
+                        </p>
                       </div>
-                      <p className="text-xs text-slate-500 mt-1">
-                        Placed: {new Date(order.createdAt).toLocaleString('en-NG')}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
                       <select
                         value={order.status}
                         onChange={(e) =>
-                          handleUpdateOrder(order.id, {
-                            status: e.target.value as OrderStatus,
-                          })
+                          updateOrder(order.id, { status: e.target.value as OrderStatus })
                         }
-                        className="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white"
+                        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-white"
                       >
                         {ORDER_STATUSES.map((st) => (
                           <option key={st} value={st}>
@@ -482,412 +597,457 @@ export default function FoodsAdminClient() {
                           </option>
                         ))}
                       </select>
-
-                      <label className="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 px-3 py-2 rounded-lg cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={order.paymentVerified}
-                          onChange={(e) =>
-                            handleUpdateOrder(order.id, {
-                              paymentVerified: e.target.checked,
-                            })
-                          }
-                        />
-                        Payment Verified
-                      </label>
                     </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                    <div className="space-y-1">
-                      <p>
-                        <strong>Customer:</strong> {order.customerName}
-                      </p>
-                      <p>
-                        <strong>Phone/WhatsApp:</strong> {order.customerPhone}
-                      </p>
-                      <p>
-                        <strong>Zone:</strong> {order.deliveryZoneName || 'Custom'}
-                      </p>
-                      <p>
-                        <strong>Address:</strong> {order.deliveryAddress}
-                      </p>
-                      <p>
-                        <strong>Preferred Delivery:</strong> {order.deliveryDate} at{' '}
-                        {order.deliveryTime}
-                      </p>
-                      {order.additionalInstructions ? (
-                        <p>
-                          <strong>Instructions:</strong> {order.additionalInstructions}
+                    <div className="text-xs text-slate-700 space-y-1 bg-slate-50 rounded-xl p-3">
+                      {order.items.map((it, idx) => (
+                        <p key={idx}>
+                          • {it.productName} ({it.quantity} {it.unitType}) —{' '}
+                          {it.proteinSummary || 'Standard Protein'} — {formatNaira(it.lineTotal)}
+                        </p>
+                      ))}
+                      {!isKitchen ? (
+                        <p className="font-bold text-emerald-900 pt-1">
+                          Total Payable: {formatNaira(order.totalPayable)} | Contribution:{' '}
+                          {formatNaira(
+                            order.actualContributionNgn ?? order.estimatedProfitNgn ?? 0
+                          )}
                         </p>
                       ) : null}
-
-                      {/* Manual Delivery Fee Adjustment */}
-                      <div className="pt-2 flex flex-wrap items-center gap-2">
-                        <input
-                          type="number"
-                          placeholder="Delivery Fee (₦)"
-                          value={draftFee}
-                          onChange={(e) =>
-                            setDeliveryFeeDrafts((prev) => ({ ...prev, [order.id]: e.target.value }))
-                          }
-                          className="w-36 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleUpdateOrder(order.id, {
-                              deliveryFee: draftFee === '' ? null : Number(draftFee),
-                              deliveryConfirmed: draftFee !== '',
-                            })
-                          }
-                          className="px-3 py-1.5 rounded-lg bg-emerald-900 text-white text-xs font-bold cursor-pointer"
-                        >
-                          Set &amp; Confirm Delivery
-                        </button>
-                        {order.deliveryConfirmed && order.totalPayable !== null ? (
-                          <a
-                            href={paymentRequestWa}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold"
-                          >
-                            Send Final Payment Request
-                          </a>
-                        ) : null}
-                      </div>
                     </div>
 
-                    <div className="bg-slate-50 rounded-xl p-3 space-y-1.5">
-                      <p className="text-xs font-bold uppercase text-slate-500">
-                        Ordered Items
-                      </p>
-                      {order.items.map((item, idx) => (
-                        <div key={idx} className="text-xs">
-                          <strong>
-                            {item.productName} ({formatUnitLabel(item.unitType, item.quantity)})
-                          </strong>
-                          {item.proteins.length > 0
-                            ? ` — Proteins: ${item.proteins.map((p) => p.name).join(', ')}`
-                            : ''}
-                          {item.lineTotal !== null
-                            ? ` • ${formatNaira(item.lineTotal)}`
-                            : ''}
+                    {!isKitchen ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+                        <div>
+                          <label className="block text-[10px] font-bold text-slate-500">
+                            Deposit Paid (₦)
+                          </label>
+                          <input
+                            type="number"
+                            defaultValue={order.depositPaidNgn ?? ''}
+                            onBlur={(e) =>
+                              updateOrder(order.id, {
+                                depositPaidNgn: Number(e.target.value) || 0,
+                              })
+                            }
+                            className="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                          />
                         </div>
-                      ))}
-                      <div className="text-xs text-slate-600 pt-1 border-t border-slate-200 flex justify-between">
-                        <span>Food Subtotal:</span>
-                        <strong>{formatNaira(order.subtotal)}</strong>
+                        <div>
+                          <label className="block text-[10px] font-bold text-slate-500">
+                            Total Paid (₦)
+                          </label>
+                          <input
+                            type="number"
+                            defaultValue={order.totalPaidNgn ?? ''}
+                            onBlur={(e) =>
+                              updateOrder(order.id, {
+                                totalPaidNgn: Number(e.target.value) || 0,
+                              })
+                            }
+                            className="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-slate-500">
+                            Actual Ingredient Cost (₦)
+                          </label>
+                          <input
+                            type="number"
+                            defaultValue={order.actualIngredientCostNgn ?? ''}
+                            onBlur={(e) =>
+                              updateOrder(order.id, {
+                                actualIngredientCostNgn: Number(e.target.value) || 0,
+                              })
+                            }
+                            className="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-slate-500">
+                            Actual Prep/Gas Cost (₦)
+                          </label>
+                          <input
+                            type="number"
+                            defaultValue={order.actualProductionCostNgn ?? ''}
+                            onBlur={(e) =>
+                              updateOrder(order.id, {
+                                actualProductionCostNgn: Number(e.target.value) || 0,
+                              })
+                            }
+                            className="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                          />
+                        </div>
+                        <div className="flex items-end">
+                          <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={order.paymentVerified}
+                              onChange={(e) =>
+                                updateOrder(order.id, { paymentVerified: e.target.checked })
+                              }
+                            />
+                            Payment Verified
+                          </label>
+                        </div>
                       </div>
-                      <div className="text-xs text-slate-600 flex justify-between">
-                        <span>Delivery Charge:</span>
-                        <strong>
-                          {order.deliveryFee !== null ? formatNaira(order.deliveryFee) : 'Pending Confirmation'}
-                        </strong>
-                      </div>
-                      <div className="text-xs font-bold text-emerald-900 flex justify-between">
-                        <span>Final Total Payable:</span>
-                        <span>
-                          {order.totalPayable !== null
-                            ? formatNaira(order.totalPayable)
-                            : 'Confirm Delivery Fee First'}
-                        </span>
-                      </div>
-                    </div>
+                    ) : null}
                   </div>
-                </div>
-              )})
+                ))}
+              </div>
             )}
           </div>
         ) : null}
 
-        {/* PRODUCTS TAB */}
-        {tab === 'products' ? (
+        {/* ── CATERING ENQUIRIES TAB ────────────────────────────────────── */}
+        {tab === 'catering' ? (
           <div className="space-y-4">
-            <div className="flex justify-between items-center">
-              <p className="text-xs text-slate-600">
-                Leave price blank if you prefer to confirm price on WhatsApp. Set price per
-                litre/pack to enable automatic order totals.
-              </p>
-              <button
-                type="button"
-                onClick={handleAddProduct}
-                className="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                Add Product
-              </button>
+            <h2 className="text-lg font-extrabold text-emerald-950">
+              Bulk & Event Catering Enquiries
+            </h2>
+            {cateringEnquiries.length === 0 ? (
+              <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+                No catering enquiries yet.
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {cateringEnquiries.map((enq) => (
+                  <div
+                    key={enq.id}
+                    className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="font-extrabold text-sm text-emerald-950">
+                          {enq.id} — {enq.customerName} ({enq.customerPhone})
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {enq.eventType} • {enq.eventDate} • {enq.guestCount} guests •{' '}
+                          {enq.location}
+                        </p>
+                      </div>
+                      <select
+                        value={enq.status}
+                        onChange={(e) =>
+                          updateCateringEnquiry(enq.id, {
+                            status: e.target.value as CateringEnquiry['status'],
+                          })
+                        }
+                        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-white"
+                      >
+                        {['New', 'Quoted', 'Confirmed', 'Completed', 'Cancelled'].map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="text-xs text-slate-700 bg-slate-50 rounded-xl p-3 space-y-1">
+                      <p>
+                        <strong>Preferred Dishes:</strong> {enq.preferredDishes}
+                      </p>
+                      <p>
+                        <strong>Small Chops Add-on:</strong>{' '}
+                        {enq.includeSmallChops
+                          ? `Yes (${enq.smallChopsNotes || 'Requested'})`
+                          : 'No'}
+                      </p>
+                      {enq.budgetRange ? (
+                        <p>
+                          <strong>Budget:</strong> {enq.budgetRange}
+                        </p>
+                      ) : null}
+                      {enq.additionalNotes ? (
+                        <p>
+                          <strong>Notes:</strong> {enq.additionalNotes}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : null}
+
+        {/* ── PRODUCTS TAB (WITH STRICT >= 3L POLICY ENFORCEMENT) ───────── */}
+        {tab === 'products' && !isKitchen ? (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-extrabold text-emerald-950">
+                  Bulk Products, Minimum Litres & Protein Pricing
+                </h2>
+                <p className="text-xs text-slate-500">
+                  All litre-based products strictly enforce a minimum of 3 litres.
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setProducts((prev) => [
+                      {
+                        id: `soup-${Date.now()}`,
+                        name: 'New Soup / Rice Dish',
+                        category: 'soup',
+                        description: 'Freshly prepared in bulk.',
+                        image: '/foods/egusi-soup.jpg',
+                        unitType: 'litre',
+                        pricePerUnit: 20000,
+                        minQuantity: 3,
+                        litreIncrements: [3, 4, 5, 6, 7, 8, 9, 10],
+                        enabled: true,
+                        supportsProteins: true,
+                        standardProteinDesc: 'Assorted Beef & Ponmo',
+                        premiumProteinDesc: 'Extra Beef, Goat Meat & Stockfish',
+                        premiumProteinPrice: 4000,
+                      },
+                      ...prev,
+                    ])
+                  }
+                  className="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add Product
+                </button>
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => saveCatalog()}
+                  className="px-4 py-2 rounded-xl bg-emerald-900 text-amber-300 text-xs font-extrabold inline-flex items-center gap-1.5"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {saving ? 'Saving...' : 'Save All Products'}
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {products.map((product, index) => (
+            <div className="space-y-4">
+              {products.map((prod, idx) => (
                 <div
-                  key={product.id}
+                  key={prod.id}
                   className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <label className="inline-flex items-center gap-2 text-xs font-bold">
+                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600">Name</label>
                       <input
-                        type="checkbox"
-                        checked={product.enabled}
+                        type="text"
+                        value={prod.name}
                         onChange={(e) => {
                           const next = [...products];
-                          next[index] = { ...product, enabled: e.target.checked };
+                          next[idx] = { ...prod, name: e.target.value };
                           setProducts(next);
                         }}
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold"
                       />
-                      Enabled on Landing Page
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setProducts((prev) => prev.filter((p) => p.id !== product.id))
-                      }
-                      className="text-xs text-red-600 font-bold inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      Remove
-                    </button>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600">Category</label>
+                      <select
+                        value={prod.category}
+                        onChange={(e) => {
+                          const next = [...products];
+                          next[idx] = { ...prod, category: e.target.value as FoodCategory };
+                          setProducts(next);
+                        }}
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                      >
+                        <option value="soup">Category A: Nigerian Soup</option>
+                        <option value="rice">Category B: Rice</option>
+                        <option value="bundle">Category B: Family Package</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600">
+                        Price per {prod.unitType} (₦)
+                      </label>
+                      <input
+                        type="number"
+                        value={prod.pricePerUnit ?? ''}
+                        onChange={(e) => {
+                          const next = [...products];
+                          next[idx] = {
+                            ...prod,
+                            pricePerUnit: e.target.value === '' ? null : Number(e.target.value),
+                          };
+                          setProducts(next);
+                        }}
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600">
+                        Min Qty {prod.unitType === 'litre' ? '(≥ 3L enforced)' : ''}
+                      </label>
+                      <input
+                        type="number"
+                        min={prod.unitType === 'litre' ? 3 : 1}
+                        value={prod.minQuantity}
+                        onChange={(e) => {
+                          const val = Math.max(
+                            prod.unitType === 'litre' ? 3 : 1,
+                            Number(e.target.value) || 3
+                          );
+                          const next = [...products];
+                          next[idx] = { ...prod, minQuantity: val };
+                          setProducts(next);
+                        }}
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                      />
+                    </div>
+                    <div className="flex items-end gap-3">
+                      <label className="inline-flex items-center gap-1.5 text-xs font-bold">
+                        <input
+                          type="checkbox"
+                          checked={prod.enabled}
+                          onChange={(e) => {
+                            const next = [...products];
+                            next[idx] = { ...prod, enabled: e.target.checked };
+                            setProducts(next);
+                          }}
+                        />
+                        Available
+                      </label>
+                      <select
+                        value={prod.unitType}
+                        onChange={(e) => {
+                          const next = [...products];
+                          const unitType = e.target.value as FoodUnitType;
+                          next[idx] = {
+                            ...prod,
+                            unitType,
+                            minQuantity: unitType === 'litre' ? Math.max(3, prod.minQuantity) : 1,
+                          };
+                          setProducts(next);
+                        }}
+                        className="rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white"
+                      >
+                        <option value="litre">litre</option>
+                        <option value="pack">pack</option>
+                      </select>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  {/* Litre Increments & Protein Configuration */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                        Product Name
+                      <label className="block text-[11px] font-bold text-slate-600">
+                        Standard Protein Description
                       </label>
                       <input
                         type="text"
-                        value={product.name}
+                        value={prod.standardProteinDesc || ''}
                         onChange={(e) => {
                           const next = [...products];
-                          next[index] = { ...product, name: e.target.value };
+                          next[idx] = { ...prod, standardProteinDesc: e.target.value };
                           setProducts(next);
                         }}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                        Category
+                      <label className="block text-[11px] font-bold text-slate-600">
+                        Premium Protein Description
                       </label>
-                      <select
-                        value={product.category}
+                      <input
+                        type="text"
+                        value={prod.premiumProteinDesc || ''}
                         onChange={(e) => {
                           const next = [...products];
-                          next[index] = {
-                            ...product,
-                            category: e.target.value as FoodCategory,
-                          };
+                          next[idx] = { ...prod, premiumProteinDesc: e.target.value };
                           setProducts(next);
                         }}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"
-                      >
-                        <option value="soup">Soup</option>
-                        <option value="rice">Rice</option>
-                        <option value="small_chops">Small Chops</option>
-                        <option value="bundle">Bundle / Catering</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                        Unit Type
-                      </label>
-                      <select
-                        value={product.unitType}
-                        onChange={(e) => {
-                          const next = [...products];
-                          next[index] = {
-                            ...product,
-                            unitType: e.target.value as FoodUnitType,
-                          };
-                          setProducts(next);
-                        }}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"
-                      >
-                        <option value="litre">Litre</option>
-                        <option value="portion">Portion</option>
-                        <option value="tray">Tray</option>
-                        <option value="serving">Serving</option>
-                        <option value="pack">Pack</option>
-                      </select>
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                      />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                        Selling Price (₦)
+                      <label className="block text-[11px] font-bold text-slate-600">
+                        Premium Protein Add-on (₦/{prod.unitType})
                       </label>
                       <input
                         type="number"
-                        placeholder="Optional"
-                        value={product.pricePerUnit ?? ''}
+                        value={prod.premiumProteinPrice ?? 0}
                         onChange={(e) => {
                           const next = [...products];
-                          next[index] = {
-                            ...product,
-                            pricePerUnit:
-                              e.target.value === '' ? null : Number(e.target.value),
+                          next[idx] = {
+                            ...prod,
+                            premiumProteinPrice: Math.max(0, Number(e.target.value) || 0),
                           };
                           setProducts(next);
                         }}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
                       />
                     </div>
+                  </div>
+
+                  {prod.unitType === 'litre' ? (
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                        Promo Price (₦)
+                      <label className="block text-[11px] font-bold text-slate-600">
+                        Available Litre Increments (comma-separated, values &ge; 3)
                       </label>
                       <input
-                        type="number"
-                        placeholder="Optional"
-                        value={product.promoPrice ?? ''}
+                        type="text"
+                        value={(prod.litreIncrements || [3, 4, 5, 6, 7, 8, 9, 10]).join(', ')}
                         onChange={(e) => {
+                          const nums = e.target.value
+                            .split(',')
+                            .map((s) => Math.floor(Number(s.trim())))
+                            .filter((n) => Number.isFinite(n) && n >= 3);
                           const next = [...products];
-                          next[index] = {
-                            ...product,
-                            promoPrice:
-                              e.target.value === '' ? null : Number(e.target.value),
+                          next[idx] = {
+                            ...prod,
+                            litreIncrements: nums.length > 0 ? nums : [3, 4, 5, 6, 7, 8, 9, 10],
                           };
                           setProducts(next);
                         }}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                       />
                     </div>
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                        Min Qty
-                      </label>
-                      <input
-                        type="number"
-                        min={1}
-                        value={product.minQuantity}
-                        onChange={(e) => {
-                          const next = [...products];
-                          next[index] = {
-                            ...product,
-                            minQuantity: Math.max(1, Number(e.target.value) || 1),
-                          };
-                          setProducts(next);
-                        }}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Internal Cost & Profit Management (Never visible to customers) */}
-                  {(() => {
-                    const cb = product.costBreakdown || { ingredientCost: 0, proteinCost: 0, packagingCost: 0, prepCost: 0 };
-                    const totalCost = cb.ingredientCost + cb.proteinCost + cb.packagingCost + cb.prepCost;
-                    const effectiveSell = product.promoPrice ?? product.pricePerUnit ?? 0;
-                    const estProfit = effectiveSell - totalCost;
-                    return (
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                        <div className="flex items-center justify-between text-[11px] font-bold">
-                          <span className="text-slate-700 uppercase">Internal Cost &amp; Profit (Admin Only)</span>
-                          <span className={estProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}>
-                            Est. Gross Profit: {formatNaira(estProfit)}
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                          {[
-                            { key: 'ingredientCost', label: 'Ingredient ₦' },
-                            { key: 'proteinCost', label: 'Protein ₦' },
-                            { key: 'packagingCost', label: 'Packaging ₦' },
-                            { key: 'prepCost', label: 'Prep/Ops ₦' },
-                          ].map((field) => (
-                            <div key={field.key}>
-                              <label className="block text-[10px] text-slate-500">{field.label}</label>
-                              <input
-                                type="number"
-                                min={0}
-                                value={(cb as any)[field.key] || ''}
-                                placeholder="0"
-                                onChange={(e) => {
-                                  const next = [...products];
-                                  next[index] = {
-                                    ...product,
-                                    costBreakdown: {
-                                      ...cb,
-                                      [field.key]: Math.max(0, Number(e.target.value) || 0),
-                                    },
-                                  };
-                                  setProducts(next);
-                                }}
-                                className="w-full px-2 py-1 rounded border border-slate-300 text-xs bg-white"
-                              />
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
-
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                      Image Path / URL
-                    </label>
-                    <input
-                      type="text"
-                      value={product.image}
-                      onChange={(e) => {
-                        const next = [...products];
-                        next[index] = { ...product, image: e.target.value };
-                        setProducts(next);
-                      }}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                      Short Description
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={product.description}
-                      onChange={(e) => {
-                        const next = [...products];
-                        next[index] = { ...product, description: e.target.value };
-                        setProducts(next);
-                      }}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"
-                    />
-                  </div>
+                  ) : null}
                 </div>
               ))}
             </div>
           </div>
         ) : null}
 
-        {/* PROTEINS TAB */}
-        {tab === 'proteins' ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <p className="text-xs text-slate-600">
-              Configure add-on prices for each protein option (leave blank if confirmed on
-              WhatsApp).
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {/* ── PROTEINS TAB ──────────────────────────────────────────────── */}
+        {tab === 'proteins' && !isKitchen ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-extrabold text-emerald-950">
+                  Simplified Protein Tiers (Standard & Premium)
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Per-product Standard & Premium descriptions and prices are configured in the
+                  Products tab.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => saveCatalog()}
+                className="px-4 py-2 rounded-xl bg-emerald-900 text-amber-300 text-xs font-extrabold"
+              >
+                Save Protein Defaults
+              </button>
+            </div>
+            <div className="space-y-2">
               {proteins.map((pr, idx) => (
-                <div
-                  key={pr.id}
-                  className="border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3"
-                >
-                  <label className="flex items-center gap-2 text-sm font-bold">
-                    <input
-                      type="checkbox"
-                      checked={pr.enabled}
-                      onChange={(e) => {
-                        const next = [...proteins];
-                        next[idx] = { ...pr, enabled: e.target.checked };
-                        setProteins(next);
-                      }}
-                    />
-                    {pr.name}
-                  </label>
+                <div key={pr.id} className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+                  <input
+                    type="text"
+                    value={pr.name}
+                    onChange={(e) => {
+                      const next = [...proteins];
+                      next[idx] = { ...pr, name: e.target.value };
+                      setProteins(next);
+                    }}
+                    className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold sm:col-span-2"
+                  />
                   <input
                     type="number"
-                    placeholder="Price (₦)"
                     value={pr.price ?? ''}
                     onChange={(e) => {
                       const next = [...proteins];
@@ -897,434 +1057,215 @@ export default function FoodsAdminClient() {
                       };
                       setProteins(next);
                     }}
-                    className="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs"
+                    className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
+                  <label className="inline-flex items-center gap-1.5 text-xs font-bold">
+                    <input
+                      type="checkbox"
+                      checked={pr.enabled}
+                      onChange={(e) => {
+                        const next = [...proteins];
+                        next[idx] = { ...pr, enabled: e.target.checked };
+                        setProteins(next);
+                      }}
+                    />
+                    Enabled
+                  </label>
                 </div>
               ))}
             </div>
           </div>
         ) : null}
 
-        {/* SETTINGS & TRACKING TAB */}
-        {tab === 'settings' && settings ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-              <h2 className="font-extrabold text-emerald-950 text-base">
-                WhatsApp &amp; Delivery Information
+        {/* ── DELIVERY ZONES & SETTINGS TAB ─────────────────────────────── */}
+        {tab === 'settings' && settings && !isKitchen ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-extrabold text-emerald-950">
+                Delivery Locations, Fees, WhatsApp & Tracking
               </h2>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    Primary WhatsApp
-                  </label>
-                  <input
-                    type="text"
-                    value={settings.primaryWhatsapp}
-                    onChange={(e) =>
-                      setSettings({ ...settings, primaryWhatsapp: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    Alternative Contact
-                  </label>
-                  <input
-                    type="text"
-                    value={settings.secondaryWhatsapp}
-                    onChange={(e) =>
-                      setSettings({ ...settings, secondaryWhatsapp: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-                  />
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => saveCatalog()}
+                className="px-4 py-2 rounded-xl bg-emerald-900 text-amber-300 text-xs font-extrabold inline-flex items-center gap-1.5"
+              >
+                <Save className="w-3.5 h-3.5" />
+                Save Settings
+              </button>
+            </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    Advance Order Hours
-                  </label>
-                  <input
-                    type="number"
-                    min={1}
-                    value={settings.deliveryLeadTimeHours}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        deliveryLeadTimeHours: Math.max(1, Number(e.target.value) || 7),
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    Fixed Delivery Fee (₦, optional)
-                  </label>
-                  <input
-                    type="number"
-                    placeholder="Blank = confirm by location"
-                    value={settings.deliveryFee ?? ''}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        deliveryFee:
-                          e.target.value === '' ? null : Number(e.target.value),
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-                  />
-                </div>
-              </div>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold text-slate-600 mb-1">
-                  Kitchen Location
+                  Primary WhatsApp ({normalizeNigerianWhatsapp(settings.primaryWhatsapp)})
                 </label>
                 <input
                   type="text"
-                  value={settings.location}
-                  onChange={(e) => setSettings({ ...settings, location: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  value={settings.primaryWhatsapp}
+                  onChange={(e) =>
+                    setSettings({ ...settings, primaryWhatsapp: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
                 />
               </div>
-
               <div>
                 <label className="block text-xs font-bold text-slate-600 mb-1">
-                  Delivery Availability Note
+                  Secondary WhatsApp ({normalizeNigerianWhatsapp(settings.secondaryWhatsapp)})
                 </label>
-                <textarea
-                  rows={2}
-                  value={settings.deliveryAvailability}
+                <input
+                  type="text"
+                  value={settings.secondaryWhatsapp}
                   onChange={(e) =>
-                    setSettings({ ...settings, deliveryAvailability: e.target.value })
+                    setSettings({ ...settings, secondaryWhatsapp: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
                 />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    Minimum Order Value (₦, excl. delivery)
-                  </label>
-                  <input
-                    type="number"
-                    min={50000}
-                    step={1000}
-                    value={settings.minimumOrderValueNgn ?? 50000}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        minimumOrderValueNgn: Math.max(50000, Number(e.target.value) || 50000),
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    Minimum Soup Quantity (Litres)
-                  </label>
-                  <input
-                    type="number"
-                    min={3}
-                    value={settings.minimumSoupLitres ?? 3}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        minimumSoupLitres: Math.max(3, Number(e.target.value) || 3),
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-                  />
-                </div>
-              </div>
             </div>
 
-            {/* Flexible Delivery Zones Manager */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="font-extrabold text-emerald-950 text-base">
-                    Delivery Zones &amp; Location Pricing
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Manage fees by distance, free promo delivery, or locations requiring manual confirmation.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">
+                  GA4 Measurement ID
+                </label>
+                <input
+                  type="text"
+                  value={settings.tracking.ga4MeasurementId}
+                  onChange={(e) =>
                     setSettings({
                       ...settings,
-                      deliveryZones: [
-                        ...(settings.deliveryZones || []),
-                        {
-                          id: `zone-${Date.now()}`,
-                          name: 'New Lagos Zone',
-                          feeNgn: 3000,
-                          isFreePromo: false,
-                          requiresConfirmation: false,
-                          estimatedWindow: '60–90 mins',
-                          enabled: true,
-                        },
-                      ],
+                      tracking: { ...settings.tracking, ga4MeasurementId: e.target.value },
                     })
                   }
-                  className="px-3 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  Add Zone
-                </button>
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
               </div>
-
-              <div className="space-y-3">
-                {(settings.deliveryZones || []).map((zone, idx) => (
-                  <div key={zone.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-xs">
-                    <div className="sm:col-span-4">
-                      <input
-                        type="text"
-                        value={zone.name}
-                        onChange={(e) => {
-                          const next = [...(settings.deliveryZones || [])];
-                          next[idx] = { ...zone, name: e.target.value };
-                          setSettings({ ...settings, deliveryZones: next });
-                        }}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold"
-                      />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <input
-                        type="number"
-                        placeholder="Fee (₦)"
-                        disabled={Boolean(zone.isFreePromo || zone.requiresConfirmation)}
-                        value={zone.feeNgn ?? ''}
-                        onChange={(e) => {
-                          const next = [...(settings.deliveryZones || [])];
-                          next[idx] = {
-                            ...zone,
-                            feeNgn: e.target.value === '' ? null : Math.max(0, Number(e.target.value)),
-                          };
-                          setSettings({ ...settings, deliveryZones: next });
-                        }}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white disabled:opacity-50"
-                      />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <input
-                        type="text"
-                        placeholder="Window"
-                        value={zone.estimatedWindow || ''}
-                        onChange={(e) => {
-                          const next = [...(settings.deliveryZones || [])];
-                          next[idx] = { ...zone, estimatedWindow: e.target.value };
-                          setSettings({ ...settings, deliveryZones: next });
-                        }}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white"
-                      />
-                    </div>
-                    <div className="sm:col-span-3 flex flex-wrap gap-2">
-                      <label className="inline-flex items-center gap-1 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={Boolean(zone.isFreePromo)}
-                          onChange={(e) => {
-                            const next = [...(settings.deliveryZones || [])];
-                            next[idx] = { ...zone, isFreePromo: e.target.checked };
-                            setSettings({ ...settings, deliveryZones: next });
-                          }}
-                        />
-                        Free Promo
-                      </label>
-                      <label className="inline-flex items-center gap-1 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={Boolean(zone.requiresConfirmation)}
-                          onChange={(e) => {
-                            const next = [...(settings.deliveryZones || [])];
-                            next[idx] = { ...zone, requiresConfirmation: e.target.checked };
-                            setSettings({ ...settings, deliveryZones: next });
-                          }}
-                        />
-                        Confirm Fee
-                      </label>
-                      <label className="inline-flex items-center gap-1 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={zone.enabled}
-                          onChange={(e) => {
-                            const next = [...(settings.deliveryZones || [])];
-                            next[idx] = { ...zone, enabled: e.target.checked };
-                            setSettings({ ...settings, deliveryZones: next });
-                          }}
-                        />
-                        Active
-                      </label>
-                    </div>
-                    <div className="sm:col-span-1 text-right">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const next = (settings.deliveryZones || []).filter((z) => z.id !== zone.id);
-                          setSettings({ ...settings, deliveryZones: next });
-                        }}
-                        className="text-red-600 hover:underline font-bold cursor-pointer"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  </div>
-                ))}
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">
+                  Google Ads ID
+                </label>
+                <input
+                  type="text"
+                  value={settings.tracking.googleAdsId}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      tracking: { ...settings.tracking, googleAdsId: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">
+                  Google Ads Conversion Label
+                </label>
+                <input
+                  type="text"
+                  value={settings.tracking.googleAdsConversionLabel}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      tracking: {
+                        ...settings.tracking,
+                        googleAdsConversionLabel: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">
+                  Meta Pixel ID
+                </label>
+                <input
+                  type="text"
+                  value={settings.tracking.metaPixelId || ''}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      tracking: { ...settings.tracking, metaPixelId: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-              <h2 className="font-extrabold text-emerald-950 text-base">
-                Google Ads, GTM &amp; GA4 Tracking Configuration
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    GTM_CONTAINER_ID
-                  </label>
+            <div className="space-y-2 pt-3 border-t">
+              <h3 className="text-sm font-extrabold text-emerald-950">Delivery Zones</h3>
+              {settings.deliveryZones.map((zone, idx) => (
+                <div key={zone.id} className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
                   <input
                     type="text"
-                    placeholder="GTM-XXXXXXX"
-                    value={settings.tracking.gtmContainerId}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        tracking: {
-                          ...settings.tracking,
-                          gtmContainerId: e.target.value,
-                        },
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+                    value={zone.name}
+                    onChange={(e) => {
+                      const zones = [...settings.deliveryZones];
+                      zones[idx] = { ...zone, name: e.target.value };
+                      setSettings({ ...settings, deliveryZones: zones });
+                    }}
+                    className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs sm:col-span-2"
                   />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    GA4_MEASUREMENT_ID
-                  </label>
                   <input
-                    type="text"
-                    placeholder="G-XXXXXXXXXX"
-                    value={settings.tracking.ga4MeasurementId}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        tracking: {
-                          ...settings.tracking,
-                          ga4MeasurementId: e.target.value,
-                        },
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+                    type="number"
+                    value={zone.feeNgn ?? ''}
+                    onChange={(e) => {
+                      const zones = [...settings.deliveryZones];
+                      zones[idx] = {
+                        ...zone,
+                        feeNgn: e.target.value === '' ? null : Number(e.target.value),
+                      };
+                      setSettings({ ...settings, deliveryZones: zones });
+                    }}
+                    placeholder="Fee (₦)"
+                    className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    GOOGLE_ADS_ID
+                  <label className="inline-flex items-center gap-1.5 text-xs font-bold">
+                    <input
+                      type="checkbox"
+                      checked={zone.enabled}
+                      onChange={(e) => {
+                        const zones = [...settings.deliveryZones];
+                        zones[idx] = { ...zone, enabled: e.target.checked };
+                        setSettings({ ...settings, deliveryZones: zones });
+                      }}
+                    />
+                    Enabled
                   </label>
-                  <input
-                    type="text"
-                    placeholder="AW-XXXXXXXXXX"
-                    value={settings.tracking.googleAdsId}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        tracking: {
-                          ...settings.tracking,
-                          googleAdsId: e.target.value,
-                        },
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
-                  />
                 </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
-                    GOOGLE_ADS_CONVERSION_LABEL
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Conversion Label"
-                    value={settings.tracking.googleAdsConversionLabel}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        tracking: {
-                          ...settings.tracking,
-                          googleAdsConversionLabel: e.target.value,
-                        },
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
-                  />
-                </div>
-              </div>
-
-              {/* Tracking Verification Checklist */}
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <h3 className="text-xs font-black uppercase text-emerald-950">
-                  Google Tracking Verification Checklist
-                </h3>
-                <ul className="text-xs text-slate-700 space-y-1">
-                  <li>✓ `page_view`, `view_item`, `select_item`, `add_to_cart`, `remove_from_cart` wired</li>
-                  <li>✓ `begin_checkout`, `add_delivery_info`, `click_whatsapp`, `generate_lead` wired</li>
-                  <li>✓ `purchase` blocked from firing on WhatsApp clicks (requires verified payment)</li>
-                  <li>✓ `GCLID`, `GBRAID`, and `WBRAID` preserved in session &amp; attached to orders</li>
-                  <li>✓ Consent-aware initialization active; zero customer PII sent to analytics</li>
-                </ul>
-              </div>
+              ))}
             </div>
           </div>
         ) : null}
 
-        {/* AUDIT LOG TAB */}
+        {/* ── AUDIT LOG TAB ─────────────────────────────────────────────── */}
         {tab === 'audit' ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <h2 className="font-extrabold text-emerald-950 text-base">
-              Admin Price &amp; Delivery-Fee Audit Log
-            </h2>
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <h2 className="text-lg font-extrabold text-emerald-950">Audit Log</h2>
             {auditLog.length === 0 ? (
-              <p className="text-xs text-slate-500">
-                No price or delivery-fee changes recorded yet. Changes saved in Products, Proteins, Delivery Zones, or Orders appear here automatically.
-              </p>
+              <p className="text-xs text-slate-500">No changes logged yet.</p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-200 text-slate-500">
-                      <th className="py-2 pr-3">Timestamp</th>
-                      <th className="py-2 pr-3">Action</th>
-                      <th className="py-2 pr-3">Item / Order</th>
-                      <th className="py-2 pr-3">Previous</th>
-                      <th className="py-2">Updated</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {auditLog.map((entry) => (
-                      <tr key={entry.id} className="border-b border-slate-100">
-                        <td className="py-2 pr-3 text-slate-500">
-                          {new Date(entry.timestamp).toLocaleString('en-NG')}
-                        </td>
-                        <td className="py-2 pr-3 font-mono text-[11px]">{entry.action}</td>
-                        <td className="py-2 pr-3 font-bold text-slate-800">{entry.entityName}</td>
-                        <td className="py-2 pr-3 text-slate-500">{entry.previousValue}</td>
-                        <td className="py-2 font-bold text-emerald-800">{entry.newValue}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="space-y-2">
+                {auditLog.map((entry) => (
+                  <div
+                    key={entry.id}
+                    className="text-xs border-b border-slate-100 pb-2 flex flex-wrap justify-between gap-2"
+                  >
+                    <span>
+                      <strong>{entry.entityName}</strong> ({entry.action}) — {entry.previousValue}{' '}
+                      → {entry.newValue}
+                    </span>
+                    <span className="text-slate-500">
+                      [{entry.actorRole || 'owner'}] {entry.timestamp}
+                    </span>
+                  </div>
+                ))}
               </div>
             )}
           </div>
         ) : null}
-      </div>
+      </main>
     </div>
   );
 }

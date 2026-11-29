@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { resolveAdminRequest } from '@/lib/commerce/adminAuth';
+import { resolveWorkspaceAuth } from '@/lib/commerce/adminAuth';
 import {
   addTenantSupplier,
   getTenantInventorySnapshot,
@@ -8,21 +8,21 @@ import {
 } from '@/lib/commerce/inventory';
 
 export async function GET(request: NextRequest) {
-  const admin = await resolveAdminRequest(request);
-  if (!admin) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  const requestedTenantId = request.nextUrl.searchParams.get('tenantId');
+  const auth = await resolveWorkspaceAuth(request, requestedTenantId);
+  if (!auth) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
 
-  const tenantId = request.nextUrl.searchParams.get('tenantId') || 'bethelmind_internal';
-  const snapshot = await getTenantInventorySnapshot(tenantId);
+  const snapshot = await getTenantInventorySnapshot(auth.tenantId);
   return NextResponse.json({ success: true, ...snapshot });
 }
 
 export async function POST(request: NextRequest) {
-  const admin = await resolveAdminRequest(request);
-  if (!admin) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-
   try {
     const body = await request.json();
-    const tenantId = String(body.tenantId || 'bethelmind_internal');
+    const auth = await resolveWorkspaceAuth(request, body?.tenantId);
+    if (!auth) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+
+    const tenantId = auth.tenantId;
 
     if (body.action === 'add_supplier') {
       if (!body.name || !body.phone) {

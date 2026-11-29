@@ -16,8 +16,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Bethelmind Digital Solutions | AI Lead Generation & Business Automation Nigeria",
-  description: "Capture 3.5x more paying clients with AI-assisted WhatsApp enquiry handling, Lagos B2B lead harvesting, Solar Quote Pro, and automated Moniepoint payment verification.",
+  title: "Bethelmind Digital Solutions | SME Websites, WhatsApp Automation, Foods & Research Nigeria",
+  description: "Pay once, own it forever (₦0 monthly fees). Launch your Nigerian SME website + 24/7 WhatsApp auto-closer in 48 hours from ₦80,000, order fresh 3L+ Nigerian soups, or get MSc/MBA/PhD data analysis.",
   metadataBase: new URL('https://www.bethelmindanalytics.com'),
   manifest: '/manifest.json',
   appleWebApp: {
@@ -39,20 +39,15 @@ export const metadata: Metadata = {
     canonical: 'https://www.bethelmindanalytics.com',
   },
   keywords: [
-    'AI lead generation Nigeria',
-    'Lagos B2B lead database',
-    'WhatsApp automation Lagos',
-    'AI customer care agent Nigeria',
-    'Solar Quote Pro calculator',
-    'Nigerian business automation',
-    'WhatsApp voice note generator',
-    'Lagos enterprise lead harvester',
-    'Automated B2B outreach Nigeria',
-    'AI sales agent Lagos',
-    'Paystack payment autoresponder Nigeria',
-    'Moniepoint automated business verification',
-    'Abuja corporate email leads',
-    'Port Harcourt business directory scraper'
+    'Nigerian SME website design',
+    'WhatsApp automation Nigeria no monthly fee',
+    'one-time business website Lagos',
+    '24/7 WhatsApp auto closer Nigeria',
+    'Solar BOQ quote calculator Nigeria',
+    'Moniepoint Paystack payment verification',
+    'order fresh Nigerian soups in litres Lagos',
+    'MSc MBA PhD SPSS STATA data analysis Nigeria',
+    'Bethelmind Digital Solutions',
   ],
   authors: [{ name: 'Bethelmind Digital Solutions', url: 'https://www.bethelmindanalytics.com' }],
   creator: 'Bethelmind Digital Solutions',
@@ -75,8 +70,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Bethelmind Digital Solutions — AI Lead Generation & Business Automation Nigeria',
-    description: 'Never lose another paying client to slow replies. Automated WhatsApp AI agent, instant sector calculator quotes, Lagos B2B leads, and Moniepoint/Paystack payment verification.',
+    title: 'Bethelmind Digital Solutions — Pay Once, No Monthly Fees (Websites, Foods & Research)',
+    description: '48-hour SME websites & 24/7 WhatsApp auto-closers from ₦80,000 one-time (50% deposit), fresh 3L+ Nigerian soups & meal packs, and MSc/MBA/PhD data analysis.',
     url: 'https://www.bethelmindanalytics.com',
     siteName: 'Bethelmind Digital Solutions',
     locale: 'en_NG',
@@ -86,14 +81,14 @@ export const metadata: Metadata = {
         url: 'https://www.bethelmindanalytics.com/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Bethelmind Digital Solutions AI Lead Generation Platform Nigeria',
+        alt: 'Bethelmind Digital Solutions — Websites, WhatsApp Automation, Foods & Research Nigeria',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bethelmind Digital Solutions — AI Lead Generation & Business Automation Nigeria',
-    description: 'AI-assisted WhatsApp sales agent, lead harvesting, CRM, and solar quote calculators for Nigerian businesses.',
+    title: 'Bethelmind Digital Solutions — Pay Once, No Monthly Fees',
+    description: 'Launch your business website & 24/7 WhatsApp auto-closer in 48 hours from ₦80,000 one-time (₦0 monthly fees), order fresh soups, or get MSc/PhD data analysis.',
     images: ['https://www.bethelmindanalytics.com/og-image.png'],
   },
 };
@@ -107,7 +102,7 @@ const jsonLdSchema = {
       name: 'Bethelmind Digital Solutions',
       url: 'https://www.bethelmindanalytics.com',
       logo: 'https://www.bethelmindanalytics.com/favicon.ico',
-      description: 'Nigeria’s premier AI-powered lead generation and sales automation suite. Offering 24/7 WhatsApp AI customer care agents, Lagos B2B business lead harvesting, Solar Quote Pro calculators, and automated bank transfer verification.',
+      description: 'CAC-certified Nigerian enterprise (Reg: 9912717) delivering one-time 48-hour SME websites & 24/7 WhatsApp auto-closers (₦0 monthly fees), fresh bulk Nigerian soups & meal packs, and confidential MSc/MBA/PhD research support.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Lagos',
@@ -118,7 +113,7 @@ const jsonLdSchema = {
         '@type': 'ContactPoint',
         contactType: 'customer support & sales',
         telephone: '+2348022791227',
-        email: 'contact@bethelmindanalytics.com',
+        email: 'bethelmindrecruit@gmail.com',
         availableLanguage: ['en', 'en-NG'],
       },
     },
@@ -231,13 +226,12 @@ export default function RootLayout({
             }}
           />
         ) : null}
-        {process.env.NEXT_PUBLIC_META_PIXEL_ID ? (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('consent','revoke');fbq('init','${process.env.NEXT_PUBLIC_META_PIXEL_ID}');`
-            }}
-          />
-        ) : null}
+        {/* Meta Pixel — ID sourced from env or hardcoded fallback */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('consent','revoke');fbq('init','${process.env.NEXT_PUBLIC_META_PIXEL_ID || '1175608894952827'}');`
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />

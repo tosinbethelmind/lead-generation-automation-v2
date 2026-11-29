@@ -24,13 +24,17 @@ interface OutstandingBalanceItem {
 }
 
 interface AdminQuotationsPanelProps {
-  adminToken: string;
+  adminToken?: string;
+  tenantToken?: string;
+  lockedTenantId?: string;
   onStatusMsg: (msg: string | null) => void;
   onOrderCreated?: () => void;
 }
 
 export default function AdminQuotationsPanel({
-  adminToken,
+  adminToken = '',
+  tenantToken = '',
+  lockedTenantId,
   onStatusMsg,
   onOrderCreated,
 }: AdminQuotationsPanelProps) {
@@ -53,15 +57,18 @@ export default function AdminQuotationsPanel({
   const authHeaders = (): Record<string, string> => ({
     'Content-Type': 'application/json',
     ...(adminToken ? { Authorization: `Bearer ${adminToken}` } : {}),
+    ...(tenantToken ? { 'x-tenant-token': tenantToken } : {}),
   });
 
   const loadQuotations = async () => {
     setLoading(true);
     try {
-      const headers: Record<string, string> = adminToken
-        ? { Authorization: `Bearer ${adminToken}` }
-        : {};
-      const res = await fetch('/api/commerce/quotations', { headers });
+      const headers: Record<string, string> = {
+        ...(adminToken ? { Authorization: `Bearer ${adminToken}` } : {}),
+        ...(tenantToken ? { 'x-tenant-token': tenantToken } : {}),
+      };
+      const query = lockedTenantId ? `?tenantId=${encodeURIComponent(lockedTenantId)}` : '';
+      const res = await fetch(`/api/commerce/quotations${query}`, { headers });
       const data = await res.json();
       if (data?.success) {
         setQuotations(data.quotations || []);
@@ -78,7 +85,7 @@ export default function AdminQuotationsPanel({
 
   useEffect(() => {
     loadQuotations();
-  }, [adminToken]);
+  }, [adminToken, tenantToken, lockedTenantId]);
 
   const subtotalNgn = lineItems.reduce(
     (sum, li) => sum + Math.max(1, li.quantity) * Math.max(0, li.unitPriceNgn),

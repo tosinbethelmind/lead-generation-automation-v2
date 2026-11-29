@@ -128,7 +128,7 @@ export async function GET(req: NextRequest) {
     }
 
     if (!cacheHit) {
-      theme = getDesignTheme(lead.category, leadId);
+      theme = getDesignTheme(lead.category, leadId, lead.name);
       let generatedResponse: any = null;
       try {
         const { generateCopyWithProviders } = await import('@/lib/llmProvider');

@@ -13,7 +13,9 @@ import {
   Building2, 
   ExternalLink,
   ShieldCheck,
-  AlertTriangle
+  AlertTriangle,
+  X,
+  Lock
 } from 'lucide-react';
 
 export interface WhatsAppLeadMagnetProps {

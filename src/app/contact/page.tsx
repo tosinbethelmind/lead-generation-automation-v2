@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -22,30 +22,67 @@ export default function ContactPage() {
   const [industry, setIndustry] = useState('Solar & Renewable Energy');
   const [location, setLocation] = useState('Lagos');
   const [hasWebsite, setHasWebsite] = useState('no');
-  const [preferredPlan, setPreferredPlan] = useState('starter');
+  const [preferredPlan, setPreferredPlan] = useState('google_whatsapp');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [notes, setNotes] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [submittedWaUrl, setSubmittedWaUrl] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const adminPhone = '2348022791227';
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    const cleanBusiness = businessName.trim();
+    const cleanPhone = phoneNumber.trim();
+    if (!cleanBusiness) {
+      setFormError('Please enter your business or company name.');
+      return;
+    }
+    if (cleanPhone.replace(/\D/g, '').length < 10) {
+      setFormError('Please enter a valid 10–14 digit WhatsApp phone number.');
+      return;
+    }
+
+    setFormError('');
+    setIsSubmitting(true);
 
     const message = encodeURIComponent(
       `Hello Bethelmind Lagos Demo Desk!\n\nI want to schedule a live demo for our business:\n` +
-      `• Business: *${businessName || 'My Business'}*\n` +
+      `• Business: *${cleanBusiness}*\n` +
       `• Industry: *${industry}*\n` +
       `• Location: *${location}*\n` +
       `• Has Website?: *${hasWebsite === 'yes' ? 'Yes (Want 1-Line Embed)' : 'No (Need Official Mobile Website)'}*\n` +
       `• Target Plan: *${preferredPlan.toUpperCase()}*\n` +
-      `• Contact Phone: *${phoneNumber || 'N/A'}*\n` +
-      (notes ? `• Specific Notes: ${notes}\n\n` : `\n`) +
+      `• Contact Phone: *${cleanPhone}*\n` +
+      (notes.trim() ? `• Specific Notes: ${notes.trim()}\n\n` : `\n`) +
       `Please issue our 48-Hour Prototype Scope and connect with our team.`
     );
+    const waUrl = `https://wa.me/${adminPhone}?text=${message}`;
+    setSubmittedWaUrl(waUrl);
 
-    window.open(`https://wa.me/${adminPhone}?text=${message}`, '_blank');
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanBusiness,
+          businessName: cleanBusiness,
+          phone: cleanPhone,
+          service: `${industry} (${preferredPlan})`,
+          notes: notes.trim(),
+          source: 'contact_page',
+        }),
+      }).catch(() => {});
+    } finally {
+      setIsSubmitting(false);
+      setSubmitted(true);
+    }
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -98,7 +135,7 @@ export default function ContactPage() {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Apex Solar Systems Ltd"
+                  placeholder="e.g. Zenith Solar Systems Ltd"
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl bg-[#0a0e17] border border-white/[0.08] text-[#f5f3ef] text-xs placeholder:text-[#c9c4bc]/40 focus:outline-none focus:border-[#d4af37] transition-colors"
@@ -174,11 +211,11 @@ export default function ContactPage() {
                     onChange={(e) => setPreferredPlan(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-[#0a0e17] border border-white/[0.08] text-[#f5f3ef] text-xs focus:outline-none focus:border-[#d4af37] transition-colors"
                   >
-                    <option value="starter">Starter Activation (₦35k dep / ₦65k total)</option>
-                    <option value="pro">Corporate Pro Suite (₦60k dep / ₦120k total)</option>
-                    <option value="enterprise">Enterprise Web + APK (₦85k dep / ₦175k total)</option>
+                    <option value="google_whatsapp">Google Visibility + WhatsApp AI (₦80k / ₦40k dep)</option>
+                    <option value="deposit_booking">24/7 Booking + Deposit Lock (₦80k / ₦40k dep)</option>
+                    <option value="solar_boq">Solar Sizing + WhatsApp BOQ (₦95k / ₦45k dep)</option>
+                    <option value="full_turnkey">Full Turnkey Custom Domain Suite (₦150k / ₦75k dep)</option>
                     <option value="embed">1-Line Embed Only (₦35k one-time)</option>
-                    <option value="outright">Outright Code Buyout (₦325k full IP)</option>
                   </select>
                 </div>
               </div>
@@ -210,12 +247,37 @@ export default function ContactPage() {
                 />
               </div>
 
+              {formError && (
+                <div role="alert" className="px-3.5 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">
+                  {formError}
+                </div>
+              )}
+
+              {submitted && submittedWaUrl && (
+                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2.5 text-xs">
+                  <div className="font-bold text-emerald-400">Consultation Request Ready!</div>
+                  <p className="text-[#c9c4bc]">
+                    If WhatsApp did not open automatically, tap below to send your brief directly to our Lagos Solutions Desk.
+                  </p>
+                  <a
+                    href={submittedWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Open WhatsApp Chat</span>
+                  </a>
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#aa8620] hover:from-[#dfbc46] hover:to-[#b89329] text-[#070b14] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#d4af37]/20 active:scale-95"
+                disabled={isSubmitting}
+                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#aa8620] hover:from-[#dfbc46] hover:to-[#b89329] disabled:opacity-60 text-[#070b14] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#d4af37]/20 active:scale-95"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
-                <span>Launch Live WhatsApp Demo Consultation &rarr;</span>
+                <span>{isSubmitting ? 'Preparing Consultation...' : 'Launch Live WhatsApp Demo Consultation →'}</span>
               </button>
 
               <p className="text-[11px] text-[#c9c4bc]/70 text-center font-light pt-1">

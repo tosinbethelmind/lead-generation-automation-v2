@@ -43,6 +43,7 @@ const PASSTHROUGH_PREFIXES = [
   '/affiliates',
   '/affiliate',
   '/thank-you',
+  '/foods',
 ];
 
 export async function proxy(req: NextRequest) {
@@ -70,6 +71,22 @@ export async function proxy(req: NextRequest) {
           },
         }
       );
+    }
+  }
+
+  // ── 0b. Dedicated Foods Subdomain (foods.bethelmindanalytics.com) ──────────
+  const reqHost = (req.headers.get('host') || '').split(':')[0].toLowerCase();
+  if (reqHost.startsWith('foods.')) {
+    if (pathname === '/' || pathname === '') {
+      url.pathname = '/foods';
+      return NextResponse.rewrite(url);
+    }
+    if (pathname === '/admin') {
+      url.pathname = '/foods/admin';
+      return NextResponse.rewrite(url);
+    }
+    if (!pathname.startsWith('/api/admin')) {
+      return NextResponse.next();
     }
   }
 
@@ -188,6 +205,17 @@ export async function proxy(req: NextRequest) {
       return NextResponse.next();
     }
     const subdomain = parts[0];
+    if (subdomain === 'foods') {
+      if (pathname === '/' || pathname === '') {
+        url.pathname = '/foods';
+        return NextResponse.rewrite(url);
+      }
+      if (pathname === '/admin') {
+        url.pathname = '/foods/admin';
+        return NextResponse.rewrite(url);
+      }
+      return NextResponse.next();
+    }
     if (MAIN_DOMAINS.has(subdomain) || RESERVED_SUBDOMAINS.has(subdomain)) {
       return NextResponse.next();
     }

@@ -1,5 +1,5 @@
 // Bethelmind Digital Solutions - High Performance Service Worker
-const CACHE_NAME = 'bethelmind-v1';
+const CACHE_NAME = 'bethelmind-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/manifest.json',
@@ -31,8 +31,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Ignore non-GET and chrome-extension requests
-  if (event.request.method !== 'GET' || !url.protocol.startsWith('http')) {
+  // Ignore non-GET, chrome-extension, and Next.js internal/dev bundles so JS/CSS never go stale
+  if (
+    event.request.method !== 'GET' ||
+    !url.protocol.startsWith('http') ||
+    url.pathname.startsWith('/_next/')
+  ) {
     return;
   }
 

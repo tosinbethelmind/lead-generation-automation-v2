@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import GroupedAdLanding from '@/components/ads/GroupedAdLanding';
 
 export const metadata: Metadata = {
-  title: 'Academic Research & Statistical Analysis | Bethelmind Analytics',
+  title: 'Academic Research & Statistical Analysis | Bethelmind Digital Solutions',
   description:
     'SPSS, STATA & NVivo statistical analysis (from ₦45k), MSc/MBA research methodology consultation (from ₦75k), and PhD methodology advisory (from ₦150k).',
   robots: { index: false, follow: false },

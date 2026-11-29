@@ -1160,8 +1160,9 @@ export default function SectorToolsSection({ selectedIndustry, setSelectedIndust
                 style={{
                   padding: '14px',
                   borderRadius: 14,
-                  background: 'linear-gradient(135deg, #d4af37 0%, #aa8620 100%)', color: '#070b14', boxShadow: '0 8px 24px rgba(212,175,55,0.25)',
-                  color: '#fff',
+                  background: 'linear-gradient(135deg, #d4af37 0%, #aa8620 100%)',
+                  color: '#070b14',
+                  boxShadow: '0 8px 24px rgba(212,175,55,0.25)',
                   border: 'none',
                   fontWeight: 900,
                   fontSize: '0.96rem',
@@ -1169,8 +1170,7 @@ export default function SectorToolsSection({ selectedIndustry, setSelectedIndust
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: 8,
-                  boxShadow: '0 8px 24px rgba(6,182,212,0.3)'
+                  gap: 8
                 }}
               >
                 {modal.loading

@@ -10,6 +10,7 @@ declare global {
   interface Window {
     dataLayer?: Array<Record<string, unknown>>;
     gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -125,20 +126,36 @@ export function trackFoodsEvent(
     const { event: _ev, ...gtagParams } = safePayload;
     window.gtag('event', eventName, gtagParams);
 
-    // Fire Google Ads conversion ONLY on generate_lead (lead conversion) or purchase (verified payment)
-    // Never count every WhatsApp click as a purchase!
-    const cfg = options?.trackingConfig;
-    if (
-      eventName === 'generate_lead' &&
-      cfg?.googleAdsId &&
-      cfg?.googleAdsConversionLabel
-    ) {
+    const adsId = options?.trackingConfig?.googleAdsId?.trim();
+    const adsLabel = options?.trackingConfig?.googleAdsConversionLabel?.trim();
+    // Strictly fire Google Ads conversion ONLY on confirmed purchase (NEVER on ordinary WhatsApp clicks)
+    if (eventName === 'purchase' && adsId && adsLabel) {
       window.gtag('event', 'conversion', {
-        send_to: `${cfg.googleAdsId}/${cfg.googleAdsConversionLabel}`,
-        transaction_id: params.transaction_id || undefined,
-        value: typeof params.value === 'number' ? params.value : 0,
+        send_to: `${adsId}/${adsLabel}`,
+        value: Number(params.value) || 0,
         currency: 'NGN',
+        transaction_id: params.transaction_id || '',
       });
+    }
+  }
+
+  // Meta Pixel mapping (strictly avoid firing Purchase on ordinary WhatsApp clicks)
+  if (typeof window.fbq === 'function' && options?.trackingConfig?.metaPixelId?.trim()) {
+    const value = Number(params.value) || 0;
+    if (eventName === 'page_view') {
+      window.fbq('track', 'PageView');
+    } else if (eventName === 'view_item') {
+      window.fbq('track', 'ViewContent', { currency: 'NGN', value });
+    } else if (eventName === 'add_to_cart') {
+      window.fbq('track', 'AddToCart', { currency: 'NGN', value });
+    } else if (eventName === 'begin_checkout') {
+      window.fbq('track', 'InitiateCheckout', { currency: 'NGN', value });
+    } else if (eventName === 'generate_lead') {
+      window.fbq('track', 'Lead', { currency: 'NGN', value });
+    } else if (eventName === 'purchase') {
+      window.fbq('track', 'Purchase', { currency: 'NGN', value });
+    } else if (eventName === 'click_whatsapp') {
+      window.fbq('trackCustom', 'WhatsAppClick', { source: params.source || 'button' });
     }
   }
 }

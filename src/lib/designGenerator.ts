@@ -283,21 +283,37 @@ const LUXURY_STYLE_MATRICES: Array<{
   }
 ];
 
-export function getDesignTheme(category: string, leadIdSeed?: string): DesignTheme {
-  const cat = category.toLowerCase();
+/**
+ * Resolves a canonical sector key from business name and category,
+ * prioritizing explicit business-name signals over noisy directory categories.
+ */
+function resolveSectorSignal(category: string, name?: string): string {
+  const nameLower = (name || '').toLowerCase();
+  const catLower = (category || '').toLowerCase();
+  if (/(\bcar\s*hire\b|\bcar\b|\bcars\b|auto|motor|vehicle|tokunbo|dealership|mechanic)/.test(nameLower)) {
+    return `${nameLower} ${catLower}`;
+  }
+  if (/solar|inverter|lifepo4|clinic|hospital|pharmacy|dental|salon|spa|hotel|shortlet|logistics|haulage|real\s*estate/.test(nameLower)) {
+    return `${nameLower} ${catLower}`;
+  }
+  return catLower;
+}
+
+export function getDesignTheme(category: string, leadIdSeed?: string, businessName?: string): DesignTheme {
+  const cat = resolveSectorSignal(category, businessName);
   const seed = hashString((leadIdSeed || '') + category);
 
   let sectorKey = 'hospitality';
-  if (/hotel|shortlet|apartment|suite|hospitality|resort|lodge|dining|lounge|restaurant/.test(cat)) sectorKey = 'hospitality';
-  else if (/estate|property|home|realty|housing|developer|land/.test(cat)) sectorKey = 'realestate';
+  if (/(\bcar\s*hire\b|\bcar\b|\bcars\b|auto|motor|vehicle|tokunbo|dealership|mechanic)/.test(cat)) sectorKey = 'automotive';
+  else if (/solar|inverter|energy|battery|power|lifepo4/.test(cat)) sectorKey = 'solar';
   else if (/medical|clinic|doctor|health|hospital|pharmacy|dental|lab/.test(cat)) sectorKey = 'medical';
-  else if (/car|auto|motor|vehicle|tokunbo|dealership|mechanic/.test(cat)) sectorKey = 'automotive';
+  else if (/hotel|shortlet|apartment|suite|hospitality|resort|lodge|dining|lounge|restaurant/.test(cat)) sectorKey = 'hospitality';
+  else if (/estate|property|home|realty|housing|developer|land/.test(cat)) sectorKey = 'realestate';
   else if (/school|academy|education|college|creche|tutor/.test(cat)) sectorKey = 'education';
   else if (/law|legal|attorney|solicitor|advocate|barrister|cac/.test(cat)) sectorKey = 'legal';
   else if (/boutique|fashion|style|beauty|salon|spa|hair|cloth/.test(cat)) sectorKey = 'boutique';
   else if (/logistics|haulage|courier|dispatch|delivery|freight|cargo|truck/.test(cat)) sectorKey = 'logistics';
   else if (/event|hall|banquet|decor|cater|party|wedding/.test(cat)) sectorKey = 'events';
-  else if (/solar|inverter|energy|battery|power|lifepo4/.test(cat)) sectorKey = 'solar';
   else if (/security|cctv|surveillance|guard|alarm|access control|spy|tracking/.test(cat)) sectorKey = 'security';
 
   // Base profile for sector
@@ -435,8 +451,8 @@ Generate a JSON object with exactly this structure (respond ONLY with valid JSON
 }
 
 export function buildFallbackCopy(lead: any): GeneratedCopy {
-  const cat = (lead.category || '').toLowerCase();
   const name = lead.name || 'Valued Business';
+  const cat = resolveSectorSignal(lead.category || '', name);
   const area = lead.area || lead.city || 'Lagos';
   const hasWebsite = !!(lead.website && lead.website.trim() && lead.website.toLowerCase() !== 'none');
 

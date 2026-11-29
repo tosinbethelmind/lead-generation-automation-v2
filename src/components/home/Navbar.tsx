@@ -7,10 +7,9 @@ import { BRAND_IDENTITY } from '@/lib/commerce/brandIdentity';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/home' },
-  { label: 'Digital Business Solutions', href: '/business-solutions' },
-  { label: 'Business Automation', href: '/business-automation' },
-  { label: 'Business Intelligence', href: '/business-intelligence' },
-  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'Food', href: '/foods' },
+  { label: 'Academic', href: '/academic-research' },
+  { label: 'Business Solutions', href: '/business-solutions' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -24,6 +23,15 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
 
   const waLink = `https://wa.me/${BRAND_IDENTITY.whatsappNumber}?text=${encodeURIComponent(
     `Hello ${BRAND_IDENTITY.companyName}! I would like to discuss a website, automation, or research project.`
@@ -48,7 +56,7 @@ export default function Navbar() {
         </div>
         <div className="flex flex-col min-w-0">
           <span className="text-xs sm:text-sm font-bold text-[#f5f3ef] tracking-tight leading-tight truncate">
-            Bethelmind Analytics &amp; Digital Solutions
+            {BRAND_IDENTITY.companyName}
           </span>
           <span className="text-[10px] text-[#c9c4bc]/75 hidden sm:flex items-center gap-1.5 mt-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]" />
@@ -81,6 +89,7 @@ export default function Navbar() {
         </a>
 
         <button
+          type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           className="xl:hidden p-2 rounded-xl bg-white/[0.05] text-slate-200 hover:bg-white/10"
           aria-label="Toggle navigation menu"

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import {
+  CateringEnquiry,
   DeliveryZoneConfig,
   FoodOrder,
   FoodProduct,
@@ -9,6 +10,10 @@ import {
   FoodsStoreData,
   ProteinOption,
 } from './foods-types';
+import {
+  DEFAULT_LITRE_INCREMENTS,
+  STRICT_MIN_LITRES_PER_PRODUCT,
+} from './foods-pricing';
 
 const BUNDLED_STORE_PATH = path.join(process.cwd(), 'local_db', 'foods_store.json');
 const RUNTIME_STORE_PATH = process.env.VERCEL
@@ -16,44 +21,24 @@ const RUNTIME_STORE_PATH = process.env.VERCEL
   : BUNDLED_STORE_PATH;
 
 export const DEFAULT_PRODUCTS: FoodProduct[] = [
-  {
-    id: 'jollof-rice-chicken',
-    name: 'Jollof Rice & Chicken',
-    category: 'rice',
-    description:
-      'Smoky party-style Nigerian Jollof rice cooked in rich tomato-pepper base, served with spiced golden chicken.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'litre',
-    pricePerUnit: 8500,
-    minQuantity: 1,
-    enabled: true,
-    supportsProteins: true,
-  },
-  {
-    id: 'fried-rice-chicken',
-    name: 'Fried Rice & Chicken',
-    category: 'rice',
-    description:
-      'Fragrant Nigerian fried rice tossed with fresh vegetables, sweet corn, and tender seasoned chicken.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'litre',
-    pricePerUnit: 9000,
-    minQuantity: 1,
-    enabled: true,
-    supportsProteins: true,
-  },
+  // ── CATEGORY A: NIGERIAN SOUPS (MINIMUM 3 LITRES PER SOUP TYPE) ──────────
   {
     id: 'egusi-soup',
     name: 'Egusi Soup',
     category: 'soup',
     description:
-      'Rich melon seed soup slow-simmered with ugwu greens, palm oil, crayfish, and your choice of proteins.',
+      'Rich melon seed soup slow-simmered with fresh ugwu greens, palm oil, crayfish, and traditional spices.',
     image: '/foods/egusi-soup.jpg',
     unitType: 'litre',
-    pricePerUnit: 9500,
-    minQuantity: 1,
+    pricePerUnit: 20000,
+    minQuantity: 3,
+    litreIncrements: DEFAULT_LITRE_INCREMENTS,
     enabled: true,
     supportsProteins: true,
+    standardProteinDesc: 'Assorted Beef, Ponmo & Dry Fish',
+    premiumProteinDesc: 'Extra Beef, Goat Meat, Stockfish, Dry Fish & Ponmo',
+    premiumProteinPrice: 4000,
+    costBreakdown: { ingredientCost: 8500, proteinCost: 4200, packagingCost: 600, prepCost: 1200 },
   },
   {
     id: 'ogbono-soup',
@@ -61,12 +46,17 @@ export const DEFAULT_PRODUCTS: FoodProduct[] = [
     category: 'soup',
     description:
       'Authentic silky Ogbono draw soup seasoned with traditional spices, leafy greens, and rich stock.',
-    image: '/foods/egusi-soup.jpg',
+    image: '/foods/ogbono-soup.jpg',
     unitType: 'litre',
-    pricePerUnit: 9500,
-    minQuantity: 1,
+    pricePerUnit: 20000,
+    minQuantity: 3,
+    litreIncrements: DEFAULT_LITRE_INCREMENTS,
     enabled: true,
     supportsProteins: true,
+    standardProteinDesc: 'Assorted Beef, Ponmo & Stockfish',
+    premiumProteinDesc: 'Extra Beef, Goat Meat, Dry Fish & Ponmo',
+    premiumProteinPrice: 4000,
+    costBreakdown: { ingredientCost: 8400, proteinCost: 4200, packagingCost: 600, prepCost: 1200 },
   },
   {
     id: 'afang-soup',
@@ -76,344 +66,380 @@ export const DEFAULT_PRODUCTS: FoodProduct[] = [
       'Hearty Efik-Ibibio delicacy packed with finely shredded okazi leaves, waterleaf, and rich palm oil.',
     image: '/foods/afang-soup.jpg',
     unitType: 'litre',
-    pricePerUnit: 11000,
-    minQuantity: 1,
+    pricePerUnit: 23000,
+    minQuantity: 3,
+    litreIncrements: DEFAULT_LITRE_INCREMENTS,
     enabled: true,
     supportsProteins: true,
+    standardProteinDesc: 'Assorted Beef, Periwinkle & Stockfish',
+    premiumProteinDesc: 'Extra Beef, Goat Meat, Periwinkle, Stockfish & Dry Fish',
+    premiumProteinPrice: 4500,
+    costBreakdown: { ingredientCost: 9800, proteinCost: 4800, packagingCost: 600, prepCost: 1400 },
   },
   {
     id: 'edikangikong-soup',
     name: 'Edikangikong Soup',
     category: 'soup',
     description:
-      'Nutritious double-vegetable soup made with fresh ugwu and waterleaf, bursting with authentic flavour.',
-    image: '/foods/afang-soup.jpg',
+      'Nutrient-rich vegetable soup made with fresh ugwu, waterleaf, dry fish, and tender assorted meats.',
+    image: '/foods/edikangikong-soup.jpg',
     unitType: 'litre',
-    pricePerUnit: 11500,
-    minQuantity: 1,
+    pricePerUnit: 23000,
+    minQuantity: 3,
+    litreIncrements: DEFAULT_LITRE_INCREMENTS,
     enabled: true,
     supportsProteins: true,
+    standardProteinDesc: 'Assorted Beef, Dry Fish & Ponmo',
+    premiumProteinDesc: 'Extra Beef, Goat Meat, Stockfish & Dry Fish',
+    premiumProteinPrice: 4500,
+    costBreakdown: { ingredientCost: 9800, proteinCost: 4800, packagingCost: 600, prepCost: 1400 },
   },
   {
-    id: 'assorted-meat-soup',
-    name: 'Assorted Meat Soup',
+    id: 'efo-riro',
+    name: 'Efo Riro',
     category: 'soup',
     description:
-      'Generous medley of slow-cooked beef, shaki, cow foot, and assorted cuts in a deeply flavoured broth.',
-    image: '/foods/egusi-soup.jpg',
+      'Rich Yorùbá spinach vegetable stew cooked in blended bell peppers, locust beans, palm oil, and assorted meats.',
+    image: '/foods/efo-riro.jpg',
+    unitType: 'litre',
+    pricePerUnit: 21000,
+    minQuantity: 3,
+    litreIncrements: DEFAULT_LITRE_INCREMENTS,
+    enabled: true,
+    supportsProteins: true,
+    standardProteinDesc: 'Assorted Beef, Ponmo & Smoked Fish',
+    premiumProteinDesc: 'Extra Beef, Goat Meat, Stockfish & Smoked Fish',
+    premiumProteinPrice: 4000,
+    costBreakdown: { ingredientCost: 8900, proteinCost: 4400, packagingCost: 600, prepCost: 1300 },
+  },
+
+  // ── CATEGORY B: RICE AND FAMILY FOOD (MINIMUM 3 LITRES PER RICE TYPE) ─────
+  {
+    id: 'jollof-rice-chicken',
+    name: 'Nigerian Jollof Rice',
+    category: 'rice',
+    description:
+      'Signature smoky party-style Nigerian Jollof rice cooked in rich tomato-pepper base, packed in hygienic food-grade bowls.',
+    image: '/foods/jollof-rice.jpg',
     unitType: 'litre',
     pricePerUnit: 12000,
-    minQuantity: 1,
+    minQuantity: 3,
+    litreIncrements: DEFAULT_LITRE_INCREMENTS,
     enabled: true,
     supportsProteins: true,
+    standardProteinDesc: 'Seasoned Chicken Portions',
+    premiumProteinDesc: 'Extra Spiced Chicken & Peppered Beef',
+    premiumProteinPrice: 3500,
+    costBreakdown: { ingredientCost: 5200, proteinCost: 2200, packagingCost: 500, prepCost: 1000 },
   },
   {
-    id: 'samosa',
-    name: 'Samosa (Pack of 10)',
-    category: 'small_chops',
+    id: 'fried-rice-chicken',
+    name: 'Fried Rice',
+    category: 'rice',
     description:
-      'Crispy golden triangular pastries stuffed with spiced minced meat and vegetables.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'pack',
-    pricePerUnit: 3500,
-    minQuantity: 1,
+      'Fragrant Nigerian fried rice tossed with fresh mixed vegetables, sweet corn, diced liver, and seasoned stock.',
+    image: '/foods/fried-rice.jpg',
+    unitType: 'litre',
+    pricePerUnit: 14000,
+    minQuantity: 3,
+    litreIncrements: DEFAULT_LITRE_INCREMENTS,
     enabled: true,
-    supportsProteins: false,
+    supportsProteins: true,
+    standardProteinDesc: 'Seasoned Chicken & Mixed Veggies',
+    premiumProteinDesc: 'Extra Chicken, Diced Liver & King Prawns',
+    premiumProteinPrice: 3500,
+    costBreakdown: { ingredientCost: 6200, proteinCost: 2400, packagingCost: 500, prepCost: 1100 },
   },
+
+  // ── FAMILY PACKAGES (EACH INCLUDED LITRE ITEM INDEPENDENTLY >= 3L) ────────
   {
-    id: 'spring-rolls',
-    name: 'Spring Rolls (Pack of 10)',
-    category: 'small_chops',
-    description:
-      'Light, crunchy hand-rolled pastry filled with seasoned shredded vegetables.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'pack',
-    pricePerUnit: 3500,
-    minQuantity: 1,
-    enabled: true,
-    supportsProteins: false,
-  },
-  {
-    id: 'egg-rolls',
-    name: 'Egg Rolls (Pack of 5)',
-    category: 'small_chops',
-    description:
-      'Soft, golden-fried dough wrapped around a whole seasoned boiled egg.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'pack',
-    pricePerUnit: 4000,
-    minQuantity: 1,
-    enabled: true,
-    supportsProteins: false,
-  },
-  {
-    id: 'meat-pie',
-    name: 'Meat Pie (Pack of 5)',
-    category: 'small_chops',
-    description:
-      'Flaky buttery pastry filled with richly seasoned minced beef, potatoes, and carrots.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'pack',
-    pricePerUnit: 4500,
-    minQuantity: 1,
-    enabled: true,
-    supportsProteins: false,
-  },
-  {
-    id: 'puff-puff',
-    name: 'Puff-Puff (Pack of 20)',
-    category: 'small_chops',
-    description:
-      'Warm, fluffy, golden Nigerian sweet dough balls fried to perfection.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'pack',
-    pricePerUnit: 2500,
-    minQuantity: 1,
-    enabled: true,
-    supportsProteins: false,
-  },
-  {
-    id: 'buns',
-    name: 'Buns (Pack of 15)',
-    category: 'small_chops',
-    description:
-      'Crunchy on the outside, soft on the inside Nigerian fried buns.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'pack',
-    pricePerUnit: 2500,
-    minQuantity: 1,
-    enabled: true,
-    supportsProteins: false,
-  },
-  {
-    id: 'large-meat-pie',
-    name: 'Large Meat Pie (Pack of 5)',
-    category: 'small_chops',
-    description:
-      'Extra-generous bakery-size meat pie loaded with savoury minced beef filling.',
-    image: '/foods/hero-feast.jpg',
-    unitType: 'pack',
-    pricePerUnit: 6000,
-    minQuantity: 1,
-    enabled: true,
-    supportsProteins: false,
-  },
-  {
-    id: 'family-meal-bundle',
-    name: 'Family Meal Bundle (2L Soup + 2L Jollof + Chicken)',
+    id: 'family-egusi-jollof',
+    name: 'Family Package: 3L Egusi + 3L Jollof',
     category: 'bundle',
     description:
-      'Complete family pot bundle: 2 Litres of Egusi or Ogbono soup + 2 Litres of Party Jollof Rice with Chicken.',
+      'Simple bulk family combo combining 3 Litres Egusi Soup and 3 Litres Nigerian Jollof Rice.',
     image: '/foods/hero-feast.jpg',
     unitType: 'pack',
-    pricePerUnit: 32000,
+    pricePerUnit: 96000,
     minQuantity: 1,
     enabled: true,
     supportsProteins: true,
+    standardProteinDesc: 'Standard Proteins Included on Both Dishes',
+    premiumProteinDesc: 'Premium Protein Upgrade on Both 3L Egusi & 3L Jollof',
+    premiumProteinPrice: 22500,
+    bundleComponents: [
+      { productId: 'egusi-soup', productName: 'Egusi Soup', litres: 3 },
+      { productId: 'jollof-rice-chicken', productName: 'Nigerian Jollof Rice', litres: 3 },
+    ],
+    packageContents: ['3 Litres Fresh Egusi Soup', '3 Litres Nigerian Jollof Rice'],
+    costBreakdown: { ingredientCost: 41100, proteinCost: 19200, packagingCost: 3300, prepCost: 6600 },
   },
   {
-    id: 'weekend-meal-bundle',
-    name: 'Weekend Home Pot Bundle (2L Egusi + 2L Afang + Beef)',
+    id: 'family-afang-fried',
+    name: 'Family Package: 3L Afang + 3L Fried Rice',
     category: 'bundle',
     description:
-      'Stock your freezer for the week: 2 Litres Egusi Soup + 2 Litres Afang Soup slow-cooked with seasoned beef.',
-    image: '/foods/afang-soup.jpg',
+      'Generous bulk family combo combining 3 Litres Afang Soup and 3 Litres Nigerian Fried Rice.',
+    image: '/foods/kitchen-prep.jpg',
     unitType: 'pack',
-    pricePerUnit: 38000,
+    pricePerUnit: 111000,
     minQuantity: 1,
     enabled: true,
     supportsProteins: true,
+    standardProteinDesc: 'Standard Proteins Included on Both Dishes',
+    premiumProteinDesc: 'Premium Protein Upgrade on Both 3L Afang & 3L Fried Rice',
+    premiumProteinPrice: 24000,
+    bundleComponents: [
+      { productId: 'afang-soup', productName: 'Afang Soup', litres: 3 },
+      { productId: 'fried-rice-chicken', productName: 'Fried Rice', litres: 3 },
+    ],
+    packageContents: ['3 Litres Fresh Afang Soup', '3 Litres Nigerian Fried Rice'],
+    costBreakdown: { ingredientCost: 48000, proteinCost: 21600, packagingCost: 3300, prepCost: 7500 },
   },
   {
-    id: 'bulk-catering-bundle',
-    name: 'Bulk Event Catering Pack (10L Jollof/Fried + 40 Small Chops)',
+    id: 'family-egusi-afang',
+    name: 'Family Package: 3L Egusi + 3L Afang',
     category: 'bundle',
     description:
-      'Ideal for office lunches, housewarmings, and family celebrations: 10 Litres rice + 40 assorted small chops.',
-    image: '/foods/hero-feast.jpg',
+      'Dual-soup bulk family combo combining 3 Litres Egusi Soup and 3 Litres Afang Soup.',
+    image: '/foods/egusi-soup.jpg',
     unitType: 'pack',
-    pricePerUnit: 82000,
+    pricePerUnit: 129000,
     minQuantity: 1,
     enabled: true,
     supportsProteins: true,
+    standardProteinDesc: 'Standard Proteins Included on Both Soups',
+    premiumProteinDesc: 'Premium Protein Upgrade on Both 3L Egusi & 3L Afang',
+    premiumProteinPrice: 25500,
+    bundleComponents: [
+      { productId: 'egusi-soup', productName: 'Egusi Soup', litres: 3 },
+      { productId: 'afang-soup', productName: 'Afang Soup', litres: 3 },
+    ],
+    packageContents: ['3 Litres Fresh Egusi Soup', '3 Litres Fresh Afang Soup'],
+    costBreakdown: { ingredientCost: 54900, proteinCost: 27000, packagingCost: 3600, prepCost: 7800 },
   },
 ];
 
 export const DEFAULT_PROTEINS: ProteinOption[] = [
-  { id: 'chicken', name: 'Chicken', price: 2500, enabled: true },
-  { id: 'beef', name: 'Beef', price: 2000, enabled: true },
-  { id: 'assorted-meat', name: 'Assorted Meat', price: 3000, enabled: true },
-  { id: 'goat-meat', name: 'Goat Meat', price: 3500, enabled: true },
-  { id: 'fish', name: 'Fish', price: 3000, enabled: true },
-  { id: 'stockfish', name: 'Stockfish', price: 3500, enabled: true },
-  { id: 'prawns-shrimps', name: 'Prawns/Shrimps', price: 4500, enabled: true },
-  { id: 'turkey', name: 'Turkey', price: 3500, enabled: true },
-  { id: 'snails', name: 'Snails', price: 4500, enabled: true },
-  { id: 'crayfish', name: 'Crayfish', price: 1500, enabled: true },
-  { id: 'eggs', name: 'Eggs', price: 1000, enabled: true },
+  { id: 'standard', name: 'Standard Protein (Included)', price: 0, enabled: true },
+  { id: 'premium', name: 'Premium Protein Upgrade (Per Litre)', price: 4000, enabled: true },
 ];
 
 export const DEFAULT_DELIVERY_ZONES: DeliveryZoneConfig[] = [
-  { id: 'pickup', name: 'Self-Pickup (Denro-Ishasi Kitchen)', feeNgn: 0, isFreePromo: false, requiresConfirmation: false, estimatedWindow: 'Ready at scheduled time', enabled: true },
-  { id: 'ishasi-akute', name: 'Ishasi / Denro-Ishasi / Akute', feeNgn: 1500, isFreePromo: false, requiresConfirmation: false, estimatedWindow: '30–60 mins dispatch', enabled: true },
-  { id: 'berger-ikeja', name: 'Ojodu Berger / Ikeja / Ogba / Magodo', feeNgn: 2500, isFreePromo: false, requiresConfirmation: false, estimatedWindow: '45–90 mins dispatch', enabled: true },
-  { id: 'mainland-central', name: 'Surulere / Yaba / Gbagada / Maryland', feeNgn: 3500, isFreePromo: false, requiresConfirmation: false, estimatedWindow: '60–120 mins dispatch', enabled: true },
-  { id: 'island', name: 'Victoria Island / Ikoyi / Lekki / Ajah', feeNgn: 5000, isFreePromo: false, requiresConfirmation: false, estimatedWindow: '90–150 mins dispatch', enabled: true },
-  { id: 'outside-coverage', name: 'Outside Normal Coverage (Confirm Location)', feeNgn: null, isFreePromo: false, requiresConfirmation: true, estimatedWindow: 'Confirmed by dispatch desk', enabled: true },
+  {
+    id: 'pickup',
+    name: 'Self-Pickup (Ishasi, Denro-Ishasi Kitchen)',
+    feeNgn: 0,
+    isFreePromo: true,
+    estimatedWindow: 'Ready at selected time',
+    enabled: true,
+  },
+  {
+    id: 'ishasi-akute',
+    name: 'Ishasi / Denro-Ishasi / Akute / Alagbole',
+    feeNgn: 1500,
+    estimatedWindow: '45–90 mins after dispatch',
+    enabled: true,
+  },
+  {
+    id: 'berger-ikeja',
+    name: 'Ojodu Berger / Omole / Ikeja / Ogba / Magodo',
+    feeNgn: 2500,
+    estimatedWindow: '1–2 hours after dispatch',
+    enabled: true,
+  },
+  {
+    id: 'mainland-central',
+    name: 'Surulere / Yaba / Gbagada / Maryland / Festac',
+    feeNgn: 3500,
+    estimatedWindow: '2–3 hours after dispatch',
+    enabled: true,
+  },
+  {
+    id: 'island',
+    name: 'Victoria Island / Ikoyi / Lekki / Ajah',
+    feeNgn: 5000,
+    estimatedWindow: '2.5–4 hours after dispatch',
+    enabled: true,
+  },
+  {
+    id: 'outside-coverage',
+    name: 'Other Ogun / Lagos Locations (Confirm Fee on WhatsApp)',
+    feeNgn: null,
+    requiresConfirmation: true,
+    estimatedWindow: 'Confirmed on WhatsApp',
+    enabled: true,
+  },
 ];
 
 export const DEFAULT_SETTINGS: FoodsSettings = {
-  businessName: 'BETHELMIND FOODS & CATERING SERVICES',
-  tagline: 'Taste the Real Nigerian Flavour!',
-  location: 'Around Infinity Motel, Ishasi, Denro-Ishasi Road, Ogun State, Nigeria',
+  businessName: 'Bethelmind Foods & Catering Services',
+  tagline: 'Fresh Nigerian Soups & Family Meals, Prepared for Your Home.',
+  location: 'Ishasi, Denro-Ishasi Road, Ogun State (Serving Lagos & Ogun)',
   primaryWhatsapp: '09026138101',
   secondaryWhatsapp: '08132370283',
-  facebookHandle: '@bethelmindfoods',
+  facebookHandle: 'bethelmindfoods',
   deliveryLeadTimeHours: 24,
   deliveryAvailability:
-    'Freshly sourced and slow-cooked to order across Ishasi, Denro-Ishasi, Akute, Ojodu Berger, Ikeja, and Lagos/Ogun.',
-  deliveryFee: 2500,
-  deliveryConfirmationNote:
-    'Every pot is freshly sourced from the morning market and cooked to order (24-hour preparation guarantees zero frozen leftovers). Select your delivery zone above to see your complete cost before ordering.',
-  minimumOrderValueNgn: 50000,
-  minimumSoupLitres: 3,
+    'Freshly prepared to order — Same-day or next-day dispatch across Ishasi, Akute, Berger, Ikeja, Lagos Mainland & Island.',
+  deliveryFee: 1500,
+  deliveryConfirmationNote: 'Delivery charge is shown separately by location before you submit.',
+  minimumOrderValueNgn: 0,
+  minimumSoupLitres: STRICT_MIN_LITRES_PER_PRODUCT,
   deliveryZones: DEFAULT_DELIVERY_ZONES,
   tracking: {
-    gtmContainerId: process.env.NEXT_PUBLIC_FOODS_GTM_CONTAINER_ID || '',
-    ga4MeasurementId: process.env.NEXT_PUBLIC_FOODS_GA4_MEASUREMENT_ID || '',
-    googleAdsId: process.env.NEXT_PUBLIC_FOODS_GOOGLE_ADS_ID || 'AW-18553825002',
-    googleAdsConversionLabel: process.env.NEXT_PUBLIC_FOODS_GOOGLE_ADS_CONVERSION_LABEL || '',
+    gtmContainerId: process.env.NEXT_PUBLIC_FOODS_GTM_ID || '',
+    ga4MeasurementId: process.env.NEXT_PUBLIC_FOODS_GA4_ID || '',
+    googleAdsId: process.env.NEXT_PUBLIC_FOODS_ADS_ID || 'AW-18553825002',
+    googleAdsConversionLabel: process.env.NEXT_PUBLIC_FOODS_ADS_LABEL || '',
+    metaPixelId: process.env.NEXT_PUBLIC_FOODS_META_PIXEL_ID || '',
   },
   testimonials: [],
 };
 
-function getDefaultStore(): FoodsStoreData {
-  return {
-    products: DEFAULT_PRODUCTS,
-    proteins: DEFAULT_PROTEINS,
-    settings: DEFAULT_SETTINGS,
-    orders: [],
-    auditLog: [],
-  };
-}
-
-function ensureStoreDir(targetPath: string) {
-  const dir = path.dirname(targetPath);
+function ensureDirExists(filePath: string) {
+  const dir = path.dirname(filePath);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
 }
 
-export function readFoodsStore(): FoodsStoreData {
-  try {
-    const readPath = fs.existsSync(RUNTIME_STORE_PATH)
-      ? RUNTIME_STORE_PATH
-      : fs.existsSync(BUNDLED_STORE_PATH)
-      ? BUNDLED_STORE_PATH
-      : null;
+export function normalizeProductPolicy(p: FoodProduct): FoodProduct {
+  const enforcedMin =
+    p.unitType === 'litre'
+      ? Math.max(STRICT_MIN_LITRES_PER_PRODUCT, Number(p.minQuantity) || 3)
+      : Math.max(1, Number(p.minQuantity) || 1);
 
-    if (!readPath) {
-      const initial = getDefaultStore();
-      writeFoodsStore(initial);
-      return initial;
-    }
-    const raw = fs.readFileSync(readPath, 'utf-8');
-    const parsed = JSON.parse(raw) as Partial<FoodsStoreData>;
-    const rawProducts = Array.isArray(parsed.products) && parsed.products.length > 0 ? parsed.products : DEFAULT_PRODUCTS;
-    const mergedProducts = rawProducts.map((p) => {
-      const def = DEFAULT_PRODUCTS.find((d) => d.id === p.id);
-      return {
-        ...p,
-        name: def && p.pricePerUnit === null ? def.name : p.name,
-        pricePerUnit: p.pricePerUnit === null && def ? def.pricePerUnit : p.pricePerUnit,
-      };
-    });
-    for (const def of DEFAULT_PRODUCTS) {
-      if (!mergedProducts.some((p) => p.id === def.id)) {
-        mergedProducts.push(def);
-      }
-    }
+  const increments =
+    p.unitType === 'litre'
+      ? (Array.isArray(p.litreIncrements) && p.litreIncrements.length > 0
+          ? p.litreIncrements.filter((n) => Number(n) >= enforcedMin)
+          : DEFAULT_LITRE_INCREMENTS)
+      : undefined;
 
-    const rawProteins = Array.isArray(parsed.proteins) && parsed.proteins.length > 0 ? parsed.proteins : DEFAULT_PROTEINS;
-    const mergedProteins = rawProteins.map((pr) => {
-      const def = DEFAULT_PROTEINS.find((d) => d.id === pr.id);
-      return {
-        ...pr,
-        price: pr.price === null && def ? def.price : pr.price,
-      };
-    });
-    for (const def of DEFAULT_PROTEINS) {
-      if (!mergedProteins.some((pr) => pr.id === def.id)) {
-        mergedProteins.push(def);
-      }
-    }
-
-    const deliveryZones =
-      Array.isArray(parsed.settings?.deliveryZones) && parsed.settings!.deliveryZones!.length > 0
-        ? parsed.settings!.deliveryZones!
-        : DEFAULT_DELIVERY_ZONES;
-
-    return {
-      products: mergedProducts,
-      proteins: mergedProteins,
-      settings: {
-        ...DEFAULT_SETTINGS,
-        ...(parsed.settings || {}),
-        deliveryFee: parsed.settings?.deliveryFee ?? DEFAULT_SETTINGS.deliveryFee,
-        minimumOrderValueNgn: Math.max(50000, Number(parsed.settings?.minimumOrderValueNgn) || 50000),
-        minimumSoupLitres: Math.max(3, Number(parsed.settings?.minimumSoupLitres) || 3),
-        deliveryZones,
-        tracking: {
-          ...DEFAULT_SETTINGS.tracking,
-          ...(parsed.settings?.tracking || {}),
-        },
-        testimonials: Array.isArray(parsed.settings?.testimonials)
-          ? parsed.settings!.testimonials
-          : [],
-      },
-      orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-      auditLog: Array.isArray(parsed.auditLog) ? parsed.auditLog : [],
-    };
-  } catch {
-    return getDefaultStore();
-  }
+  return {
+    ...p,
+    minQuantity: enforcedMin,
+    litreIncrements: increments && increments.length > 0 ? increments : p.unitType === 'litre' ? DEFAULT_LITRE_INCREMENTS : undefined,
+  };
 }
 
-export function sanitizeFoodsStoreForPublic(store: FoodsStoreData) {
+export function readFoodsStore(): FoodsStoreData {
+  try {
+    let sourcePath: string | null = null;
+    if (fs.existsSync(RUNTIME_STORE_PATH)) {
+      sourcePath = RUNTIME_STORE_PATH;
+    } else if (fs.existsSync(BUNDLED_STORE_PATH)) {
+      sourcePath = BUNDLED_STORE_PATH;
+    }
+
+    if (sourcePath) {
+      const raw = fs.readFileSync(sourcePath, 'utf-8');
+      const parsed = JSON.parse(raw) as Partial<FoodsStoreData>;
+      const existingProducts = Array.isArray(parsed.products) ? parsed.products : [];
+
+      // Upgrade legacy catalog (e.g. old 1L/2.5L/small-chops retail catalog) to 3L-minimum bulk catalog
+      const hasEfo = existingProducts.some((p) => p.id === 'efo-riro');
+      const hasNewBundle = existingProducts.some((p) => p.id === 'family-egusi-afang');
+      const needsBulkStreamlineUpgrade =
+        existingProducts.length === 0 || !hasEfo || !hasNewBundle;
+
+      const rawProducts: FoodProduct[] = needsBulkStreamlineUpgrade
+        ? DEFAULT_PRODUCTS
+        : existingProducts;
+
+      const products: FoodProduct[] = rawProducts.map(normalizeProductPolicy);
+
+      const existingProteins = Array.isArray(parsed.proteins) ? parsed.proteins : [];
+      const proteins: ProteinOption[] =
+        existingProteins.length === 2 && existingProteins.some((pr) => pr.id === 'standard')
+          ? existingProteins
+          : DEFAULT_PROTEINS;
+
+      const parsedSettings = (parsed.settings || {}) as Partial<FoodsSettings>;
+      const settings: FoodsSettings = {
+        ...DEFAULT_SETTINGS,
+        ...parsedSettings,
+        tagline: DEFAULT_SETTINGS.tagline,
+        minimumOrderValueNgn: 0,
+        minimumSoupLitres: STRICT_MIN_LITRES_PER_PRODUCT,
+        deliveryZones:
+          Array.isArray(parsedSettings.deliveryZones) && parsedSettings.deliveryZones.length > 0
+            ? parsedSettings.deliveryZones
+            : DEFAULT_DELIVERY_ZONES,
+        tracking: {
+          ...DEFAULT_SETTINGS.tracking,
+          ...(parsedSettings.tracking || {}),
+        },
+        testimonials: Array.isArray(parsedSettings.testimonials)
+          ? parsedSettings.testimonials
+          : [],
+      };
+
+      const orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+      const cateringEnquiries = Array.isArray(parsed.cateringEnquiries)
+        ? parsed.cateringEnquiries
+        : [];
+      const auditLog = Array.isArray(parsed.auditLog) ? parsed.auditLog : [];
+
+      return { products, proteins, settings, orders, cateringEnquiries, auditLog };
+    }
+  } catch {
+    // Fall back to defaults cleanly
+  }
+
   return {
-    products: store.products.map(({ costBreakdown: _internal, ...publicProduct }) => publicProduct),
-    proteins: store.proteins,
-    settings: store.settings,
+    products: DEFAULT_PRODUCTS,
+    proteins: DEFAULT_PROTEINS,
+    settings: DEFAULT_SETTINGS,
+    orders: [],
+    cateringEnquiries: [],
+    auditLog: [],
   };
 }
 
 export function writeFoodsStore(data: FoodsStoreData): void {
-  ensureStoreDir(RUNTIME_STORE_PATH);
-  const tmpPath = `${RUNTIME_STORE_PATH}.tmp-${Date.now()}`;
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
-  fs.renameSync(tmpPath, RUNTIME_STORE_PATH);
+  ensureDirExists(RUNTIME_STORE_PATH);
+  fs.writeFileSync(RUNTIME_STORE_PATH, JSON.stringify(data, null, 2), 'utf-8');
 }
 
-export function appendFoodOrder(order: FoodOrder): FoodOrder {
+export function appendFoodOrder(order: FoodOrder): void {
   const store = readFoodsStore();
   store.orders.unshift(order);
-  if (store.orders.length > 500) {
-    store.orders = store.orders.slice(0, 500);
-  }
   writeFoodsStore(store);
-  return order;
 }
 
-export function appendFoodsAuditEntries(entries: Array<Omit<FoodsAuditEntry, 'id' | 'timestamp'>>): void {
+export function appendCateringEnquiry(enquiry: CateringEnquiry): void {
+  const store = readFoodsStore();
+  const list = store.cateringEnquiries || [];
+  list.unshift(enquiry);
+  store.cateringEnquiries = list;
+  writeFoodsStore(store);
+}
+
+export function appendFoodsAuditEntries(
+  entries: Array<Omit<FoodsAuditEntry, 'id' | 'timestamp'>>
+): void {
   if (entries.length === 0) return;
   const store = readFoodsStore();
-  const now = new Date().toISOString();
   const existing = store.auditLog || [];
-  const added: FoodsAuditEntry[] = entries.map((e, idx) => ({
+  const stamped: FoodsAuditEntry[] = entries.map((e, idx) => ({
     ...e,
-    id: `AUD-${Date.now()}-${idx}`,
-    timestamp: now,
+    id: `AUD-${Date.now()}-${idx}-${Math.floor(100 + Math.random() * 900)}`,
+    timestamp: new Date().toISOString(),
   }));
-  store.auditLog = [...added, ...existing].slice(0, 500);
+  store.auditLog = [...stamped, ...existing].slice(0, 250);
   writeFoodsStore(store);
+}
+
+/** Public storefront payload — strictly strips internal costBreakdown */
+export function sanitizeFoodsStoreForPublic(store: FoodsStoreData) {
+  return {
+    products: store.products.map((p) => {
+      const { costBreakdown: _internal, ...publicProduct } = p;
+      return publicProduct;
+    }),
+    proteins: store.proteins,
+    settings: store.settings,
+  };
 }

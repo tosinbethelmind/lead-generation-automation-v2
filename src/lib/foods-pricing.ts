@@ -4,7 +4,13 @@ import {
   FoodUnitType,
   OrderItemInput,
   ProteinOption,
+  ProteinTier,
 } from './foods-types';
+
+export const STRICT_MIN_LITRES_PER_PRODUCT = 3;
+export const DEFAULT_LITRE_INCREMENTS = [3, 4, 5, 6, 7, 8, 9, 10];
+export const MINIMUM_ORDER_POLICY_MESSAGE =
+  'Minimum order is 3 litres per food type. You can order multiple varieties, provided each variety meets the minimum.';
 
 export function formatNaira(amount: number | null | undefined): string {
   if (amount === null || amount === undefined || Number.isNaN(amount)) {
@@ -31,16 +37,7 @@ export function formatUnitLabel(unitType: FoodUnitType, quantity: number): strin
   if (unitType === 'litre') {
     return quantity === 1 ? '1 Litre' : `${quantity} Litres`;
   }
-  if (unitType === 'serving') {
-    return quantity === 1 ? '1 Serving' : `${quantity} Servings`;
-  }
-  if (unitType === 'portion') {
-    return quantity === 1 ? '1 Portion' : `${quantity} Portions`;
-  }
-  if (unitType === 'tray') {
-    return quantity === 1 ? '1 Tray' : `${quantity} Trays`;
-  }
-  return quantity === 1 ? '1 Pack' : `${quantity} Packs`;
+  return quantity === 1 ? '1 Package' : `${quantity} Packages`;
 }
 
 export function getEffectiveUnitPrice(product: FoodProduct): number | null {
@@ -55,116 +52,134 @@ export function getEffectiveUnitPrice(product: FoodProduct): number | null {
   return product.pricePerUnit;
 }
 
-export interface DeliveryZoneOption {
-  id: string;
-  label: string;
-  feeNgn: number | null;
+export function getEnforcedMinQuantity(product: FoodProduct): number {
+  if (product.unitType === 'litre') {
+    return Math.max(STRICT_MIN_LITRES_PER_PRODUCT, Number(product.minQuantity) || 3);
+  }
+  return Math.max(1, Number(product.minQuantity) || 1);
 }
-
-export const DELIVERY_ZONES: DeliveryZoneOption[] = [
-  { id: 'pickup', label: 'Self-Pickup (Denro-Ishasi Kitchen)', feeNgn: 0 },
-  { id: 'ishasi-akute', label: 'Ishasi / Denro-Ishasi / Akute', feeNgn: 1500 },
-  { id: 'berger-ikeja', label: 'Ojodu Berger / Ikeja / Ogba / Magodo', feeNgn: 2500 },
-  { id: 'mainland-central', label: 'Surulere / Yaba / Gbagada / Maryland', feeNgn: 3500 },
-  { id: 'island', label: 'Victoria Island / Ikoyi / Lekki / Ajah', feeNgn: 5000 },
-  { id: 'outside-coverage', label: 'Outside Normal Coverage (Confirm Location)', feeNgn: null },
-];
 
 export interface CartSelection {
   productId: string;
   quantity: number;
-  proteinIds: string[];
+  proteinTier?: ProteinTier;
+  proteinIds?: string[];
 }
 
 export interface CalculatedOrder {
   items: OrderItemInput[];
   subtotal: number | null;
-  bulkDiscountPercent: number;
-  bulkDiscountNgn: number;
   deliveryFee: number | null;
   totalPayable: number | null;
   hasUnpricedItems: boolean;
-  soupLitresTotal: number;
-  minimumOrderValueNgn: number;
-  minimumSoupLitres: number;
-  meetsMinimumOrderValue: boolean;
-  meetsMinimumSoupLitres: boolean;
-  remainingToMinimumNgn: number;
+  totalLitres: number;
   isOrderEligible: boolean;
+  validationErrors: string[];
   minimumOrderMessage: string;
   estimatedCostNgn: number;
   estimatedProfitNgn: number;
+}
+
+export function validateProductSelection(
+  product: FoodProduct,
+  rawQuantity: number
+): { valid: boolean; error?: string; normalizedQuantity: number } {
+  const qty = Number(rawQuantity);
+  if (!Number.isFinite(qty) || !Number.isInteger(qty) || qty <= 0) {
+    return {
+      valid: false,
+      error: `${product.name}: Quantity must be a whole number.`,
+      normalizedQuantity: getEnforcedMinQuantity(product),
+    };
+  }
+
+  if (product.unitType === 'litre') {
+    const minLitres = getEnforcedMinQuantity(product);
+    if (qty < minLitres) {
+      return {
+        valid: false,
+        error: `${product.name}: Minimum order is ${minLitres} litres per food type (you selected ${qty}L).`,
+        normalizedQuantity: qty,
+      };
+    }
+  }
+
+  if (product.category === 'bundle' && Array.isArray(product.bundleComponents)) {
+    for (const comp of product.bundleComponents) {
+      if ((Number(comp.litres) || 0) < STRICT_MIN_LITRES_PER_PRODUCT) {
+        return {
+          valid: false,
+          error: `${product.name}: Included item "${comp.productName}" is ${comp.litres}L, which violates the ${STRICT_MIN_LITRES_PER_PRODUCT}L per-product minimum.`,
+          normalizedQuantity: qty,
+        };
+      }
+    }
+  }
+
+  return { valid: true, normalizedQuantity: qty };
 }
 
 export function calculateOrderTotals(
   selections: CartSelection[],
   products: FoodProduct[],
   proteins: ProteinOption[],
-  deliveryFee: number | null,
-  policy?: { minimumOrderValueNgn?: number; minimumSoupLitres?: number }
+  deliveryFee: number | null
 ): CalculatedOrder {
-  const minimumOrderValueNgn = Math.max(50000, policy?.minimumOrderValueNgn || 50000);
-  const minimumSoupLitres = Math.max(3, policy?.minimumSoupLitres || 3);
-
   const items: OrderItemInput[] = [];
+  const validationErrors: string[] = [];
   let runningSubtotal = 0;
   let runningCost = 0;
-  let totalUnits = 0;
-  let soupLitresTotal = 0;
-  let hasSoupInCart = false;
+  let totalLitres = 0;
   let hasUnpricedItems = false;
 
   for (const sel of selections) {
     const product = products.find((p) => p.id === sel.productId && p.enabled);
-    if (!product) continue;
-
-    const qty = Math.max(product.minQuantity || 1, Math.floor(sel.quantity || 1));
-    totalUnits += qty;
-    if (product.category === 'soup') {
-      hasSoupInCart = true;
-      soupLitresTotal += qty;
+    if (!product) {
+      validationErrors.push(`Selected item "${sel.productId}" is unavailable.`);
+      continue;
     }
 
-    const selectedProteins = product.supportsProteins
-      ? sel.proteinIds
-          .map((pid) => proteins.find((pr) => pr.id === pid && pr.enabled))
-          .filter((pr): pr is ProteinOption => Boolean(pr))
-          .map((pr) => ({
-            id: pr.id,
-            name: pr.name,
-            price: pr.price,
-          }))
-      : [];
+    const check = validateProductSelection(product, sel.quantity);
+    if (!check.valid && check.error) {
+      validationErrors.push(check.error);
+    }
 
-    const effectivePrice = getEffectiveUnitPrice(product);
+    const quantity = check.normalizedQuantity;
+    const unitPrice = getEffectiveUnitPrice(product);
+    const proteinTier: ProteinTier =
+      product.supportsProteins && sel.proteinTier === 'premium' ? 'premium' : 'standard';
+
+    const proteinUpgradePerUnit =
+      proteinTier === 'premium' && product.supportsProteins
+        ? Math.max(0, Number(product.premiumProteinPrice) || 0)
+        : 0;
+
+    const proteinSummary =
+      proteinTier === 'premium'
+        ? `Premium Protein (${product.premiumProteinDesc || 'Extra assorted proteins'})`
+        : `Standard Protein (${product.standardProteinDesc || 'Standard kitchen inclusion'})`;
+
+    if (product.unitType === 'litre') {
+      totalLitres += quantity;
+    } else if (Array.isArray(product.bundleComponents)) {
+      totalLitres += product.bundleComponents.reduce((s, c) => s + (c.litres || 0), 0) * quantity;
+    }
+
     let lineTotal: number | null = null;
-    if (effectivePrice !== null && effectivePrice >= 0) {
-      let proteinSum = 0;
-      let proteinUnpriced = false;
-      for (const pr of selectedProteins) {
-        if (pr.price === null || pr.price < 0) {
-          proteinUnpriced = true;
-        } else {
-          proteinSum += pr.price;
-        }
-      }
-      if (!proteinUnpriced) {
-        lineTotal = effectivePrice * qty + proteinSum;
-        runningSubtotal += lineTotal;
-      } else {
-        hasUnpricedItems = true;
-      }
-    } else {
+    if (unitPrice === null || unitPrice === undefined) {
       hasUnpricedItems = true;
+    } else {
+      lineTotal = (unitPrice + proteinUpgradePerUnit) * quantity;
+      runningSubtotal += lineTotal;
     }
 
     if (product.costBreakdown) {
-      const unitCost =
-        (Number(product.costBreakdown.ingredientCost) || 0) +
-        (Number(product.costBreakdown.proteinCost) || 0) +
-        (Number(product.costBreakdown.packagingCost) || 0) +
-        (Number(product.costBreakdown.prepCost) || 0);
-      runningCost += unitCost * qty;
+      const cb = product.costBreakdown;
+      const baseUnitCost =
+        cb.ingredientCost + cb.proteinCost + cb.packagingCost + cb.prepCost;
+      runningCost += baseUnitCost * quantity + proteinUpgradePerUnit * 0.65 * quantity;
+    } else if (lineTotal !== null) {
+      runningCost += lineTotal * 0.62;
     }
 
     items.push({
@@ -172,64 +187,52 @@ export function calculateOrderTotals(
       productName: product.name,
       category: product.category,
       unitType: product.unitType,
-      quantity: qty,
-      unitPrice: effectivePrice,
+      quantity,
+      proteinTier,
+      proteinSummary,
+      proteinUpgradeNgn: proteinUpgradePerUnit * quantity,
+      unitPrice,
       lineTotal,
-      proteins: selectedProteins,
+      proteins:
+        proteinTier === 'premium'
+          ? [
+              {
+                id: 'premium',
+                name: proteinSummary,
+                price: proteinUpgradePerUnit * quantity,
+              },
+            ]
+          : [],
     });
   }
 
-  const bulkDiscountPercent = totalUnits >= 10 ? 10 : totalUnits >= 4 ? 5 : 0;
-  const rawSubtotal = items.length > 0 && !hasUnpricedItems ? runningSubtotal : null;
-  const bulkDiscountNgn =
-    rawSubtotal !== null && bulkDiscountPercent > 0
-      ? Math.round((rawSubtotal * bulkDiscountPercent) / 100)
-      : 0;
-  const discountedSubtotal = rawSubtotal !== null ? Math.max(0, rawSubtotal - bulkDiscountNgn) : null;
-
-  // Minimum order rule: strictly calculated using food subtotal (EXCLUDING delivery charges)
-  const foodSubtotalForMin = discountedSubtotal ?? 0;
-  const remainingToMinimumNgn = Math.max(0, minimumOrderValueNgn - foodSubtotalForMin);
-  const meetsMinimumOrderValue = discountedSubtotal !== null && foodSubtotalForMin >= minimumOrderValueNgn;
-  const meetsMinimumSoupLitres = !hasSoupInCart || soupLitresTotal >= minimumSoupLitres;
-  const isOrderEligible = items.length > 0 && meetsMinimumOrderValue && meetsMinimumSoupLitres;
-
-  let minimumOrderMessage = '';
-  if (items.length === 0) {
-    minimumOrderMessage = `Minimum order is ${formatNaira(minimumOrderValueNgn)} (excluding delivery).`;
-  } else if (!meetsMinimumSoupLitres) {
-    const neededLitres = minimumSoupLitres - soupLitresTotal;
-    minimumOrderMessage = `Minimum soup quantity is ${minimumSoupLitres} litres (you can combine different soup varieties). Please add ${neededLitres} more litre${neededLitres > 1 ? 's' : ''}.`;
-  } else if (!meetsMinimumOrderValue) {
-    minimumOrderMessage = `Your minimum order is ${formatNaira(minimumOrderValueNgn)}. Please add ${formatNaira(remainingToMinimumNgn)} worth of items to continue.`;
-  } else {
-    minimumOrderMessage = 'Your order meets our minimum order requirement. You can proceed to checkout.';
-  }
-
+  const subtotal = items.length > 0 ? Math.round(runningSubtotal) : null;
   const totalPayable =
-    discountedSubtotal !== null && deliveryFee !== null
-      ? discountedSubtotal + deliveryFee
-      : null;
+    subtotal !== null && deliveryFee !== null && deliveryFee !== undefined
+      ? subtotal + deliveryFee
+      : subtotal;
+
+  const isOrderEligible = items.length > 0 && validationErrors.length === 0;
+  const minimumOrderMessage =
+    items.length === 0
+      ? 'Select at least one food item (minimum 3 litres per food type).'
+      : validationErrors.length > 0
+      ? `${validationErrors[0]} ${MINIMUM_ORDER_POLICY_MESSAGE}`
+      : '';
 
   const estimatedCostNgn = Math.round(runningCost);
   const estimatedProfitNgn =
-    discountedSubtotal !== null ? Math.round(discountedSubtotal - estimatedCostNgn) : 0;
+    subtotal !== null ? Math.max(0, Math.round(subtotal - runningCost)) : 0;
 
   return {
     items,
-    subtotal: discountedSubtotal,
-    bulkDiscountPercent,
-    bulkDiscountNgn,
-    deliveryFee,
+    subtotal,
+    deliveryFee: deliveryFee ?? null,
     totalPayable,
     hasUnpricedItems,
-    soupLitresTotal,
-    minimumOrderValueNgn,
-    minimumSoupLitres,
-    meetsMinimumOrderValue,
-    meetsMinimumSoupLitres,
-    remainingToMinimumNgn,
+    totalLitres,
     isOrderEligible,
+    validationErrors,
     minimumOrderMessage,
     estimatedCostNgn,
     estimatedProfitNgn,
@@ -261,54 +264,100 @@ export function buildWhatsAppOrderMessage(params: {
   } = params;
 
   const lines: string[] = [
-    `*NEW FOOD ORDER — BETHELMIND FOODS & CATERING SERVICES*`,
+    `*NEW BULK ORDER — BETHELMIND FOODS & CATERING SERVICES*`,
     `Order Ref: *${orderId}*`,
+    `Policy: Minimum 3 litres per food type verified`,
     ``,
-    `*Customer Details:*`,
+    `*CUSTOMER DETAILS*`,
     `• Name: ${customerName}`,
     `• Phone/WhatsApp: ${customerPhone}`,
-    `• Delivery Zone: ${deliveryZoneName || 'Selected Zone'}`,
-    `• Delivery Address: ${deliveryAddress}`,
+    `• Delivery Zone: ${deliveryZoneName || 'Confirm Location'}`,
+    `• Address: ${deliveryAddress}`,
     `• Preferred Date: ${deliveryDate}`,
     `• Preferred Time: ${deliveryTime}`,
+    ``,
+    `*ORDER ITEMS*`,
   ];
 
-  if (additionalInstructions.trim()) {
-    lines.push(`• Instructions: ${additionalInstructions.trim()}`);
-  }
-
-  lines.push(``, `*Order Items:*`);
-
-  calculated.items.forEach((item, idx) => {
+  calculated.items.forEach((item, index) => {
     const qtyLabel = formatUnitLabel(item.unitType, item.quantity);
-    const proteinNames =
-      item.proteins.length > 0
-        ? ` | Proteins: ${item.proteins
-            .map((p) => (p.price !== null ? `${p.name} (${formatNaira(p.price)})` : p.name))
-            .join(', ')}`
-        : '';
-    const pricePart = item.lineTotal !== null ? ` — ${formatNaira(item.lineTotal)}` : '';
-    lines.push(`${idx + 1}. *${item.productName}* (${qtyLabel})${proteinNames}${pricePart}`);
+    const unitPriceText = item.unitPrice !== null ? formatNaira(item.unitPrice) : 'Confirm price';
+    const lineTotalText = item.lineTotal !== null ? formatNaira(item.lineTotal) : 'Confirm price';
+
+    lines.push(`${index + 1}. *${item.productName}* — ${qtyLabel} (${unitPriceText}/${item.unitType})`);
+    lines.push(
+      `   Protein: ${item.proteinSummary}${
+        item.proteinUpgradeNgn > 0 ? ` (+${formatNaira(item.proteinUpgradeNgn)})` : ' (Included)'
+      }`
+    );
+    lines.push(`   Item Total: *${lineTotalText}*`);
   });
 
   lines.push(``);
-  if (calculated.subtotal !== null) {
-    lines.push(`Food Subtotal: *${formatNaira(calculated.subtotal)}*`);
-    if (calculated.deliveryFee !== null) {
-      lines.push(`Delivery Charge: *${formatNaira(calculated.deliveryFee)}*`);
-    } else {
-      lines.push(`Delivery Charge: *Delivery fee will be confirmed before payment.*`);
-    }
-    if (calculated.totalPayable !== null) {
-      lines.push(`Total Payable: *${formatNaira(calculated.totalPayable)}*`);
-    } else {
-      lines.push(`Total Payable: *Pending delivery fee confirmation*`);
-    }
-  } else {
-    lines.push(`Pricing: Please confirm total for selected items/litres & proteins.`);
+  lines.push(`*ORDER SUMMARY*`);
+  lines.push(
+    `• Food Subtotal: *${
+      calculated.subtotal !== null ? formatNaira(calculated.subtotal) : 'Confirm on WhatsApp'
+    }*`
+  );
+  lines.push(
+    `• Delivery Charge: *${
+      calculated.deliveryFee === 0
+        ? '₦0 (Self-Pickup)'
+        : calculated.deliveryFee !== null
+        ? formatNaira(calculated.deliveryFee)
+        : 'To be confirmed on WhatsApp'
+    }*`
+  );
+  lines.push(
+    `• Final Amount Payable: *${
+      calculated.totalPayable !== null
+        ? formatNaira(calculated.totalPayable)
+        : 'Confirm on WhatsApp'
+    }*`
+  );
+
+  if (additionalInstructions) {
+    lines.push(``, `*SPECIAL NOTES*`, additionalInstructions);
   }
 
-  lines.push(``, `_Note: Freshly sourced & cooked to order (24-hour advance order policy)._`);
+  lines.push(
+    ``,
+    `Please confirm kitchen availability and send payment details so we can lock in this delivery slot. Thank you!`
+  );
 
+  return lines.join('\n');
+}
+
+export function buildCateringWhatsAppMessage(params: {
+  enquiryId: string;
+  customerName: string;
+  customerPhone: string;
+  eventType: string;
+  eventDate: string;
+  guestCount: number;
+  location: string;
+  preferredDishes: string;
+  includeSmallChops: boolean;
+  smallChopsNotes?: string;
+  budgetRange?: string;
+  additionalNotes?: string;
+}): string {
+  const lines: string[] = [
+    `*BULK & EVENT CATERING QUOTE REQUEST — BETHELMIND FOODS*`,
+    `Quote Ref: *${params.enquiryId}*`,
+    ``,
+    `• Name: ${params.customerName}`,
+    `• Phone/WhatsApp: ${params.customerPhone}`,
+    `• Event Type: ${params.eventType}`,
+    `• Event Date: ${params.eventDate}`,
+    `• Estimated Guests: ${params.guestCount}`,
+    `• Event Location: ${params.location}`,
+    `• Preferred Dishes: ${params.preferredDishes}`,
+    `• Small Chops Add-On: ${params.includeSmallChops ? `Yes (${params.smallChopsNotes || 'Include quote'})` : 'No'}`,
+  ];
+  if (params.budgetRange) lines.push(`• Budget Range: ${params.budgetRange}`);
+  if (params.additionalNotes) lines.push(`• Notes: ${params.additionalNotes}`);
+  lines.push(``, `Please prepare a formal catering quotation for this event. Thank you!`);
   return lines.join('\n');
 }

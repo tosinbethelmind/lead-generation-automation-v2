@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { resolveAdminRequest } from '@/lib/commerce/adminAuth';
+import { resolveWorkspaceAuth } from '@/lib/commerce/adminAuth';
 import {
   buildPaymentReminderMessage,
   convertQuotationToOrder,
@@ -9,15 +9,19 @@ import {
 import { getLedgerSummary, type OrderRecord } from '@/lib/commerce/ledger';
 
 export async function GET(request: NextRequest) {
-  const admin = await resolveAdminRequest(request);
-  if (!admin) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  const requestedTenantId = request.nextUrl.searchParams.get('tenantId');
+  const auth = await resolveWorkspaceAuth(request, requestedTenantId);
+  if (!auth) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
 
-  const tenantId = request.nextUrl.searchParams.get('tenantId') || undefined;
-  const quotes = await listQuotations(tenantId);
+  const scopedTenantId = auth.mode === 'tenant' ? auth.tenantId : (requestedTenantId || undefined);
+  const quotes = await listQuotations(scopedTenantId);
   const ledger = getLedgerSummary();
 
   const outstandingBalances = ledger.recentOrders
     .filter((o: OrderRecord) => {
+      if (auth.mode === 'tenant' && o.metadata?.tenantId !== auth.tenantId) {
+        return false;
+      }
       const paid = Number(o.amountPaidNgn || 0);
       const total = Number(o.totalAmountNgn || 0);
       return paid < total && o.paymentStatus !== 'failed' && o.paymentStatus !== 'refunded';
@@ -48,13 +52,15 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const admin = await resolveAdminRequest(request);
-  if (!admin) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-
   try {
     const body = await request.json();
+    const auth = await resolveWorkspaceAuth(request, body?.tenantId);
+    if (!auth) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+
+    const effectiveTenantId = auth.mode === 'tenant' ? auth.tenantId : body.tenantId;
+
     if (body.action === 'convert_to_order' && body.quoteId) {
-      const converted = await convertQuotationToOrder(String(body.quoteId), body.tenantId);
+      const converted = await convertQuotationToOrder(String(body.quoteId), effectiveTenantId);
       if (!converted) {
         return NextResponse.json({ success: false, error: 'Quotation not found.' }, { status: 404 });
       }
@@ -69,7 +75,7 @@ export async function POST(request: NextRequest) {
     }
 
     const quote = await createQuotation({
-      tenantId: body.tenantId,
+      tenantId: effectiveTenantId,
       customerName: String(body.customerName),
       customerEmail: body.customerEmail ? String(body.customerEmail) : undefined,
       customerWhatsapp: body.customerWhatsapp ? String(body.customerWhatsapp) : undefined,

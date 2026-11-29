@@ -334,14 +334,14 @@ const DEADLINE_CHIPS = ['Within 7 days', '2–4 weeks', '1–2 months', 'Flexibl
 const FAQS = [
   {
     q: 'How is my research topic and personal information protected?',
-    a: 'All enquiries, research topics, datasets, and draft chapters shared with Bethelmind Analytics & Strategy are treated as strictly confidential and used solely to evaluate and deliver your requested support.',
+    a: 'All enquiries, research topics, datasets, and draft chapters shared with Bethelmind Digital Solutions are treated as strictly confidential and used solely to evaluate and deliver your requested support.',
   },
   {
     q: 'Does your thesis support preserve my academic authorship?',
     a: 'Yes. We provide structured research guidance, methodological consultation, statistical analysis, editing, and developmental feedback designed to support your own scholarship and academic responsibility.',
   },
   {
-    q: 'How is final pricing determined beyond the ₦80,000 starting point?',
+    q: 'How is final pricing determined beyond the starting package price?',
     a: 'Every research project has a different scope. After a free consultation, we provide a clear quotation based on your academic level (MSc, MBA, or PhD), required services, data complexity, and timeline.',
   },
   {
@@ -517,7 +517,7 @@ export default function AcademicResearchClient({
             </div>
             <div className="truncate">
               <div className="font-bold text-sm sm:text-base tracking-tight text-white truncate">
-                Bethelmind Analytics &amp; Strategy
+                Bethelmind Digital Solutions
               </div>
               <div className="text-[11px] text-amber-300/90 font-medium hidden sm:block">
                 Postgraduate Academic Research Support
@@ -1476,7 +1476,7 @@ export default function AcademicResearchClient({
       <footer className="bg-[#040811] py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            <span className="font-semibold text-slate-200">Bethelmind Analytics &amp; Strategy</span> — Postgraduate Academic Research Support
+            <span className="font-semibold text-slate-200">Bethelmind Digital Solutions</span> — Postgraduate Academic Research Support
           </div>
           <div className="flex items-center gap-4">
             <a

@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const areaName = AREAS[area] || area.replace(/-/g, ' ');
 
   if (!sectorData) {
-    return { title: 'Bethelmind Digital Solutions Solutions' };
+    return { title: 'Bethelmind Digital Solutions' };
   }
 
   return {

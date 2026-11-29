@@ -44,27 +44,27 @@ export function generateSpintaxVariations(template: string, count: number = 10):
  * Spintax templates for Email & Social DM Outreach
  */
 export const SPINTAX_TEMPLATES = {
-  permissionIcebreaker: `{Good day|Hello|Greetings}! 👋 Is this the {management team|leadership|directorate|executive desk} at *{bizName}* in {area}?
+  permissionIcebreaker: `{Good day|Hello|Greetings}! 👋 Is this the {management team|owner|directorate|executive desk} at *{bizName}* in {area}?
 
-We {built|engineered|configured} a private 24/7 AI WhatsApp Customer Closer + Quoting Portal for *{bizName}* (₦0 Upfront).
+When customers search for *{bizName}* on Google right now, third-party directories and competitor ads show up instead of an official site. We already {built|engineered|staged} a live Official Mobile Website + 24/7 WhatsApp AI Closer for *{bizName}* (₦0 monthly fees).
 
-{May I|Should we|Would you like us to} send your private demo link and 15s audio briefing?`,
+{May I|Should we|Would you like us to} send your private live preview link and 15s audio briefing?`,
 
-  prototypeDelivery: `Here is your private interactive prototype for *{bizName}*:
+  prototypeDelivery: `Here is your live Official Mobile Website + 24/7 WhatsApp AI prototype for *{bizName}*:
 👉 {previewUrl}
 
 🎙️ (Tap the green audio soundwave pill on page for your 15s audio briefing)
 
-⚡ Key Capabilities Built For {bizName}:
-• 24/7 AI WhatsApp Sales Closer (< 3s response time, natural Nigerian tone)
-• Moniepoint & Paystack Direct Bank Credit Verification
-• Google Maps Local SEO Discovery & Instant Lead Push Alerts
+⚡ Top 3 High-ROI Capabilities Ready For {bizName}:
+• Google Visibility + 24/7 WhatsApp AI Closer (< 3s replies with prices & photos)
+• 24/7 Booking + Fake-Alert Proof Deposit Lock (Moniepoint / Paystack verified)
+• Instant Solar / Sector BOQ Quoter (₦80k–₦95k one-time • 50% milestone deposit • ₦0/month forever)
 
-To claim your portal with ₦0 upfront or get a 1-line script embed for your existing site, tap below:
+Pay 50% (₦40,000) to launch within 48 hours and pay the rest only after live approval on your phone:
 📲 WhatsApp: {whatsappUrl}
 
 Best regards,
-*{senderName}* • Bethelmind Digital Solutions`,
+*{senderName}* • Bethelmind Digital Solutions (CAC Reg: 9912717)`,
 
-  emailSubject: `{Stop losing after-hours inquiry leads|Automating 24/7 AI Quotes|Exclusive ₦0 Web Prototype} for {bizName}`,
+  emailSubject: `{Competitors are showing up on Google for {bizName}|Live Mobile Website + 24/7 WhatsApp AI for {bizName}|Stop losing {area} buyers after hours} — Preview Ready`,
 };

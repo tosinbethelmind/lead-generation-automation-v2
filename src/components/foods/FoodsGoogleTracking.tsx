@@ -21,19 +21,22 @@ export default function FoodsGoogleTracking({ config }: Props) {
   const gtmId = config.gtmContainerId?.trim();
   const ga4Id = config.ga4MeasurementId?.trim();
   const adsId = config.googleAdsId?.trim();
+  const metaPixelId = config.metaPixelId?.trim();
 
   useEffect(() => {
     captureAndGetAttribution();
     const current = getAnalyticsConsent();
-    setConsent(current);
-    try {
-      const hasChoice = localStorage.getItem('bm_foods_consent_v1');
-      if (!hasChoice) {
-        setShowConsentBar(true);
+    queueMicrotask(() => {
+      setConsent(current);
+      try {
+        const hasChoice = localStorage.getItem('bm_foods_consent_v1');
+        if (!hasChoice) {
+          setShowConsentBar(true);
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    });
 
     trackFoodsEvent(
       'page_view',
@@ -74,7 +77,7 @@ export default function FoodsGoogleTracking({ config }: Props) {
         </Script>
       ) : null}
 
-      {/* Google Analytics 4 / Google Ads gtag.js (only injected if ID is configured) */}
+      {/* Google Analytics 4 / Google Ads gtag.js */}
       {primaryGtagId ? (
         <>
           <Script
@@ -91,6 +94,23 @@ export default function FoodsGoogleTracking({ config }: Props) {
             `}
           </Script>
         </>
+      ) : null}
+
+      {/* Meta Pixel (only injected if metaPixelId is configured) */}
+      {metaPixelId ? (
+        <Script id="foods-meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '${metaPixelId}');
+          `}
+        </Script>
       ) : null}
 
       {/* Lightweight, Non-Intrusive Consent Bar */}
@@ -118,7 +138,7 @@ export default function FoodsGoogleTracking({ config }: Props) {
                 setConsent('granted');
                 setShowConsentBar(false);
               }}
-              className="px-2.5 py-1.5 rounded-lg bg-amber-400 text-emerald-950 font-semibold hover:bg-amber-300"
+              className="px-3 py-1.5 rounded-lg bg-amber-400 text-emerald-950 font-semibold hover:bg-amber-300"
             >
               Accept
             </button>

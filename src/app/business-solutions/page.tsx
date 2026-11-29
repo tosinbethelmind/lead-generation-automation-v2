@@ -217,7 +217,7 @@ export default function BusinessSolutionsPage() {
                   'Outstanding balance tracker & payment reminders',
                 ],
                 defaultSetup: 150000,
-                defaultMonthly: 25000,
+                defaultMonthly: 0,
               },
               {
                 id: 'bs-operations-inventory',
@@ -232,7 +232,7 @@ export default function BusinessSolutionsPage() {
                   'Instant low-stock alerts & daily gross-profit reports',
                 ],
                 defaultSetup: 220000,
-                defaultMonthly: 35000,
+                defaultMonthly: 0,
               },
               {
                 id: 'bs-sales-recovery',
@@ -247,12 +247,11 @@ export default function BusinessSolutionsPage() {
                   'Conversion & lost-lead reason recovery dashboard',
                 ],
                 defaultSetup: 140000,
-                defaultMonthly: 25000,
+                defaultMonthly: 0,
               },
             ].map((fp) => {
               const live = products.find((p) => p.id === fp.id);
               const setupPrice = live?.priceNgn || fp.defaultSetup;
-              const monthlyPrice = live?.monthlyMaintenanceNgn ?? fp.defaultMonthly;
               return (
                 <article
                   key={fp.id}
@@ -264,8 +263,8 @@ export default function BusinessSolutionsPage() {
                     </span>
                     <h3 className="text-xl font-black text-white">{fp.title}</h3>
                     <div className="text-xs text-slate-300 font-semibold">
-                      Setup from <strong className="text-[#d4af37]">₦{setupPrice.toLocaleString()}</strong> &bull; Maint.{' '}
-                      <strong className="text-white">₦{monthlyPrice.toLocaleString()}/mo</strong>
+                      One-Time Build from <strong className="text-[#d4af37]">₦{setupPrice.toLocaleString()}</strong> &bull;{' '}
+                      <strong className="text-emerald-400">₦0 Monthly Retainer</strong>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{fp.summary}</p>
                     <ul className="space-y-1.5 text-xs text-slate-200 pt-2 border-t border-slate-800">
@@ -633,11 +632,11 @@ export default function BusinessSolutionsPage() {
             {[
               {
                 q: 'How are prices and deposits structured?',
-                a: 'Clearly scoped packages display their exact or starting Naira price, deposit percentage, and any recurring charges upfront. Services requiring custom assessment display "Request a Custom Quote".',
+                a: 'All packages display their exact or starting one-time Naira price upfront. Standard builds use a 50% milestone deposit to start, with the 50% balance due only after you test and approve your live system.',
               },
               {
-                q: 'Are there hidden monthly fees?',
-                a: 'No. Any recurring monthly maintenance, hosting, WhatsApp API, or AI usage fees are stated separately from one-time setup charges before payment.',
+                q: 'Are there forced monthly retainers or hidden fees?',
+                a: 'No. We do not force monthly subscriptions or retainers. You pay once for your build (₦0 monthly fees to Bethelmind Digital Solutions), with optional pay-as-you-go updates only if you ever request them.',
               },
               {
                 q: 'How do you verify bank transfers and online payments?',

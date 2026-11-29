@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isFoodsAdminAuthenticated } from '@/lib/foods-auth';
+import { getFoodsAdminSession } from '@/lib/foods-auth';
+import { STRICT_MIN_LITRES_PER_PRODUCT } from '@/lib/foods-pricing';
 import {
   appendFoodsAuditEntries,
+  normalizeProductPolicy,
   readFoodsStore,
   sanitizeFoodsStoreForPublic,
   writeFoodsStore,
@@ -10,9 +12,10 @@ import { FoodProduct, FoodsAuditEntry, FoodsSettings, ProteinOption } from '@/li
 
 export async function GET() {
   const store = readFoodsStore();
-  const authed = await isFoodsAdminAuthenticated();
-  if (authed) {
+  const session = await getFoodsAdminSession();
+  if (session.authenticated) {
     return NextResponse.json({
+      role: session.role,
       products: store.products,
       proteins: store.proteins,
       settings: store.settings,
@@ -23,9 +26,15 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
-  const authed = await isFoodsAdminAuthenticated();
-  if (!authed) {
+  const session = await getFoodsAdminSession();
+  if (!session.authenticated) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  if (session.role === 'kitchen') {
+    return NextResponse.json(
+      { error: 'Kitchen staff cannot modify menu pricing or settings.' },
+      { status: 403 }
+    );
   }
 
   try {
@@ -39,6 +48,22 @@ export async function PUT(req: NextRequest) {
     const auditEntries: Array<Omit<FoodsAuditEntry, 'id' | 'timestamp'>> = [];
 
     if (Array.isArray(body.products)) {
+      // Reject any family bundle containing a litre product below 3L
+      for (const p of body.products) {
+        if (p.category === 'bundle' && Array.isArray(p.bundleComponents)) {
+          for (const comp of p.bundleComponents) {
+            if ((Number(comp.litres) || 0) < STRICT_MIN_LITRES_PER_PRODUCT) {
+              return NextResponse.json(
+                {
+                  error: `Bundle "${p.name}" includes "${comp.productName}" at ${comp.litres}L, which violates the strict 3-litre per-product minimum.`,
+                },
+                { status: 400 }
+              );
+            }
+          }
+        }
+      }
+
       const prevProducts = store.products;
       store.products = body.products.map((p) => {
         const normalizedPrice =
@@ -53,6 +78,7 @@ export async function PUT(req: NextRequest) {
         const prev = prevProducts.find((old) => old.id === p.id);
         if (prev && (prev.pricePerUnit !== normalizedPrice || (prev.promoPrice ?? null) !== normalizedPromo)) {
           auditEntries.push({
+            actorRole: session.role || 'owner',
             action: 'product_price_change',
             entityName: p.name,
             previousValue: `₦${prev.pricePerUnit ?? 'unset'}${prev.promoPrice != null ? ` (promo ₦${prev.promoPrice})` : ''}`,
@@ -60,11 +86,17 @@ export async function PUT(req: NextRequest) {
           });
         }
 
-        return {
+        return normalizeProductPolicy({
           ...p,
           pricePerUnit: normalizedPrice,
           promoPrice: normalizedPromo,
-          minQuantity: Math.max(1, Number(p.minQuantity) || 1),
+          premiumProteinPrice:
+            p.premiumProteinPrice !== undefined && p.premiumProteinPrice !== null
+              ? Math.max(0, Number(p.premiumProteinPrice) || 0)
+              : undefined,
+          packageContents: Array.isArray(p.packageContents)
+            ? p.packageContents.map((x) => String(x).trim()).filter(Boolean)
+            : undefined,
           costBreakdown: p.costBreakdown
             ? {
                 ingredientCost: Math.max(0, Number(p.costBreakdown.ingredientCost) || 0),
@@ -73,7 +105,7 @@ export async function PUT(req: NextRequest) {
                 prepCost: Math.max(0, Number(p.costBreakdown.prepCost) || 0),
               }
             : undefined,
-        };
+        });
       });
     }
 
@@ -88,6 +120,7 @@ export async function PUT(req: NextRequest) {
         const prev = prevProteins.find((old) => old.id === pr.id);
         if (prev && prev.price !== normalizedPrice) {
           auditEntries.push({
+            actorRole: session.role || 'owner',
             action: 'protein_price_change',
             entityName: pr.name,
             previousValue: `₦${prev.price ?? 'unset'}`,
@@ -113,6 +146,7 @@ export async function PUT(req: NextRequest) {
             const prevZ = prevZones.find((oz) => oz.id === z.id);
             if (prevZ && (prevZ.feeNgn !== fee || Boolean(prevZ.isFreePromo) !== Boolean(z.isFreePromo))) {
               auditEntries.push({
+                actorRole: session.role || 'owner',
                 action: 'delivery_zone_change',
                 entityName: z.name,
                 previousValue: prevZ.isFreePromo ? 'Free Promo' : prevZ.feeNgn !== null ? `₦${prevZ.feeNgn}` : 'Confirm',
@@ -127,8 +161,8 @@ export async function PUT(req: NextRequest) {
         ...store.settings,
         ...body.settings,
         deliveryLeadTimeHours: Math.max(1, Number(body.settings.deliveryLeadTimeHours) || 24),
-        minimumOrderValueNgn: Math.max(50000, Number(body.settings.minimumOrderValueNgn) || 50000),
-        minimumSoupLitres: Math.max(3, Number(body.settings.minimumSoupLitres) || 3),
+        minimumOrderValueNgn: 0,
+        minimumSoupLitres: STRICT_MIN_LITRES_PER_PRODUCT,
         deliveryZones: nextZones,
         deliveryFee:
           body.settings.deliveryFee === null ||
@@ -154,6 +188,7 @@ export async function PUT(req: NextRequest) {
     const updated = readFoodsStore();
     return NextResponse.json({
       ok: true,
+      role: session.role,
       products: updated.products,
       proteins: updated.proteins,
       settings: updated.settings,
