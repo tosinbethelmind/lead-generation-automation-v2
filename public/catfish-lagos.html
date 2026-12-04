@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethelmind Food &amp; Catering Service | 100% Sand-Free Oven-Dried Catfish (Lagos &amp; Diaspora)</title>
+  <meta name="description" content="Hygienically oven-dried, degutted, 100% sand-free Lagos catfish packs. Vacuum-sealed with 30-day shelf life. Same-day Lagos delivery, nationwide & UK/US export ready." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="100% Sand-Free Oven-Dried Catfish | 12 PM Same-Day Lagos Cutoff" />
+  <meta property="og:description" content="Zero sand, zero bitter smoke, 30+ day shelf life. Order before 12 PM for Same-Day Lagos delivery. 70% deposit / 30% balance at door." />
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '29328527350137995');
+    fbq('track', 'PageView');
+  </script>
+  <style>
+    :root {
+      --bg: #080E12;
+      --card: #101B22;
+      --border: rgba(245, 158, 11, 0.25);
+      --amber: #F59E0B;
+      --amber-bright: #FBBF24;
+      --amber-dark: #D97706;
+      --green: #10B981;
+      --green-dark: #059669;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --soft: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #132836 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 96px;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 16px; }
+
+    .top-utility {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .trust-bar {
+      flex: 1;
+      background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(245,158,11,0.18));
+      border: 1px solid rgba(16,185,129,0.45);
+      color: #A7F3D0;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .owner-btn {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #FDE68A;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .owner-btn.active { background: var(--amber); color: #1A0B02; border-color: var(--amber); }
+
+    .hero { text-align: center; margin-bottom: 24px; }
+    h1 {
+      font-size: clamp(27px, 5.2vw, 41px);
+      line-height: 1.13;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .highlight { color: var(--amber-bright); }
+    .sub { color: var(--muted); font-size: 16px; max-width: 650px; margin: 0 auto 18px; }
+    .hero-cta {
+      display: block;
+      max-width: 460px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--amber-bright), var(--amber-dark));
+      color: #1A0B02;
+      text-align: center;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 15px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(245,158,11,0.28);
+    }
+    .micro { text-align: center; font-size: 12px; color: var(--soft); margin-top: 9px; }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 22px 0 26px;
+    }
+    .proof-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .proof-item strong { display: block; font-size: 15px; color: #34D399; }
+    .proof-item span { font-size: 11.5px; color: var(--muted); }
+
+    /* Owner Editor */
+    .editor-panel {
+      display: none;
+      background: #0B1419;
+      border: 2px dashed var(--amber);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .editor-panel.open { display: block; }
+    .editor-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .ed-btn { padding: 8px 13px; border-radius: 8px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .ed-btn.primary { background: var(--green); color: #03150E; }
+    .ed-btn.warn { background: var(--amber); color: #1A0B02; }
+    .ed-btn.ghost { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .ed-btn.danger { background: rgba(239,68,68,0.2); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+
+    /* Menu Cards */
+    .menu-grid { display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card.featured {
+      border: 2px solid var(--amber);
+      background: linear-gradient(180deg, #162630 0%, #0F1A21 100%);
+      box-shadow: 0 10px 30px rgba(245,158,11,0.14);
+    }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #03150E;
+      background: #34D399;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tag.gold { background: var(--amber-bright); color: #1A0B02; }
+    .weight { font-size: 12px; font-weight: 700; color: #FDE68A; }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .card h3 { font-size: 18px; font-weight: 800; }
+    .price-block { text-align: right; }
+    .price { font-size: 24px; font-weight: 800; color: var(--amber-bright); line-height: 1.1; }
+    .deposit-pill { font-size: 11.5px; color: #6EE7B7; font-weight: 700; margin-top: 2px; }
+    .desc { font-size: 14px; color: var(--muted); margin: 8px 0 10px; }
+    .items-list { list-style: none; margin-bottom: 12px; }
+    .items-list li { font-size: 13.5px; color: #F1F5F9; margin-bottom: 5px; }
+    .items-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+
+    .card-footer { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pick-btn {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--amber);
+      background: rgba(245,158,11,0.14);
+      color: var(--amber-bright);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .card.featured .pick-btn { background: var(--amber); color: #1A0B02; }
+    .qty-badge {
+      background: rgba(16,185,129,0.2);
+      border: 1px solid var(--green);
+      color: #6EE7B7;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .inline-edit {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(245,158,11,0.4);
+      display: grid;
+      gap: 8px;
+    }
+    .inline-edit input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #080E12;
+      color: #fff;
+      font-size: 13px;
+    }
+    .inline-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Cart & Checkout */
+    .order-box {
+      background: linear-gradient(180deg, #13222B 0%, #0C151B 100%);
+      border: 1.5px solid var(--amber);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-top: 28px;
+    }
+    .cart-list { display: grid; gap: 10px; margin: 14px 0; }
+    .cart-item {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cart-info strong { display: block; font-size: 14.5px; }
+    .cart-info small { color: var(--amber-bright); font-size: 12.5px; font-weight: 700; }
+    .cart-controls { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ctrl-btn.del { color: #FCA5A5; border-color: rgba(239,68,68,0.4); }
+
+    .addons-grid { display: grid; gap: 8px; margin-top: 12px; }
+    .addon-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16,185,129,0.08);
+      border: 1px dashed rgba(16,185,129,0.4);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .addon-left { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; color: #D1FAE5; flex: 1; cursor: pointer; }
+    .addon-left input { width: 18px; height: 18px; accent-color: var(--green); }
+
+    label.fld { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 6px; color: #FDE68A; }
+    select.inp, input.inp {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #080E12;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .calc-summary {
+      background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .calc-summary div small { display: block; font-size: 11px; color: var(--soft); }
+    .calc-summary div strong { font-size: 17px; color: var(--amber-bright); }
+    .calc-summary div.dep strong { color: #34D399; }
+
+    .btn-submit {
+      margin-top: 16px;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--green);
+      color: #03150E;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(16,185,129,0.28);
+    }
+    .btn-submit:hover { background: var(--green-dark); color: #fff; }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(8,14,18,0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      z-index: 50;
+    }
+    .sticky-bar a {
+      max-width: 800px;
+      width: 100%;
+      background: var(--green);
+      color: #03150E;
+      text-align: center;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    @media (max-width: 560px) {
+      .proof-strip { grid-template-columns: 1fr; }
+      .price-block { text-align: left; }
+      .calc-summary { grid-template-columns: 1fr; text-align: left; }
+      .inline-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);font-size:13px;">
+      <a href="/" style="color:var(--amber-bright);font-weight:800;text-decoration:none;">🐟 Bethelmind Food &amp; Catering Service <span style="color:var(--soft);font-weight:500;">(Subsidiary of Bethelmind Digital Solutions)</span></a>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
+        <a href="/food-lagos" style="color:var(--muted);text-decoration:none;">Food Trays &amp; Catering</a>
+        <a href="/software-lagos" style="color:var(--soft);text-decoration:none;">Parent: Digital Solutions</a>
+      </div>
+    </div>
+    <div class="top-utility">
+      <div class="trust-bar" style="flex:1;">SUBSIDIARY OF BETHELMIND DIGITAL SOLUTIONS (CAC 9912717) • 100% SAND-FREE • 70/30 SPLIT</div>
+    </div>
+
+    <div class="hero">
+      <h1>Stop Buying Sandy Market Fish — Get <span class="highlight">100% Sand-Free Oven-Dried Catfish</span></h1>
+      <p class="sub">
+        Properly degutted, washed with salt &amp; lemon, gently spiced, and hygienically oven-dried. Zero smoke smell, <strong>30+ day shelf life</strong>, vacuum-sealed for Lagos homes &amp; diaspora travel.
+      </p>
+      <a class="hero-cta" href="#order-builder">🐟 Pick Your Catfish Pack &amp; Order Now</a>
+      <p class="micro">Order before 12:00 PM for Same-Day Lagos Delivery (3–6 PM) • After 12 PM ships Next Morning • UK/US Export Ready</p>
+    </div>
+
+    <div class="proof-strip">
+      <div class="proof-item">
+        <strong>100% Sand-Free</strong>
+        <span>Degutted &amp; Triple-Washed</span>
+      </div>
+      <div class="proof-item">
+        <strong>30+ Days Fresh</strong>
+        <span>Zero Preservatives • Vacuum-Sealed</span>
+      </div>
+      <div class="proof-item">
+        <strong>Ready to Cook</strong>
+        <span>Zero Bitter Smoke Taste</span>
+      </div>
+    </div>
+
+    <!-- OWNER EDITOR -->
+    <div class="editor-panel" id="editorPanel">
+      <strong style="color:var(--amber-bright);font-size:15px;">⚙️ Owner Live Catfish Menu &amp; Price Editor</strong>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px;">Edit weights, prices, or add-ons inline. Auto-saves to your browser.</p>
+      <div class="editor-actions">
+        <button class="ed-btn primary" onclick="addNewPack()">+ Add New Pack</button>
+        <button class="ed-btn warn" onclick="addNewAddon()">+ Add New Add-On</button>
+        <button class="ed-btn ghost" onclick="exportMenuJSON()">📋 Copy Menu JSON</button>
+        <button class="ed-btn danger" onclick="resetDefaultMenu()">↺ Reset Defaults</button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <!-- MOVABLE ORDER BUILDER -->
+    <div class="order-box" id="order-builder">
+      <h3>Build Your Catfish Order (70% Deposit / 30% on Delivery)</h3>
+      <p style="font-size:13px;color:var(--muted);">Add packs, adjust quantities, reorder items (↑/↓), and add Kilishi or Crayfish.</p>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <label class="fld">High-Demand Pantry Add-Ons (Tap to Include)</label>
+      <div class="addons-grid" id="addonsGrid"></div>
+
+      <label class="fld" for="zone">Delivery Location (Lagos, Ogun Border &amp; Beyond)</label>
+      <select class="inp" id="zone">
+        <option value="Ojodu Berger / Mowe / Ibafo / Arepo / Magboro (Lagos-Ogun Border)">Ojodu Berger / Mowe / Ibafo / Arepo / Magboro (Lagos–Ogun Border)</option>
+        <option value="Akute / Alagbole / Ajuwon / Sango-Ota (Ogun Border)">Akute / Alagbole / Ajuwon / Sango-Ota (Ogun Border)</option>
+        <option value="Lagos Island (Lekki / VI / Ikoyi / Ajah / Sangotedo)">Lagos Island (Lekki / VI / Ikoyi / Ajah / Sangotedo)</option>
+        <option value="Lagos Mainland (Ikeja / Ogba / Yaba / Surulere / Gbagada)">Lagos Mainland (Ikeja / Ogba / Yaba / Surulere / Gbagada)</option>
+        <option value="Lagos West & North (Festac / Egbeda / Abule Egba / Ikorodu)">Lagos West &amp; North (Festac / Egbeda / Abule Egba / Ikorodu)</option>
+        <option value="Abuja / Port Harcourt / Ibadan / Abeokuta (Waybill)">Abuja / Port Harcourt / Ibadan / Abeokuta (Waybill)</option>
+        <option value="UK / US / Canada Diaspora Travel Pack">UK / US / Canada Diaspora Travel Pack</option>
+      </select>
+
+      <label class="fld" for="spice">Spice &amp; Cut Preference</label>
+      <select class="inp" id="spice">
+        <option value="Mildly Spiced (Ginger, Garlic & Thyme)">Mildly Spiced (Ginger, Garlic &amp; Thyme)</option>
+        <option value="Extra Peppered (Ready-to-Eat / Snack)">Extra Peppered (Ready-to-Eat / Snack)</option>
+        <option value="Plain / Unspiced (For Soups & Stew)">Plain / Unspiced (For Soups &amp; Stew)</option>
+      </select>
+
+      <label class="fld" for="custName">Your Name &amp; Phone Number</label>
+      <input class="inp" id="custName" type="text" placeholder="e.g., Amaka — 0803 123 4567" />
+
+      <label class="fld" for="custAddr">Delivery Address / Nearest Bus Stop</label>
+      <input class="inp" id="custAddr" type="text" placeholder="e.g., Mowe / Ojodu Berger / Lekki Phase 1" />
+
+      <div class="calc-summary">
+        <div>
+          <small>Order Total</small>
+          <strong id="totVal">₦0</strong>
+        </div>
+        <div class="dep">
+          <small>70% Deposit Now</small>
+          <strong id="depVal">₦0</strong>
+        </div>
+        <div>
+          <small>30% Balance at Door</small>
+          <strong id="balVal">₦0</strong>
+        </div>
+      </div>
+
+      <p style="font-size:12px;color:#FCD34D;margin-bottom:10px;text-align:center;">
+        🏦 Verified Corporate Account: <strong>Moniepoint 6805375225</strong> (Bethelmind Digital Solutions • CAC Reg: 9912717)
+      </p>
+
+      <button class="btn-submit" onclick="orderCatfish()">Order Now on WhatsApp (70% Deposit) →</button>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h3 style="margin-bottom:10px;font-size:17px;">Quick Answers (FAQ)</h3>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>1. Is it really 100% sand-free?</strong> Yes—every fish is degutted, triple-washed with salt &amp; lemon, and dried in a closed hygienic oven (never roadside smoke).</p>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>2. How long does it stay fresh?</strong> Vacuum-sealed packs stay fresh for 30+ days at room temperature (longer in a freezer).</p>
+      <p style="font-size:13.5px;color:#CBD5E1;"><strong>3. How fast is delivery?</strong> Order before 12:00 PM for Same-Day Lagos delivery (3–6 PM). Orders after 12 PM ship next morning.</p>
+    </div>
+  </div>
+
+  <div class="sticky-bar">
+    <a href="#order-builder" id="stickySummary">🐟 Order Total: ₦0 • Tap to Checkout</a>
+  </div>
+
+  <script>
+    var WHATSAPP_NUMBER = "2349026138101";
+    var STORAGE_KEY = "lagos_catfish_menu_v1";
+
+    var DEFAULT_DATA = {
+      menu: [
+        {
+          id: "catfish-500g",
+          tag: "Starter Taster Pack",
+          featured: false,
+          weight: "500g (4–6 Pieces)",
+          title: "500g Family Starter Catfish Pack",
+          price: 16000,
+          desc: "Perfect first-time taster pack for pot-ready soups (Egusi, Okro, Banga) or pepper soup.",
+          bullets: ["100% sand-free, degutted & folded/cut", "Vacuum-sealed for 30+ day freshness"]
+        },
+        {
+          id: "catfish-1kg",
+          tag: "⭐ Most Ordered • Best Value",
+          featured: true,
+          weight: "1kg (8–12 Pieces)",
+          title: "1kg Executive Home Catfish Pack",
+          price: 30000,
+          desc: "Our #1 Lagos household & gifting bestseller—thick, fleshy oven-dried catfish.",
+          bullets: ["Saves ₦2,000 compared to 2× 500g packs", "Zero bitter smoke taste • Ready straight into your pot"]
+        },
+        {
+          id: "catfish-2kg",
+          tag: "Free Lagos Dispatch • Bulk",
+          featured: false,
+          weight: "2kg (16–24 Pieces)",
+          title: "2kg Mega / Diaspora Export Bundle",
+          price: 58000,
+          desc: "Double-sealed odor-proof packaging built for large families, events, or UK/US/Canada luggage.",
+          bullets: ["Includes Free Lagos Dispatch (Mainland & Island)", "Custom double-layer vacuum seal on request"]
+        }
+      ],
+      addons: [
+        { id: "add-kilishi", title: "200g Hygienic Oven-Dried Beef Kilishi Pouch", price: 8500 },
+        { id: "add-crayfish", title: "500g Clean Stone-Free Blended Crayfish", price: 5500 },
+        { id: "add-export", title: "Diaspora Flight-Ready Odor-Proof Double Seal", price: 4000 }
+      ]
+    };
+
+    var appData = loadAppData();
+    var cart = [{ id: "catfish-1kg", qty: 1 }];
+    var selectedAddons = {};
+    var ownerMode = false;
+
+    function loadAppData() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.menu) && Array.isArray(parsed.addons)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveAppData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+    }
+
+    function fmtNaira(n) {
+      return "₦" + Number(n || 0).toLocaleString("en-NG");
+    }
+
+    function toggleOwnerMode() {
+      ownerMode = !ownerMode;
+      document.getElementById("ownerToggleBtn").classList.toggle("active", ownerMode);
+      document.getElementById("editorPanel").classList.toggle("open", ownerMode);
+      renderAll();
+    }
+
+    function renderMenu() {
+      var grid = document.getElementById("menuGrid");
+      grid.innerHTML = "";
+      appData.menu.forEach(function (item, idx) {
+        var dep = Math.round(item.price * 0.7);
+        var bal = item.price - dep;
+        var inCart = cart.find(function (c) { return c.id === item.id; });
+
+        var card = document.createElement("div");
+        card.className = "card" + (item.featured ? " featured" : "");
+        var bulletsHtml = (item.bullets || []).map(function (b) {
+          return "<li>" + escapeHtml(b) + "</li>";
+        }).join("");
+
+        var html =
+          '<div class="badge-row">' +
+            '<span class="tag ' + (item.featured ? "gold" : "") + '">' + escapeHtml(item.tag) + '</span>' +
+            '<span class="weight">⚖️ ' + escapeHtml(item.weight) + '</span>' +
+          '</div>' +
+          '<div class="card-top">' +
+            '<h3>' + escapeHtml(item.title) + '</h3>' +
+            '<div class="price-block">' +
+              '<div class="price">' + fmtNaira(item.price) + '</div>' +
+              '<div class="deposit-pill">70% Deposit: ' + fmtNaira(dep) + ' • Balance at Door: ' + fmtNaira(bal) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<p class="desc">' + escapeHtml(item.desc) + '</p>' +
+          '<ul class="items-list">' + bulletsHtml + '</ul>' +
+          '<div class="card-footer">' +
+            '<button class="pick-btn" onclick="addToCart(\'' + item.id + '\')">+ Add to My Order</button>' +
+            (inCart ? '<span class="qty-badge">In Order: ' + inCart.qty + '</span>' : '') +
+          '</div>';
+
+        if (ownerMode) {
+          html +=
+            '<div class="inline-edit">' +
+              '<div class="inline-row">' +
+                '<input type="text" value="' + escapeAttr(item.title) + '" onchange="updateMenuItem(' + idx + ', \'title\', this.value)" placeholder="Title" />' +
+                '<input type="number" value="' + item.price + '" onchange="updateMenuItem(' + idx + ', \'price\', parseInt(this.value,10)||0)" placeholder="Price" />' +
+              '</div>' +
+              '<div class="inline-row">' +
+                '<input type="text" value="' + escapeAttr(item.tag) + '" onchange="updateMenuItem(' + idx + ', \'tag\', this.value)" placeholder="Badge" />' +
+                '<input type="text" value="' + escapeAttr(item.weight) + '" onchange="updateMenuItem(' + idx + ', \'weight\', this.value)" placeholder="Weight" />' +
+              '</div>' +
+              '<input type="text" value="' + escapeAttr(item.desc) + '" onchange="updateMenuItem(' + idx + ', \'desc\', this.value)" placeholder="Description" />' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                '<button class="ed-btn ghost" onclick="moveMenuItem(' + idx + ', -1)">↑</button>' +
+                '<button class="ed-btn ghost" onclick="moveMenuItem(' + idx + ', 1)">↓</button>' +
+                '<button class="ed-btn warn" onclick="toggleFeatured(' + idx + ')">⭐ Highlight</button>' +
+                '<button class="ed-btn danger" onclick="deleteMenuItem(' + idx + ')">✕ Delete</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        card.innerHTML = html;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAddons() {
+      var grid = document.getElementById("addonsGrid");
+      grid.innerHTML = "";
+      appData.addons.forEach(function (ad, idx) {
+        var row = document.createElement("div");
+        row.className = "addon-item";
+        var checked = !!selectedAddons[ad.id];
+        var html =
+          '<label class="addon-left">' +
+            '<input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleAddon(\'' + ad.id + '\')" />' +
+            '<span>' + escapeHtml(ad.title) + ' (+' + fmtNaira(ad.price) + ')</span>' +
+          '</label>';
+        if (ownerMode) {
+          html +=
+            '<div style="display:flex;gap:6px;align-items:center;">' +
+              '<input type="number" style="width:88px;padding:6px;border-radius:6px;background:#080E12;color:#fff;border:1px solid #555;" value="' + ad.price + '" onchange="updateAddon(' + idx + ', \'price\', parseInt(this.value,10)||0)" />' +
+              '<button class="ed-btn danger" onclick="deleteAddon(' + idx + ')">✕</button>' +
+            '</div>';
+        }
+        row.innerHTML = html;
+        grid.appendChild(row);
+      });
+    }
+
+    function renderCart() {
+      var list = document.getElementById("cartList");
+      list.innerHTML = "";
+      if (cart.length === 0) {
+        list.innerHTML = '<div style="padding:14px;text-align:center;color:var(--soft);border:1px dashed rgba(255,255,255,0.15);border-radius:10px;">Your cart is empty. Tap <strong>+ Add to My Order</strong> above.</div>';
+      } else {
+        cart.forEach(function (entry, idx) {
+          var item = appData.menu.find(function (m) { return m.id === entry.id; });
+          if (!item) return;
+          var row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML =
+            '<div class="cart-info">' +
+              '<strong>' + escapeHtml(item.title) + '</strong>' +
+              '<small>' + fmtNaira(item.price) + ' × ' + entry.qty + ' = ' + fmtNaira(item.price * entry.qty) + '</small>' +
+            '</div>' +
+            '<div class="cart-controls">' +
+              '<button class="ctrl-btn" onclick="moveCartItem(' + idx + ', -1)">↑</button>' +
+              '<button class="ctrl-btn" onclick="moveCartItem(' + idx + ', 1)">↓</button>' +
+              '<button class="ctrl-btn" onclick="changeQty(' + idx + ', -1)">−</button>' +
+              '<span style="min-width:20px;text-align:center;font-weight:800;">' + entry.qty + '</span>' +
+              '<button class="ctrl-btn" onclick="changeQty(' + idx + ', 1)">+</button>' +
+              '<button class="ctrl-btn del" onclick="removeCartItem(' + idx + ')">✕</button>' +
+            '</div>';
+          list.appendChild(row);
+        });
+      }
+      updateTotals();
+    }
+
+    function updateTotals() {
+      var total = 0;
+      cart.forEach(function (entry) {
+        var item = appData.menu.find(function (m) { return m.id === entry.id; });
+        if (item) total += item.price * entry.qty;
+      });
+      appData.addons.forEach(function (ad) {
+        if (selectedAddons[ad.id]) total += ad.price;
+      });
+      var dep = Math.round(total * 0.7);
+      var bal = total - dep;
+      document.getElementById("totVal").textContent = fmtNaira(total);
+      document.getElementById("depVal").textContent = fmtNaira(dep);
+      document.getElementById("balVal").textContent = fmtNaira(bal);
+      document.getElementById("stickySummary").textContent = "🐟 Order Total: " + fmtNaira(total) + " • 70% Deposit: " + fmtNaira(dep);
+    }
+
+    function addToCart(id) {
+      var ex = cart.find(function (c) { return c.id === id; });
+      if (ex) ex.qty += 1; else cart.push({ id: id, qty: 1 });
+      renderMenu(); renderCart();
+    }
+    function changeQty(idx, d) {
+      cart[idx].qty += d;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderMenu(); renderCart();
+    }
+    function removeCartItem(idx) { cart.splice(idx, 1); renderMenu(); renderCart(); }
+    function moveCartItem(idx, dir) {
+      var t = idx + dir;
+      if (t < 0 || t >= cart.length) return;
+      var tmp = cart[idx]; cart[idx] = cart[t]; cart[t] = tmp;
+      renderCart();
+    }
+    function toggleAddon(id) { selectedAddons[id] = !selectedAddons[id]; updateTotals(); }
+
+    function updateMenuItem(idx, field, val) { appData.menu[idx][field] = val; saveAppData(); renderAll(); }
+    function moveMenuItem(idx, dir) {
+      var t = idx + dir;
+      if (t < 0 || t >= appData.menu.length) return;
+      var tmp = appData.menu[idx]; appData.menu[idx] = appData.menu[t]; appData.menu[t] = tmp;
+      saveAppData(); renderMenu();
+    }
+    function toggleFeatured(idx) { appData.menu[idx].featured = !appData.menu[idx].featured; saveAppData(); renderMenu(); }
+    function deleteMenuItem(idx) {
+      var rem = appData.menu.splice(idx, 1)[0];
+      cart = cart.filter(function (c) { return c.id !== rem.id; });
+      saveAppData(); renderAll();
+    }
+    function addNewPack() {
+      appData.menu.unshift({
+        id: "catfish-" + Date.now(),
+        tag: "Custom Pack",
+        featured: false,
+        weight: "1.5kg",
+        title: "New Custom Catfish Pack",
+        price: 42000,
+        desc: "Edit pack details and weight.",
+        bullets: ["100% sand-free & vacuum-sealed"]
+      });
+      saveAppData(); renderMenu();
+    }
+    function addNewAddon() {
+      var title = prompt("Add-on name:", "Extra Peppered Catfish Sauce");
+      if (!title) return;
+      var price = parseInt(prompt("Price in Naira:", "3500"), 10) || 3500;
+      appData.addons.push({ id: "add-" + Date.now(), title: title, price: price });
+      saveAppData(); renderAddons();
+    }
+    function updateAddon(idx, field, val) { appData.addons[idx][field] = val; saveAppData(); updateTotals(); }
+    function deleteAddon(idx) { appData.addons.splice(idx, 1); saveAppData(); renderAddons(); updateTotals(); }
+    function exportMenuJSON() {
+      var j = JSON.stringify(appData, null, 2);
+      if (navigator.clipboard) navigator.clipboard.writeText(j).then(function () { alert("Copied Menu JSON!"); });
+      else prompt("Copy JSON:", j);
+    }
+    function resetDefaultMenu() {
+      if (!confirm("Reset prices to default?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      renderAll();
+    }
+
+    function orderCatfish() {
+      if (cart.length === 0) { alert("Please add at least 1 Catfish pack first."); return; }
+      if (typeof fbq === "function") fbq("track", "Lead", { content_name: "Catfish_Lagos_Order" });
+      var lines = [];
+      var total = 0;
+      cart.forEach(function (e) {
+        var item = appData.menu.find(function (m) { return m.id === e.id; });
+        if (item) {
+          var sub = item.price * e.qty;
+          total += sub;
+          lines.push("• " + e.qty + "× " + item.title + " (" + fmtNaira(sub) + ")");
+        }
+      });
+      appData.addons.forEach(function (ad) {
+        if (selectedAddons[ad.id]) {
+          total += ad.price;
+          lines.push("• Add-On: " + ad.title + " (+" + fmtNaira(ad.price) + ")");
+        }
+      });
+      var dep = Math.round(total * 0.7);
+      var bal = total - dep;
+      var custName = document.getElementById("custName").value.trim();
+      var custAddr = document.getElementById("custAddr").value.trim();
+      var msg =
+        "Hello Bethelmind Food & Catering Service, I want to order 100% Sand-Free Oven-Dried Catfish:\n\n" +
+        lines.join("\n") + "\n\n" +
+        "• Order Total: " + fmtNaira(total) + "\n" +
+        "• 70% Deposit Now: " + fmtNaira(dep) + "\n" +
+        "• 30% Balance on Delivery: " + fmtNaira(bal) + "\n" +
+        "• Location: " + document.getElementById("zone").value + "\n" +
+        "• Spice/Cut: " + document.getElementById("spice").value +
+        (custName ? "\n• Customer: " + custName : "") +
+        (custAddr ? "\n• Address: " + custAddr : "");
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function escapeAttr(s) { return escapeHtml(s).replace(/'/g,"&#39;"); }
+    function renderAll() { renderMenu(); renderAddons(); renderCart(); }
+    renderAll();
+  </script>
+</body>
+</html>

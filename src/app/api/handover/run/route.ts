@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { processAdminAiRevision } from '@/lib/aiHandoverAssistant';
-import { validateEmail } from '@/lib/aiValidationGuard';
+import { getAdminUser } from '@/lib/auth';
+import { resolveAdminRequest } from '@/lib/commerce/adminAuth';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -9,7 +10,11 @@ export const revalidate = 0;
  * GET /api/handover/run
  * Runs pre-flight system diagnostics across DB, Gemini AI, environment, and services
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const adminUser = (await getAdminUser()) || (await resolveAdminRequest(req));
+  if (!adminUser) {
+    return NextResponse.json({ error: 'Unauthorized: Admin authentication required' }, { status: 401 });
+  }
   const diagnostics = {
     timestamp: new Date().toISOString(),
     status: 'HEALTHY',
@@ -47,6 +52,10 @@ export async function GET() {
  */
 export async function POST(req: NextRequest) {
   try {
+    const adminUser = (await getAdminUser()) || (await resolveAdminRequest(req));
+    if (!adminUser) {
+      return NextResponse.json({ error: 'Unauthorized: Admin authentication required' }, { status: 401 });
+    }
     const body = await req.json();
     const { action, feedback, clientName, clientEmail } = body;
 

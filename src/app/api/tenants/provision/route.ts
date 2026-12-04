@@ -7,6 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createTenant, PackageTier, PlanType, getTenantById } from '@/lib/tenantContext';
 import { getAdminUser } from '@/lib/auth';
+import { resolveAdminRequest } from '@/lib/commerce/adminAuth';
 import { getSupabaseClient } from '@/lib/supabaseClient';
 import { NIGERIAN_MARKET_TIERS } from '@/lib/pricing';
 
@@ -17,6 +18,14 @@ function getMonthlyRenewal(tier: PackageTier): number {
 
 export async function POST(req: NextRequest) {
   try {
+    const adminUser = (await getAdminUser()) || (await resolveAdminRequest(req));
+    if (!adminUser) {
+      return NextResponse.json(
+        { success: false, error: 'Unauthorized: Admin authentication required to provision tenants' },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const {
       business_name,

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethelmind Digital Solutions | Academic Project, SPSS Analysis &amp; Turnitin Check</title>
+  <meta name="description" content="1-Hour Turnitin & AI Similarity Check (₦5,000), Chapter 4 SPSS/Python Data Analysis, and Final-Year / MSc Project Mentoring across UNILAG, LASU, OAU, UI & NOUN." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="1-Hour Non-Repository Turnitin Check (₦5k) & Chapter 4 SPSS Analysis" />
+  <meta property="og:description" content="Verify your thesis similarity & AI score privately without storing it in Turnitin's database. 48-Hour SPSS Chapter 4 analysis across Nigeria." />
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '29328527350137995');
+    fbq('track', 'PageView');
+  </script>
+  <style>
+    :root {
+      --bg: #070D19;
+      --card: #0F1A2E;
+      --border: rgba(56,189,248,0.2);
+      --blue: #38BDF8;
+      --blue-dark: #0284C7;
+      --green: #10B981;
+      --gold: #F59E0B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px; }
+    .trust-bar {
+      background: rgba(56,189,248,0.14);
+      border: 1px solid rgba(56,189,248,0.35);
+      color: #7DD3FC;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.15; font-weight: 800; margin-bottom: 12px; }
+    .highlight { color: var(--blue); }
+    .sub { color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+    .hero-cta {
+      display: block;
+      width: 100%;
+      background: var(--blue);
+      color: #03131E;
+      text-align: center;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(56,189,248,0.25);
+    }
+    .hero-cta:hover { background: var(--blue-dark); color: #fff; }
+    .micro { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .grid { display: grid; gap: 14px; margin: 26px 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #03150E;
+      background: var(--gold);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .price { font-size: 24px; font-weight: 800; color: var(--blue); margin: 6px 0; }
+    ul { list-style: none; margin-top: 10px; }
+    li { font-size: 14px; color: #E2E8F0; margin-bottom: 6px; }
+    li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .order-box {
+      background: #12203A;
+      border: 1px solid rgba(56,189,248,0.45);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: #BAE6FD; }
+    select, input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #070D19;
+      color: #fff;
+      font-size: 15px;
+    }
+    .btn-submit {
+      margin-top: 16px;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--green);
+      color: #03150E;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(7,13,25,0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+    .sticky-bar a {
+      max-width: 720px;
+      width: 100%;
+      background: var(--green);
+      color: #03150E;
+      text-align: center;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);font-size:13px;">
+      <a href="/" style="color:var(--blue);font-weight:800;text-decoration:none;">⚡ Bethelmind Digital Solutions <span style="color:var(--muted);font-weight:500;">(Parent Company • CAC Reg: 9912717)</span></a>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
+        <a href="/software-lagos" style="color:var(--muted);text-decoration:none;">Software &amp; Automation</a>
+        <a href="/food-lagos" style="color:var(--muted);text-decoration:none;">Food &amp; Catering</a>
+      </div>
+    </div>
+    <div class="trust-bar">PARENT COMPANY: BETHELMIND DIGITAL SOLUTIONS (CAC 9912717) • 1-HOUR TURNITIN • 48H SPSS</div>
+
+    <h1>Don't Risk Supervisor Rejection — Pass <span class="highlight">Turnitin &amp; Chapter 4 SPSS</span> Privately</h1>
+    <p class="sub">
+      Never upload your thesis to random sites that store it in Turnitin's database. Get a <strong>1-hour non-repository Turnitin + AI Check (₦5,000)</strong> or complete 48-hour SPSS Chapter 4 analysis delivered to your WhatsApp.
+    </p>
+
+    <a class="hero-cta" href="https://wa.me/2348022791227?text=Hello%20Bethelmind%20Academic%20Desk%2C%20I%20need%20urgent%20project%20%2F%20SPSS%20%2F%20Turnitin%20support." target="_blank" rel="noopener">
+      🎓 Chat With an Academic Analyst Now (WhatsApp)
+    </a>
+    <p class="micro">100% Confidential • Non-Repository Turnitin Check • Pay-Per-Milestone Available</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">1-Hour Fast Entry</span>
+        <h3>Turnitin Similarity + AI Detection Report</h3>
+        <div class="price">₦5,000 <span style="font-size:13px;color:#94A3B8;font-weight:500;">(1-Hour Delivery)</span></div>
+        <p style="font-size:14px;color:#94A3B8;">Verify your Chapter 1–5 similarity &amp; AI score BEFORE your supervisor or faculty panel flags it.</p>
+        <ul>
+          <li>Official non-repository PDF report (your work is NEVER stored in Turnitin's database)</li>
+          <li>Optional human-rewrite &amp; citation cleanup available if score exceeds 15%</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">#1 Urgent Need</span>
+        <h3>Chapter 4 SPSS / R / Python Data Analysis</h3>
+        <div class="price">₦35,000 – ₦120,000 <span style="font-size:13px;color:#94A3B8;font-weight:500;">(48-Hour Turnaround)</span></div>
+        <p style="font-size:14px;color:#94A3B8;">Complete quantitative analysis, hypothesis testing, APA publication tables, and plain-English interpretation.</p>
+        <ul>
+          <li>Descriptive stats, ANOVA, Regression, Chi-Square &amp; Reliability (Cronbach's Alpha)</li>
+          <li>Full SPSS output file + Word Chapter 4 write-up + 1-on-1 defense walkthrough</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Full Project Support</span>
+        <h3>Final-Year BSc/HND &amp; MSc Research Mentoring</h3>
+        <div class="price">₦45,000 – ₦150,000</div>
+        <p style="font-size:14px;color:#94A3B8;">Step-by-step literature matrix, methodology alignment, APA/Harvard referencing &amp; defense slide deck.</p>
+        <ul>
+          <li>Pay-per-chapter milestone option (start with Chapter 1–3 or Chapter 4–5)</li>
+          <li>Verified journal citations (2020–2026) &amp; zero-error formatting</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="order-box">
+      <h3 style="margin-bottom:4px;">Send Your Project Deadline &amp; Requirement</h3>
+      <p style="font-size:13px;color:#94A3B8;">Get an instant quote and turnaround time on WhatsApp.</p>
+
+      <label for="svc">Select Support Service</label>
+      <select id="svc">
+        <option value="1-Hour Turnitin + AI Similarity Check (₦5,000)">1-Hour Turnitin + AI Similarity Check (₦5,000)</option>
+        <option value="Chapter 4 SPSS / Data Analysis + Interpretation">Chapter 4 SPSS / Data Analysis + Interpretation</option>
+        <option value="Final-Year / MSc Research Mentoring & Editing">Final-Year / MSc Research Mentoring &amp; Editing</option>
+      </select>
+
+      <label for="lvl">Academic Level &amp; Institution</label>
+      <input id="lvl" type="text" placeholder="e.g., BSc UNILAG / MSc LASU / MBA" />
+
+      <label for="due">Submission Deadline</label>
+      <input id="due" type="text" placeholder="e.g., In 3 days / Next Monday" />
+
+      <button class="btn-submit" onclick="sendAcademic()">Get Instant Quote on WhatsApp →</button>
+      <p id="acadErr" style="display:none;color:#FCA5A5;font-size:12.5px;margin-top:8px;"></p>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <h3 style="margin-bottom:10px;font-size:17px;">Quick Answers (FAQ)</h3>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>1. Will Turnitin store my thesis in its database?</strong> Never. We strictly use a non-repository account so your school's final check stays clean.</p>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>2. How fast is the ₦5,000 Turnitin + AI check?</strong> Delivered to your WhatsApp/email within 1 hour.</p>
+      <p style="font-size:13.5px;color:#CBD5E1;"><strong>3. Do you handle defense prep for SPSS Chapter 4?</strong> Yes—every analysis includes plain-English interpretation so you can defend every table confidently.</p>
+    </div>
+
+    <footer style="margin-top:32px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:12px;color:var(--muted);">
+      © 2026 <strong style="color:#fff;">Bethelmind Digital Solutions</strong> (CAC Reg: 9912717) • Corporate Settlement: Moniepoint 6805375225
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a href="https://wa.me/2348022791227?text=Hello%20Bethelmind%20Academic%20Desk%2C%20I%20need%20help%20with%20Turnitin%20%2F%20SPSS%20%2F%20Project." target="_blank" rel="noopener noreferrer">
+      💬 Chat Now on WhatsApp (1-Hour Turnitin / 48h SPSS)
+    </a>
+  </div>
+
+  <script>
+    function trackAcademicLead(label) {
+      if (typeof fbq === "function") fbq("track", "Lead", { content_name: label || "Academic_Support_WhatsApp" });
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href*='wa.me']");
+      if (a) trackAcademicLead("Academic_Support_WhatsApp");
+    });
+    function sendAcademic() {
+      var svc = document.getElementById('svc').value;
+      var lvl = document.getElementById('lvl').value.trim();
+      var due = document.getElementById('due').value.trim() || 'Urgent';
+      var errEl = document.getElementById('acadErr');
+      if (lvl.length < 2) {
+        errEl.textContent = "Please enter your Academic Level & School (e.g., BSc UNILAG / MSc LASU) first.";
+        errEl.style.display = "block";
+        document.getElementById('lvl').focus();
+        return;
+      }
+      errEl.style.display = "none";
+      trackAcademicLead(svc);
+      var msg = "Hello Bethelmind Digital Solutions Academic Desk, I need project support.\nService: " + svc + "\nLevel/School: " + lvl + "\nDeadline: " + due;
+      window.open("https://wa.me/2348022791227?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>

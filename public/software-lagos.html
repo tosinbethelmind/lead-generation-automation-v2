@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethelmind Digital Solutions | Lagos 24/7 WhatsApp &amp; POS Automation (₦0 Upfront Preview)</title>
+  <meta name="description" content="Bethelmind Digital Solutions (CAC Reg: 9912717). Tired of $99-$299/mo international software? Get 24/7 AI WhatsApp Closer, POS Inventory &amp; 48h Turnkey Deployment with ₦0 monthly fees." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bethelmind Digital Solutions | Lagos 24/7 WhatsApp & POS Automation" />
+  <meta property="og:description" content="100% customer satisfaction vs expensive international tools. See your 24/7 WhatsApp & POS system working in 48 hours with ₦0 monthly fees." />
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '29328527350137995');
+    fbq('track', 'PageView');
+  </script>
+  <style>
+    :root {
+      --bg: #070B14;
+      --surface: #0B1220;
+      --card: #0F172A;
+      --border: rgba(255,255,255,0.12);
+      --green: #10B981;
+      --green-dark: #059669;
+      --blue: #38BDF8;
+      --gold: #F59E0B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #0F1F3A 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 96px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 18px 16px; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .nav-brand { color: var(--green); font-weight: 800; text-decoration: none; }
+    .nav-brand span { color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+    .trust-bar {
+      background: rgba(16,185,129,0.12);
+      border: 1px solid rgba(16,185,129,0.35);
+      color: #6EE7B7;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; line-height: 1.15; text-align: center; margin-bottom: 14px; }
+    .highlight { color: var(--green); }
+    .sub { text-align: center; color: var(--muted); font-size: 16px; max-width: 680px; margin: 0 auto 22px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #03150E;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 15px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(16,185,129,0.3);
+    }
+    .hero-sec {
+      display: inline-block;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    .micro { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+    .section-title { font-size: 20px; font-weight: 800; margin: 30px 0 12px; display: flex; align-items: center; gap: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .card.selected { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+    .tag {
+      display: inline-block;
+      background: rgba(245,158,11,0.16);
+      color: #FCD34D;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .price { font-size: 21px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+    .price small { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .card ul { list-style: none; margin: 10px 0 14px; }
+    .card li { font-size: 13px; color: #CBD5E1; padding-left: 18px; position: relative; margin-bottom: 6px; }
+    .card li::before { content: "✓"; color: var(--green); position: absolute; left: 0; font-weight: 800; }
+    .pick-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(16,185,129,0.45);
+      background: rgba(16,185,129,0.12);
+      color: #6EE7B7;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .card.selected .pick-btn {
+      background: var(--green);
+      color: #03150E;
+      border-color: var(--green);
+    }
+
+    .compare-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-top: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    td.win { color: #6EE7B7; font-weight: 700; }
+    td.lose { color: #94A3B8; }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .step-box strong { color: var(--blue); display: block; margin-bottom: 4px; font-size: 12px; }
+
+    .closer-box {
+      background: var(--card);
+      border: 1px solid rgba(16,185,129,0.35);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 26px;
+    }
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+    .addon-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      text-align: left;
+      color: var(--text);
+    }
+    .addon-chip.active {
+      border-color: var(--green);
+      background: rgba(16,185,129,0.12);
+    }
+    .addon-chip span.p { color: var(--green); font-weight: 800; white-space: nowrap; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #CBD5E1; margin-top: 10px; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #070B14;
+      color: #fff;
+      font-size: 14px;
+    }
+    .preview-slug { font-size: 11px; color: var(--blue); margin-top: 4px; word-break: break-all; }
+
+    .calc-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 18px 0;
+      text-align: center;
+    }
+    .calc-summary small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .calc-summary strong { font-size: 18px; color: #fff; }
+    .calc-summary .dep strong { color: var(--green); }
+
+    .bank-card {
+      background: rgba(16,185,129,0.08);
+      border: 1px dashed rgba(16,185,129,0.45);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .bank-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .copy-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cta-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--green);
+      color: #03150E;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-submit:disabled { opacity: 0.65; cursor: wait; }
+    .btn-spec {
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(16,185,129,0.4);
+      color: #A7F3D0;
+    }
+    .status-banner.err {
+      background: rgba(239,68,68,0.14);
+      border-color: rgba(239,68,68,0.45);
+      color: #FECACA;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(7,11,20,0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      z-index: 50;
+    }
+    .sticky-bar a {
+      max-width: 880px;
+      width: 100%;
+      background: var(--green);
+      color: #03150E;
+      text-align: center;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .calc-summary { grid-template-columns: 1fr; text-align: left; }
+      .cta-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="nav-brand" href="/">⚡ Bethelmind Digital Solutions <span>(Parent Company • CAC Reg: 9912717)</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/academic-support">Academic Support</a>
+        <a href="/food-lagos">Food &amp; Catering</a>
+        <a href="/catfish-lagos">Catfish</a>
+      </div>
+    </nav>
+
+    <div class="trust-bar">PARENT COMPANY: BETHELMIND DIGITAL SOLUTIONS (CAC 9912717) • ₦0 UPFRONT PREVIEW • ₦0 MONTHLY FEES</div>
+
+    <h1>Tired of ₦200k/Yr Quotes? Deploy Your <span class="highlight">24/7 WhatsApp &amp; POS Automation</span> in 48 Hours</h1>
+    <p class="sub">
+      <strong>Bethelmind Digital Solutions</strong> (Parent Company of Bethelmind Food &amp; Catering Service) builds and deploys your Official Mobile Website, <strong>24/7 AI WhatsApp Closer</strong>, and <strong>POS / Anti-Theft Inventory</strong> — 100% tailored for Nigerian commerce with seamless client handover.
+    </p>
+
+    <div class="hero-actions">
+      <a class="hero-cta" href="#closer-builder">🚀 Configure &amp; Lock Your 48h Build</a>
+      <a class="hero-sec" href="https://wa.me/2348022791227?text=Hello%20Bethelmind%20Digital%20Solutions%2C%20I%20want%20the%20%E2%82%A60%20Upfront%20Preview%20for%20WhatsApp%20%26%20POS%20Automation." target="_blank" rel="noopener">💬 Chat Closer Desk</a>
+    </div>
+    <p class="micro">Serving Lekki • Victoria Island • Ikeja • Yaba • Surulere • Ajah &amp; Nationwide</p>
+
+    <h2 class="section-title">1. Why Nigerian Businesses Switch From Highest-Paid International Tools to Bethelmind</h2>
+    <div class="compare-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Enterprise Capability</th>
+            <th>Bethelmind Digital Solutions</th>
+            <th>International Paid Tools ($99–$499/mo)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pricing &amp; FX Risk</strong></td>
+            <td class="win">✓ ₦80k–₦150k One-Time (₦0/mo forever)</td>
+            <td class="lose">₦1.8M–₦9M/yr recurring USD card charges</td>
+          </tr>
+          <tr>
+            <td><strong>Fake-Alert &amp; Local Payments</strong></td>
+            <td class="win">✓ Live Moniepoint, OPay &amp; Paystack webhook verification</td>
+            <td class="lose">Stripe/USD-first; zero Nigerian bank transfer shield</td>
+          </tr>
+          <tr>
+            <td><strong>24/7 WhatsApp AI &amp; Recovery</strong></td>
+            <td class="win">✓ Sub-3s Nigerian English/Pidgin replies + 1h/24h/72h follow-up</td>
+            <td class="lose">Extra paid add-ons ($150+/mo) or email-only</td>
+          </tr>
+          <tr>
+            <td><strong>Google SEO &amp; Meta CAPI</strong></td>
+            <td class="win">✓ Built-in Lagos local SEO + server-side Pixel tracking</td>
+            <td class="lose">Requires expensive third-party plugins &amp; agencies</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Branch Control &amp; Training</strong></td>
+            <td class="win">✓ Staff roles, 8 PM WhatsApp P&amp;L + Lagos staff onboarding</td>
+            <td class="lose">Self-serve docs only; per-seat fees per staff</td>
+          </tr>
+          <tr>
+            <td><strong>Risk &amp; Ownership</strong></td>
+            <td class="win">✓ Test live preview first + 100% source &amp; `.com` handover</td>
+            <td class="lose">Pay upfront + permanent SaaS vendor lock-in</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">2. Select Your Core Solution Package</h2>
+    <div class="grid" id="pkgGrid"></div>
+
+    <h2 class="section-title">3. Seamless 4-Step Client Deployment &amp; Handover Pipeline</h2>
+    <div class="pipeline">
+      <div class="step-box">
+        <strong>STEP 1 • AUTOMATED SCOPE</strong>
+        Configure your package below; our server locks your Project Ref and generates your deployment manifest.
+      </div>
+      <div class="step-box">
+        <strong>STEP 2 • 48H STAGING PREVIEW</strong>
+        Test your live preview URL (`bethelmindanalytics.com/preview/your-biz`) on your own phone.
+      </div>
+      <div class="step-box">
+        <strong>STEP 3 • DOMAIN &amp; WEBHOOKS</strong>
+        We connect your custom `.com` domain, corporate emails, and Moniepoint/Paystack verification.
+      </div>
+      <div class="step-box">
+        <strong>STEP 4 • FULL HANDOVER</strong>
+        Receive admin credentials, source/hosting handover, deployment spec, and Lagos staff onboarding.
+      </div>
+    </div>
+
+    <div class="closer-box" id="closer-builder">
+      <h2 style="font-size:20px;margin-bottom:4px;">4. Automated Client Closing &amp; Deployment Configurator</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+        Configure your solution, review your exact 50/50 milestone split, and lock your automated deployment spec.
+      </p>
+
+      <label>Optional Deployment Upgrades (Tap to Include)</label>
+      <div class="addons-grid" id="addonsGrid"></div>
+
+      <div class="form-grid">
+        <div>
+          <label for="biz">Business Name</label>
+          <input id="biz" type="text" placeholder="e.g., Tola Pharmacy / Luxe Solar Ltd" oninput="updateSummary()" />
+        </div>
+        <div>
+          <label for="sector">Business Sector</label>
+          <select id="sector" onchange="updateSummary()">
+            <option value="Retail / E-Commerce / Instagram Vendor">Retail / E-Commerce / Instagram Vendor</option>
+            <option value="Pharmacy / Clinic / Healthcare">Pharmacy / Clinic / Healthcare</option>
+            <option value="Solar &amp; Inverter Engineering">Solar &amp; Inverter Engineering</option>
+            <option value="Restaurant / Food / Catering">Restaurant / Food / Catering</option>
+            <option value="Real Estate / Facility Management">Real Estate / Facility Management</option>
+            <option value="Private School / Academy">Private School / Academy</option>
+            <option value="Logistics / Dispatch / Auto">Logistics / Dispatch / Auto</option>
+          </select>
+        </div>
+        <div>
+          <label for="area">Lagos / Ogun Business Area</label>
+          <select id="area">
+            <option value="Ojodu Berger / Mowe / Akute / Arepo (Lagos-Ogun Border)">Ojodu Berger / Mowe / Akute / Arepo (Lagos–Ogun Border)</option>
+            <option value="Ikeja / Ogba / Maryland / Mainland">Ikeja / Ogba / Maryland / Mainland</option>
+            <option value="Yaba / Surulere / Gbagada / Festac">Yaba / Surulere / Gbagada / Festac</option>
+            <option value="Lekki / Ajah / Sangotedo">Lekki / Ajah / Sangotedo</option>
+            <option value="Victoria Island / Ikoyi">Victoria Island / Ikoyi</option>
+            <option value="Ikorodu / Egbeda / Abule Egba / Sango-Ota">Ikorodu / Egbeda / Abule Egba / Sango-Ota</option>
+            <option value="Abuja / Port Harcourt / Other Nigeria">Abuja / Port Harcourt / Other Nigeria</option>
+          </select>
+        </div>
+        <div>
+          <label for="clientWa">Your WhatsApp Number</label>
+          <input id="clientWa" type="tel" placeholder="e.g., 0803 123 4567" />
+        </div>
+        <div>
+          <label for="domainSlug">Preferred Domain or Preview Slug</label>
+          <input id="domainSlug" type="text" placeholder="e.g., tolapharmacy.com" oninput="updateSummary()" />
+          <div class="preview-slug" id="previewUrlText">Staging Preview: https://www.bethelmindanalytics.com/preview/your-business</div>
+        </div>
+        <div>
+          <label for="deployMode">Client Deployment Mode</label>
+          <select id="deployMode">
+            <option value="48h Turnkey Hosted &amp; Managed Handover">48h Turnkey Hosted &amp; Managed Handover</option>
+            <option value="Full Source Code + Custom Domain + Vercel Handover">Full Source Code + Custom Domain + Vercel Handover</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-summary">
+        <div>
+          <small>Total One-Time Investment</small>
+          <strong id="totVal">₦80,000</strong>
+        </div>
+        <div class="dep">
+          <small>50% Milestone Deposit (Start Build)</small>
+          <strong id="depVal">₦40,000</strong>
+        </div>
+        <div>
+          <small>50% Balance (On Live Approval)</small>
+          <strong id="balVal">₦40,000</strong>
+        </div>
+      </div>
+
+      <div class="bank-card">
+        <div style="font-weight:800;color:#6EE7B7;">🏦 Official CAC Corporate Settlement Account (Project Ref: <span id="refCode">BM-SW-AUTO</span>)</div>
+        <div class="bank-row">
+          <div>
+            <strong>Moniepoint Microfinance Bank</strong> • Account: <strong id="acctNum" style="font-size:15px;color:#fff;">6805375225</strong> • Name: <strong>Bethelmind Digital Solutions</strong>
+          </div>
+          <button class="copy-btn" id="copyAcctBtn" type="button" onclick="copyAcct()">📋 Copy 6805375225</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">
+          Use narration <strong id="narrationCode" style="color:#fff;">BM-SW-AUTO</strong> when transferring your 50% milestone deposit, or request your free working preview first.
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-submit" id="submitBtn" type="button" onclick="submitDeploymentOrder()">Lock 48h Build &amp; Send Deployment Brief on WhatsApp →</button>
+        <button class="btn-spec" type="button" onclick="downloadSpec()">⬇ Export Spec (.json)</button>
+      </div>
+      <div class="status-banner" id="statusBanner"></div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <h3 style="margin-bottom:10px;font-size:17px;">Quick Answers (FAQ)</h3>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>1. Is the preview really ₦0 upfront?</strong> Yes—we build a working demo for your business first. You only pay the 50% milestone once you test it.</p>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>2. Does it work with Moniepoint &amp; Paystack?</strong> Yes, it sends payment links and logs confirmations automatically with zero FX fees.</p>
+      <p style="font-size:13.5px;color:#CBD5E1;"><strong>3. How long does setup &amp; handover take?</strong> 48 hours from preview approval, including full admin credentials and staff onboarding.</p>
+    </div>
+
+    <footer style="margin-top:32px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:12px;color:var(--muted);">
+      © 2026 <strong style="color:#fff;">Bethelmind Digital Solutions</strong> (Parent Company • CAC Reg: 9912717) • Moniepoint: 6805375225
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a href="#closer-builder" id="stickySummary">🚀 Selected: Starter Turnkey (₦80,000) • 50% Deposit: ₦40,000 →</a>
+  </div>
+
+  <script>
+    var WHATSAPP_NUMBER = "2348022791227";
+
+    var PACKAGES = [
+      {
+        id: "starter-turnkey",
+        shortLabel: "Starter Turnkey",
+        tag: "Most Popular • ₦0 Monthly",
+        title: "Starter Turnkey Website + 24/7 WhatsApp Closer",
+        price: 80000,
+        bullets: [
+          "Official Mobile Website + 24/7 AI WhatsApp Sales & Quoting Closer",
+          "1 Full Year Free Cloud Hosting & SSL + Paystack / Moniepoint Shield",
+          "50% Milestone Deposit (₦40,000) — paid ONLY after live preview approval"
+        ]
+      },
+      {
+        id: "full-custom-suite",
+        shortLabel: "Custom .COM Suite",
+        tag: "Full Custom .COM Suite",
+        title: "Custom .COM Domain + 3 Staff Emails + Sector Tool",
+        price: 150000,
+        bullets: [
+          "Dedicated international .com domain + 3 official corporate staff emails",
+          "Custom Sector Calculator (Solar BOQ / Booking / Fee Portal) + SEO",
+          "100% source code & domain ownership handover within 48 hours"
+        ]
+      },
+      {
+        id: "pos-inventory",
+        shortLabel: "POS & Inventory",
+        tag: "Retail & Pharmacies",
+        title: "POS, Multi-Branch Stock & Anti-Theft Ledger",
+        price: 120000,
+        bullets: [
+          "Real-time stock shrinkage alerts & daily WhatsApp profit summary",
+          "Works with barcode scanners, thermal receipts & Moniepoint alerts",
+          "48-hour remote or on-site Lagos staff onboarding"
+        ]
+      }
+    ];
+
+    var ADDONS = [
+      {
+        id: "webhook",
+        title: "Moniepoint / Paystack Live Webhook",
+        desc: "Eliminates fake transfer alerts by verifying bank transfers automatically before releasing goods.",
+        price: 20000
+      },
+      {
+        id: "domain",
+        title: "Custom .COM / .COM.NG Domain + SSL",
+        desc: "Registers & connects your branded domain with HTTPS + 1-Year Cloud Hosting.",
+        price: 25000
+      },
+      {
+        id: "training",
+        title: "On-Site / Remote Lagos Staff Training",
+        desc: "Hands-on onboarding for your sales, cashier & dispatch team.",
+        price: 15000
+      },
+      {
+        id: "crm-recovery",
+        title: "Automated WhatsApp Follow-Up & Recovery",
+        desc: "Re-engages unpaid inquiries at 1h, 24h & 72h automatically (replaces HubSpot/Klaviyo).",
+        price: 25000
+      },
+      {
+        id: "analytics-seo",
+        title: "Google Lagos SEO + Meta Pixel CAPI",
+        desc: "Ranks your business on Google Lagos searches & tracks ad ROAS server-side.",
+        price: 20000
+      },
+      {
+        id: "multi-staff",
+        title: "Multi-Branch Staff Roles & 8 PM P&L Digest",
+        desc: "Separate cashier/manager permissions + daily 8 PM WhatsApp profit & stock report.",
+        price: 30000
+      }
+    ];
+
+    var selectedPkgId = "starter-turnkey";
+    var selectedAddons = {};
+    var lastServerManifest = null;
+    var projectRef = "BM-SW-" + Math.floor(100000 + Math.random() * 899999);
+
+    function trackWaLead(label) {
+      if (typeof fbq === "function") fbq("track", "Lead", { content_name: label || "Software_Lagos_WhatsApp" });
+    }
+
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href*='wa.me']");
+      if (a && !a.getAttribute("data-no-pixel")) trackWaLead("Software_Lagos_WhatsApp");
+    });
+
+    function fmtNaira(n) {
+      return "₦" + Number(n || 0).toLocaleString("en-NG");
+    }
+
+    function slugify(str) {
+      return String(str || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "your-business";
+    }
+
+    function renderPackages() {
+      var html = PACKAGES.map(function (p) {
+        var active = p.id === selectedPkgId;
+        return '<div class="card ' + (active ? 'selected' : '') + '">' +
+          '<div>' +
+            '<span class="tag">' + p.tag + '</span>' +
+            '<h3>' + p.title + '</h3>' +
+            '<div class="price">' + fmtNaira(p.price) + ' <small>(One-Time)</small></div>' +
+            '<ul>' + p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
+          '</div>' +
+          '<button class="pick-btn" type="button" onclick="selectPkg(\'' + p.id + '\')">' +
+            (active ? '✓ Selected for Build' : 'Select This Package') +
+          '</button>' +
+        '</div>';
+      }).join('');
+      document.getElementById("pkgGrid").innerHTML = html;
+    }
+
+    function renderAddons() {
+      var html = ADDONS.map(function (ad) {
+        var active = !!selectedAddons[ad.id];
+        return '<button type="button" class="addon-chip ' + (active ? 'active' : '') + '" onclick="toggleAddon(\'' + ad.id + '\')" style="align-items:flex-start;">' +
+          '<span><strong style="display:block;color:#F8FAFC;">' + (active ? '✓ ' : '+ ') + ad.title + '</strong><small style="display:block;color:#94A3B8;font-size:11.5px;margin-top:3px;line-height:1.35;">' + ad.desc + '</small></span>' +
+          '<span class="p">+' + fmtNaira(ad.price) + '</span>' +
+        '</button>';
+      }).join('');
+      document.getElementById("addonsGrid").innerHTML = html;
+    }
+
+    function selectPkg(id) {
+      selectedPkgId = id;
+      renderPackages();
+      updateSummary();
+    }
+
+    function toggleAddon(id) {
+      selectedAddons[id] = !selectedAddons[id];
+      renderAddons();
+      updateSummary();
+    }
+
+    function getTotals() {
+      var pkg = PACKAGES.find(function (p) { return p.id === selectedPkgId; }) || PACKAGES[0];
+      var total = pkg.price;
+      var addonList = [];
+      ADDONS.forEach(function (ad) {
+        if (selectedAddons[ad.id]) {
+          total += ad.price;
+          addonList.push(ad);
+        }
+      });
+      var dep = Math.round(total * 0.5);
+      var bal = total - dep;
+      return { pkg: pkg, addonList: addonList, total: total, dep: dep, bal: bal };
+    }
+
+    function updateSummary() {
+      var t = getTotals();
+      document.getElementById("totVal").textContent = fmtNaira(t.total);
+      document.getElementById("depVal").textContent = fmtNaira(t.dep);
+      document.getElementById("balVal").textContent = fmtNaira(t.bal);
+      document.getElementById("refCode").textContent = projectRef;
+      document.getElementById("narrationCode").textContent = projectRef;
+      document.getElementById("stickySummary").textContent =
+        "🚀 " + t.pkg.shortLabel + " (" + fmtNaira(t.total) + ") • 50% Deposit: " + fmtNaira(t.dep) + " →";
+
+      var rawSlug = document.getElementById("domainSlug").value.trim() || document.getElementById("biz").value.trim();
+      var slug = slugify(rawSlug.replace(/\.(com|ng|com\.ng)$/i, ""));
+      document.getElementById("previewUrlText").textContent =
+        "Staging Preview: https://www.bethelmindanalytics.com/preview/" + slug;
+    }
+
+    function copyAcct() {
+      var btn = document.getElementById("copyAcctBtn");
+      var done = function () {
+        if (!btn) return;
+        btn.textContent = "✓ Copied 6805375225!";
+        setTimeout(function () { btn.textContent = "📋 Copy 6805375225"; }, 2500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("6805375225").then(done).catch(done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = "6805375225";
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+
+    function buildLocalPayload() {
+      var t = getTotals();
+      var biz = document.getElementById("biz").value.trim() || "My Business";
+      var sector = document.getElementById("sector").value;
+      var area = document.getElementById("area").value;
+      var clientWa = document.getElementById("clientWa").value.trim();
+      var domainSlug = document.getElementById("domainSlug").value.trim() || slugify(biz);
+      var deployMode = document.getElementById("deployMode").value;
+      return {
+        projectRef: projectRef,
+        provider: "Bethelmind Digital Solutions (CAC Reg: 9912717)",
+        businessName: biz,
+        sector: sector,
+        location: area,
+        clientWhatsApp: clientWa || "Not provided",
+        packageId: selectedPkgId,
+        addonIds: Object.keys(selectedAddons).filter(function (k) { return selectedAddons[k]; }),
+        package: t.pkg.title,
+        addons: t.addonList.map(function (a) { return a.title; }),
+        totalNGN: t.total,
+        deposit50NGN: t.dep,
+        balance50NGN: t.bal,
+        targetSlug: domainSlug,
+        deploymentMode: deployMode,
+        stagingPreviewUrl: "https://www.bethelmindanalytics.com/preview/" + slugify(domainSlug.replace(/\.(com|ng|com\.ng)$/i, "")),
+        settlement: {
+          bank: "Moniepoint Microfinance Bank",
+          accountNumber: "6805375225",
+          accountName: "Bethelmind Digital Solutions",
+          narration: projectRef
+        }
+      };
+    }
+
+    function showBanner(msg, isErr, waUrl) {
+      var el = document.getElementById("statusBanner");
+      el.textContent = "";
+      var span = document.createElement("span");
+      span.textContent = msg;
+      el.appendChild(span);
+      if (waUrl && !isErr) {
+        var a = document.createElement("a");
+        a.href = waUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.setAttribute("data-no-pixel", "1");
+        a.textContent = "Tap to Open WhatsApp Closer Desk →";
+        a.style.cssText = "display:inline-block;margin-top:8px;padding:9px 14px;border-radius:8px;background:#10B981;color:#03150E;font-weight:800;text-decoration:none;";
+        el.appendChild(document.createElement("br"));
+        el.appendChild(a);
+      }
+      el.className = "status-banner" + (isErr ? " err" : "");
+      el.style.display = "block";
+    }
+
+    async function submitDeploymentOrder() {
+      var bizInput = document.getElementById("biz").value.trim();
+      if (bizInput.length < 2) {
+        showBanner("Please enter your Business Name (at least 2 characters) to lock your 48h build.", true);
+        document.getElementById("biz").focus();
+        return;
+      }
+
+      var waInput = document.getElementById("clientWa").value.trim();
+      if (waInput && !/^\+?[\d\s\-]{7,20}$/.test(waInput)) {
+        showBanner("Please enter a valid WhatsApp phone number (e.g., 0803 123 4567).", true);
+        document.getElementById("clientWa").focus();
+        return;
+      }
+
+      var btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Locking Deployment Spec...";
+
+      var local = buildLocalPayload();
+
+      var waUrl = null;
+      try {
+        var res = await fetch("/api/software-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            packageId: local.packageId,
+            addonIds: local.addonIds,
+            businessName: local.businessName,
+            sector: local.sector,
+            location: local.location,
+            clientWhatsApp: waInput,
+            targetSlug: local.targetSlug,
+            deploymentMode: local.deploymentMode
+          })
+        });
+        var data = await res.json();
+        if (res.ok && data.ok) {
+          lastServerManifest = data.manifest;
+          projectRef = data.manifest.projectRef;
+          document.getElementById("refCode").textContent = projectRef;
+          document.getElementById("narrationCode").textContent = projectRef;
+          waUrl = data.whatsappDispatchUrl;
+          trackWaLead(local.package);
+          showBanner("✓ Deployment Ref " + projectRef + " locked & verified.", false, waUrl);
+        } else {
+          showBanner(data.error || "Validation error — please check your inputs.", true);
+          btn.disabled = false;
+          btn.textContent = "Lock 48h Build & Send Deployment Brief on WhatsApp →";
+          return;
+        }
+      } catch (err) {
+        var addonsText = local.addons.length ? local.addons.join(", ") : "None";
+        var msg =
+          "Hello Bethelmind Digital Solutions, I want to lock my 48-hour build & deployment:\n\n" +
+          "• Project Ref: " + local.projectRef + "\n" +
+          "• Business: " + local.businessName + " (" + local.sector + ")\n" +
+          "• Location: " + local.location + "\n" +
+          "• Client WhatsApp: " + local.clientWhatsApp + "\n" +
+          "• Package: " + local.package + "\n" +
+          "• Add-ons: " + addonsText + "\n" +
+          "• Staging URL: " + local.stagingPreviewUrl + "\n" +
+          "• Deployment Mode: " + local.deploymentMode + "\n" +
+          "• Total: " + fmtNaira(local.totalNGN) + " (50% Deposit: " + fmtNaira(local.deposit50NGN) + ")\n" +
+          "• Settlement: Moniepoint 6805375225";
+        waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+        trackWaLead(local.package);
+        showBanner("✓ Offline spec ready (" + local.projectRef + ").", false, waUrl);
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Lock 48h Build & Send Deployment Brief on WhatsApp →";
+      if (waUrl) window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function downloadSpec() {
+      var d = lastServerManifest || buildLocalPayload();
+      var url = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" }));
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = (d.projectRef || "bm-sw").toLowerCase() + "-deployment-spec.json";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    renderPackages();
+    renderAddons();
+    updateSummary();
+  </script>
+</body>
+</html>

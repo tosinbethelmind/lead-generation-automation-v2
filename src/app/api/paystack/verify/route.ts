@@ -8,6 +8,12 @@ export async function GET(req: NextRequest) {
     if (!reference) {
       return NextResponse.json({ error: 'Missing reference parameter' }, { status: 400 });
     }
+    if (!process.env.PAYSTACK_SECRET_KEY) {
+      return NextResponse.json(
+        { success: false, verified: false, error: 'Paystack verification is not configured on this server.' },
+        { status: 503 }
+      );
+    }
 
     const result = await verifyAndProcessPaystackTransaction({ reference });
 
