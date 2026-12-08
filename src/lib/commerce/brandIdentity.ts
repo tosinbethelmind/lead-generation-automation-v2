@@ -364,4 +364,52 @@ export const DEFAULT_COMMERCIAL_CATALOG: CommercialProduct[] = [
     active: true,
     sortOrder: 12,
   },
+  {
+    id: 'bs-whatsapp-kit-5k',
+    slug: 'whatsapp-starter-kit',
+    name: 'Tier 1: 24/7 WhatsApp Auto-Closer & Fake-Alert Proof Setup Kit',
+    division: 'business_automation',
+    priceNgn: 5000,
+    priceMaxNgn: 5000,
+    monthlyMaintenanceNgn: 0,
+    depositPercent: 100,
+    description:
+      'Instant digital setup kit for Nigerian SMEs: ready-to-copy WhatsApp Business auto-reply & price-menu scripts, Paystack/Moniepoint payment-link guide to stop fake transfer alerts, plus a free live mobile preview of your business. ₦5,000 is 100% credited if you upgrade to a Done-For-You build.',
+    deliverables: [
+      'Ready-to-copy 24/7 WhatsApp Business auto-reply, price menu & closing scripts',
+      'Step-by-step Paystack & Moniepoint verified payment-link setup guide (stop fake alerts)',
+      '30-day WhatsApp Status & Meta Click-to-WhatsApp ad hook templates',
+      'Free custom Mobile Website + WhatsApp Bot live preview for your business (₦5,000 credited on upgrade)',
+    ],
+    limitations:
+      'Self-serve digital starter kit delivered immediately after payment confirmation; full Done-For-You custom integration is available in Tier 2 & Tier 3.',
+    turnaroundTime: 'Instant digital delivery',
+    fulfilmentType: 'digital_product',
+    active: true,
+    sortOrder: 13,
+  },
+  {
+    id: 'bs-whatsapp-starter-80k',
+    slug: 'whatsapp-starter-build',
+    name: 'Tier 2: Official Mobile Website + 24/7 WhatsApp Auto-Closer',
+    division: 'business_automation',
+    priceNgn: 80000,
+    priceMaxNgn: 80000,
+    monthlyMaintenanceNgn: 0,
+    depositPercent: 50,
+    description:
+      'Done-For-You Official Mobile Business Website + 24/7 WhatsApp Auto-Closer & Verified Payment Link setup. Pay ₦40,000 deposit to start and ₦40,000 balance only after testing live on your phone. Year 1 hosting & ₦0 monthly fees forever.',
+    deliverables: [
+      'Official Mobile Business Website + Google Maps visibility (Year 1 hosting included)',
+      '24/7 WhatsApp Business auto-reply menu, FAQ & instant order capture',
+      'Paystack & verified Moniepoint corporate transfer link integration',
+      '48-hour delivery with ₦0 monthly retainers forever',
+    ],
+    limitations:
+      'Includes 1 year cloud hosting on standard subdomain; dedicated .com domain + 3 corporate emails available as ₦150k Full Suite upgrade.',
+    turnaroundTime: '48 hours',
+    fulfilmentType: 'automation_project',
+    active: true,
+    sortOrder: 14,
+  },
 ];

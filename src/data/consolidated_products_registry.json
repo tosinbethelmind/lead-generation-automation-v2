@@ -1,0 +1,37 @@
+{
+  "b2b_lead_verifier": {
+    "name": "B2B Lead & Domain Verifier",
+    "chrome_web_store_url": "https://chromewebstore.google.com/search/B2B%20Lead%20Domain%20Verifier",
+    "selar_pro_url": "https://selar.com/r7e7yi9928",
+    "zyla_api_url": "https://zylalabs.com/api-marketplace/other/b2b+lead+and+domain+verifier+api/16027",
+    "status": "live"
+  },
+  "all_access_api_suite": {
+    "name": "10-in-1 B2B Data, SEO, Security & AI API Suite (All-Access Pro Bundle)",
+    "selar_pro_url": "https://selar.com/r7e7yi9928",
+    "price_ngn": 75000,
+    "status": "live"
+  },
+  "llm_markdown_api": {
+    "name": "HTML and URL to LLM Markdown API",
+    "zyla_api_url": "https://zylalabs.com/api-marketplace/other/html+and+url+to+llm+markdown+api/16030",
+    "endpoint_url": "http://169.58.182.92:8090/html-to-markdown-cleaner/v1/to-markdown",
+    "selar_pro_url": "https://selar.com/72y37222s7",
+    "status": "live"
+  },
+  "ai_page_to_markdown_clipper": {
+    "name": "AI Page-to-Markdown & Readability Clipper",
+    "selar_pro_url": "https://selar.com/72y37222s7",
+    "price_ngn": 15000,
+    "status": "live"
+  },
+  "academic_citation_assistant": {
+    "name": "Academic Citation & Readability Assistant",
+    "chrome_web_store_url": "PENDING_CHROME_APPROVAL",
+    "selar_pro_url": "https://selar.com/8tgs275064",
+    "price_ngn": 15000,
+    "chrome_approved": false,
+    "status": "pending_chrome_approval"
+  },
+  "blog_portal_url": "https://www.bethelmindanalytics.com/blog"
+}
