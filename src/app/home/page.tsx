@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   UtensilsCrossed,
@@ -88,7 +88,14 @@ const CLEAR_OFFERS = [
 ];
 
 export default function HomePage() {
-  const [matrixTab, setMatrixTab] = useState<MatrixFilter>('all');
+  const [matrixTab, setMatrixTab] = useState<MatrixFilter>(() => {
+    if (typeof window === 'undefined') return 'all';
+    const tabParam = new URLSearchParams(window.location.search).get('tab') as MatrixFilter | null;
+    if (tabParam && ['all', 'extensions', 'apis', 'vaults', 'consulting'].includes(tabParam)) {
+      return tabParam;
+    }
+    return 'all';
+  });
   const [name, setName] = useState('');
   const [businessName, setBusinessName] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
@@ -99,15 +106,6 @@ export default function HomePage() {
   const [formError, setFormError] = useState('');
   const [submittedWaUrl, setSubmittedWaUrl] = useState('');
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const tabParam = params.get('tab') as MatrixFilter | null;
-    if (tabParam && ['all', 'extensions', 'apis', 'vaults', 'consulting'].includes(tabParam)) {
-      setMatrixTab(tabParam);
-    }
-  }, []);
 
   const jumpToMatrix = (tab: MatrixFilter) => {
     setMatrixTab(tab);
