@@ -16,7 +16,6 @@ const LEGAL_LINKS = [
 
 const DIVISION_LINKS = [
   { label: 'Business Solutions', href: '/business-solutions' },
-  { label: 'Bethelmind Foods', href: '/foods' },
   { label: 'Academic Research', href: '/academic-research' },
   { label: 'Commercial Pricing', href: '/pricing' },
   { label: 'Authority Blog', href: '/blog' },

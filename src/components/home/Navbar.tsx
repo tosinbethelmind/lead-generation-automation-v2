@@ -9,8 +9,8 @@ const NAV_ITEMS = [
   { label: 'Extensions', href: '/home?tab=extensions#products-matrix' },
   { label: 'Zyla APIs', href: '/home?tab=apis#products-matrix' },
   { label: 'Business Solutions', href: '/business-solutions' },
-  { label: 'Foods', href: '/foods' },
   { label: 'Academic', href: '/academic-research' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
 ];
 

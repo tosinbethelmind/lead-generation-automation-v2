@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
-  UtensilsCrossed,
   GraduationCap,
   Briefcase,
   ArrowRight,
@@ -46,25 +45,6 @@ const CLEAR_OFFERS = [
     href: '/business-solutions',
     icon: Briefcase,
     highlight: true,
-  },
-  {
-    id: 'food',
-    badge: 'For Busy Homes & Offices',
-    tag: 'Cooked Fresh • 24-Hr Notice',
-    title: 'Fresh Nigerian Soups & Bulk Meal Packs',
-    price: 'Soups from ₦20,000 / Litre',
-    subPrice: '3-Litre Soup Minimum (from ₦60,000) • Bulk Rice from ₦12,000 / Litre (3L Min)',
-    painHook:
-      'Too busy for market runs, cooking gas stress, or weekend kitchen hours? Order rich, freshly cooked Nigerian soups and party trays without lifting a finger.',
-    bullets: [
-      '3L+ fresh soup bowls: Egusi, Afang, Ogbono, Efo Riro, Banga & more',
-      'Jollof, Fried Rice & protein packs for weekend stocking or office lunches',
-      'Clear per-litre pricing — order online or straight on WhatsApp in 2 minutes',
-    ],
-    ctaLabel: 'Order Fresh Food Now',
-    href: '/foods',
-    icon: UtensilsCrossed,
-    highlight: false,
   },
   {
     id: 'academic',
@@ -332,7 +312,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* NIGERIAN DIVISIONS (WEBSITES, FOODS, ACADEMIC RESEARCH) */}
+        {/* NIGERIAN DIVISIONS (WEBSITES & ACADEMIC RESEARCH) */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#030712] border-t border-white/[0.06]">
           <div className="max-w-7xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-12">
@@ -340,14 +320,14 @@ export default function HomePage() {
                 Nigerian Commercial Divisions • {BRAND_IDENTITY.cacReg}
               </div>
               <h2 className="text-3xl sm:text-5xl font-serif font-bold text-slate-50 tracking-tight mb-4">
-                Turnkey SME Websites, Fresh Foods &amp; Academic Research
+                Turnkey SME Websites &amp; Academic Research
               </h2>
               <p className="text-slate-400 text-base sm:text-lg">
                 Direct local Naira settlement via {BRAND_IDENTITY.settlementBank} ({BRAND_IDENTITY.settlementAccountNumber}) with ₦0 monthly fees on SME websites.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
               {CLEAR_OFFERS.map((offer) => {
                 const Icon = offer.icon;
                 return (
@@ -470,7 +450,6 @@ export default function HomePage() {
                   <option>Business Website + 24/7 WhatsApp Auto-Closer (₦80,000 One-Time / ₦40,000 Deposit)</option>
                   <option>Custom Chrome Extension / Zyla API / RAG Pipeline ($65/hr Contra)</option>
                   <option>CleanTech &amp; ESG Engineering Vault / Advisory</option>
-                  <option>Fresh Nigerian Soups &amp; Bulk Meal Packs (Bethelmind Foods)</option>
                   <option>MSc / MBA / PhD Data Analysis &amp; Research Support</option>
                 </select>
 
