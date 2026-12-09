@@ -10,7 +10,7 @@ import {
   ArrowUpRight,
   ShieldCheck,
   CheckCircle2,
-  Chrome,
+  Globe,
   Cpu,
   Globe2,
   Layers,
@@ -203,7 +203,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-sm sm:text-base transition-all shadow-[0_0_32px_rgba(245,158,11,0.35)]"
               >
-                <Chrome className="w-5 h-5" />
+                <Globe className="w-5 h-5" />
                 <span>Try B2B Lead Verifier</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>

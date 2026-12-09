@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, ShieldCheck, ArrowUpRight, Linkedin, BookOpen, FileCode2 } from 'lucide-react';
+import { Sparkles, ShieldCheck, ArrowUpRight, Globe, BookOpen, FileCode2 } from 'lucide-react';
 import { BRAND_IDENTITY } from '@/lib/commerce/brandIdentity';
 import { STORE_LINKS } from '@/data/productsCatalog';
 
@@ -50,7 +50,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-slate-200 hover:border-[#F59E0B]/40 hover:text-[#F59E0B] transition-colors"
               >
-                <Linkedin className="w-3.5 h-3.5" />
+                <Globe className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
               </a>
               <Link

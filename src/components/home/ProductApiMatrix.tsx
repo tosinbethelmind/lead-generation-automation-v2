@@ -6,7 +6,7 @@ import {
   ArrowUpRight,
   Briefcase,
   Check,
-  Chrome,
+  Globe,
   Code2,
   Copy,
   Cpu,
@@ -31,7 +31,7 @@ interface ProductApiMatrixProps {
 
 const tabs: { id: MatrixFilter; label: string; icon: typeof Layers }[] = [
   { id: 'all', label: 'All', icon: Layers },
-  { id: 'extensions', label: 'Chrome Extensions', icon: Chrome },
+  { id: 'extensions', label: 'Chrome Extensions', icon: Globe },
   { id: 'apis', label: 'Zyla APIs (5 Live)', icon: Cpu },
   { id: 'vaults', label: 'Digital Vaults', icon: Package },
   { id: 'consulting', label: 'Consulting', icon: Briefcase },
