@@ -71,7 +71,10 @@ export default function HomePage() {
   const [matrixTab, setMatrixTab] = useState<MatrixFilter>(() => {
     if (typeof window === 'undefined') return 'all';
     const tabParam = new URLSearchParams(window.location.search).get('tab') as MatrixFilter | null;
-    if (tabParam && ['all', 'extensions', 'apis', 'vaults', 'consulting'].includes(tabParam)) {
+    if (
+      tabParam &&
+      ['all', 'extensions', 'apis', 'rapidapi_mcp', 'tools', 'vaults', 'platforms', 'consulting'].includes(tabParam)
+    ) {
       return tabParam;
     }
     return 'all';
@@ -194,7 +197,7 @@ export default function HomePage() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#0A0F1D]/90 hover:bg-white/[0.08] border border-[#00F2FE]/30 text-slate-50 font-semibold text-sm sm:text-base transition-all backdrop-blur-xl"
               >
                 <Cpu className="w-5 h-5 text-[#00F2FE]" />
-                <span>Explore 5 Live Zyla APIs</span>
+                <span>Explore 10 Live Zyla APIs</span>
                 <ArrowRight className="w-4 h-4 text-[#00F2FE]" />
               </button>
             </div>
@@ -203,20 +206,20 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 py-4 rounded-2xl bg-[#0A0F1D]/70 border border-white/[0.08] backdrop-blur-xl text-xs sm:text-sm font-mono text-slate-300">
               <span className="inline-flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                5 Live APIs on Zyla
+                10 Live APIs on Zyla
               </span>
               <span className="text-slate-600 hidden sm:inline">•</span>
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#00F2FE]" />
-                5-Layer SMTP Verification (&lt;1% Bounce)
+                10 RapidAPIs + MCP + Apify
               </span>
               <span className="text-slate-600 hidden sm:inline">•</span>
               <Link
-                href="/blog"
+                href="/telegram/store"
                 className="inline-flex items-center gap-1.5 hover:text-[#F59E0B] transition-colors"
               >
                 <Layers className="w-4 h-4 text-[#F59E0B]" />
-                360+ Authority Guides
+                48 Storefront Assets
               </Link>
               <span className="text-slate-600 hidden sm:inline">•</span>
               <a

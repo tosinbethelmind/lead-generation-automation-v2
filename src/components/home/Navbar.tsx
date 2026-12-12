@@ -6,11 +6,11 @@ import { MessageSquare, Menu, X, ArrowRight } from 'lucide-react';
 import { BRAND_IDENTITY } from '@/lib/commerce/brandIdentity';
 
 const NAV_ITEMS = [
-  { label: 'Extensions', href: '/home?tab=extensions#products-matrix' },
+  { label: 'Showcase', href: '/showcase' },
   { label: 'Zyla APIs', href: '/home?tab=apis#products-matrix' },
+  { label: 'Storefront', href: '/telegram/store' },
   { label: 'Business Solutions', href: '/business-solutions' },
   { label: 'Academic', href: '/academic-research' },
-  { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
 ];
 

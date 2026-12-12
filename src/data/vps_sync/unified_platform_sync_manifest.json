@@ -1,0 +1,2321 @@
+{
+  "synced_at": "2026-12-12T10:11:01.116712+00:00",
+  "canonical_links": {
+    "website": "https://www.bethelmindanalytics.com",
+    "blog_portal": "https://www.bethelmindanalytics.com/blog",
+    "selar_storefront": "https://selar.com/m/oyelakintosin",
+    "selar_showlove": "https://selar.com/showlove/bethelmind",
+    "selar_flagship_cleantech": "https://selar.com/7f767345z8",
+    "gumroad_storefront": "https://bethelmind.gumroad.com",
+    "gumroad_flagship_cleantech": "https://bethelmind.gumroad.com/l/szhrhy",
+    "gumroad_starter_tripwire": "https://bethelmind.gumroad.com/l/tmoukk",
+    "contra_profile": "https://contra.com/oyelakin_tosin_etgh3zta",
+    "upwork_profile": "https://www.upwork.com/freelancers/~01e3b6a95f87b8d601",
+    "upwork_direct_contracts": "https://www.upwork.com/nx/direct-contracts/create",
+    "executive_email": "bethelmindrecruit@gmail.com"
+  },
+  "summary": {
+    "selar_products": 43,
+    "gumroad_products": 13,
+    "cross_linked_total": 48,
+    "contra_services": 6,
+    "payhip_products": 15,
+    "eloquens_products": 9,
+    "appsumo_deals": 5,
+    "lulu_books": 8,
+    "bn_books": 4,
+    "chrome_extensions": 6,
+    "web_tools": 25,
+    "zyla_apis": 10,
+    "rapidapi_apis": 10,
+    "mcp_servers": 1,
+    "apify_actors": 1,
+    "extension_dock_in_sync": true
+  },
+  "selar": [
+    {
+      "code": "117i73293j",
+      "title": "1,000 Commercial Solar EPC Project Pipeline Directory",
+      "price_ngn": "NGN75,000",
+      "url": "https://selar.com/117i73293j",
+      "affiliate_url": "https://selar.com/me/product/117i73293j/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "3b645q9564",
+      "title": "10,000 Verified E-Commerce Brand Founders Directory",
+      "price_ngn": "NGN72,000",
+      "url": "https://selar.com/3b645q9564",
+      "affiliate_url": "https://selar.com/me/product/3b645q9564/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "r7e7yi9928",
+      "title": "10-in-1 B2B Data, SEO, Security & AI API Suite (All-Access Pro)",
+      "price_ngn": "NGN75,000",
+      "url": "https://selar.com/r7e7yi9928",
+      "affiliate_url": "",
+      "affiliate_status": "FLAGSHIP",
+      "source": "canonical_flagship"
+    },
+    {
+      "code": "u2971g17q2",
+      "title": "1688 China Direct Factory Directory & Landed Cost Wealth Vault (2026 Edition)",
+      "price_ngn": "NGN4,500",
+      "url": "https://selar.com/u2971g17q2",
+      "affiliate_url": "https://selar.com/me/product/u2971g17q2/affiliate-network-application",
+      "affiliate_status": "NEEDS_APPLICATION",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "3960h04b7z",
+      "title": "1688 China Mini-Importation & Dropshipping Masterclass",
+      "price_ngn": "NGN4,500",
+      "url": "https://selar.com/3960h04b7z",
+      "affiliate_url": "https://selar.com/me/product/3960h04b7z/affiliate-network-application",
+      "affiliate_status": "NEEDS_APPLICATION",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "7f767345z8",
+      "title": "2026 Commercial CleanTech & Energy Decision Makers Vault upgraded",
+      "price_ngn": "NGN650,000",
+      "url": "https://selar.com/7f767345z8",
+      "affiliate_url": "https://selar.com/me/product/7f767345z8/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "8tgs275064",
+      "title": "Academic Citation & Readability Assistant Pro",
+      "price_ngn": "NGN15,000",
+      "url": "https://selar.com/8tgs275064",
+      "affiliate_url": "",
+      "affiliate_status": "FLAGSHIP",
+      "source": "canonical_flagship"
+    },
+    {
+      "code": "0281896291",
+      "title": "AeroPilot 2026: 1,000+ Viral Faceless AI Video Scripts, Prompts & Hooks Vault",
+      "price_ngn": "NGN19,500",
+      "url": "https://selar.com/0281896291",
+      "affiliate_url": "https://selar.com/me/product/0281896291/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "97494687g9",
+      "title": "AeroPilot 2026: AI SaaS & Agency Operations Triple-Threat Suite",
+      "price_ngn": "NGN55,000",
+      "url": "https://selar.com/97494687g9",
+      "affiliate_url": "https://selar.com/me/product/97494687g9/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "1eg4701077",
+      "title": "AeroPilot 2026: Apex B2B OSINT & Decision-Maker Intelligence Engine",
+      "price_ngn": "NGN650,000",
+      "url": "https://selar.com/1eg4701077",
+      "affiliate_url": "https://selar.com/me/product/1eg4701077/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "0l044w9f00",
+      "title": "AeroPilot 2026: Autonomous AI SDR Fleet (n8n & LangGraph Monorepo)",
+      "price_ngn": "NGN850,000",
+      "url": "https://selar.com/0l044w9f00",
+      "affiliate_url": "https://selar.com/me/product/0l044w9f00/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "2cl5w392z9",
+      "title": "AeroPilot 2026: Autonomous n8n AI Agent Empire Pack (361 Verified Workflows)",
+      "price_ngn": "NGN85,000",
+      "url": "https://selar.com/2cl5w392z9",
+      "affiliate_url": "https://selar.com/me/product/2cl5w392z9/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "s90988908b",
+      "title": "AeroPilot 2026: B2B Cold Email Deliverability Audit & Lost Revenue Recovery Suite",
+      "price_ngn": "NGN35,000",
+      "url": "https://selar.com/s90988908b",
+      "affiliate_url": "https://selar.com/me/product/s90988908b/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "f7hp171999",
+      "title": "AeroPilot 2026: CleanTech M&A Deal-Screener OS & Corporate Targets Vault",
+      "price_ngn": "NGN65,000",
+      "url": "https://selar.com/f7hp171999",
+      "affiliate_url": "https://selar.com/me/product/f7hp171999/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "97k992i927",
+      "title": "AeroPilot 2026: Commercial Solar Rooftop Feasibility & 25-Year LBO Model Suite",
+      "price_ngn": "NGN49,500",
+      "url": "https://selar.com/97k992i927",
+      "affiliate_url": "https://selar.com/me/product/97k992i927/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "7h49779970",
+      "title": "AeroPilot 2026: CrawlMaster Anti-Bot LLM Markdown Scraper",
+      "price_ngn": "NGN390,000",
+      "url": "https://selar.com/7h49779970",
+      "affiliate_url": "https://selar.com/me/product/7h49779970/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "g00i00zxt5",
+      "title": "AeroPilot 2026: Docling Vision Financial & Legal Table Parser",
+      "price_ngn": "NGN590,000",
+      "url": "https://selar.com/g00i00zxt5",
+      "affiliate_url": "https://selar.com/me/product/g00i00zxt5/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "00016j0g70",
+      "title": "AeroPilot 2026: Global Clean Energy & Battery Supply Chain Vault (150,000 Records)",
+      "price_ngn": "NGN850,000",
+      "url": "https://selar.com/00016j0g70",
+      "affiliate_url": "https://selar.com/me/product/00016j0g70/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "p99tm699s6",
+      "title": "AeroPilot 2026: High-Ticket Freelance Agency & Upwork Arbitrage Operating System",
+      "price_ngn": "NGN35,000",
+      "url": "https://selar.com/p99tm699s6",
+      "affiliate_url": "https://selar.com/me/product/p99tm699s6/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "761077m00u",
+      "title": "AeroPilot 2026: HyperVoice Real-Time Conversational AI Voice Assistant",
+      "price_ngn": "NGN980,000",
+      "url": "https://selar.com/761077m00u",
+      "affiliate_url": "https://selar.com/me/product/761077m00u/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "6q7y22070w",
+      "title": "AeroPilot 2026: Local DeepResearch & Intelligence Appliance",
+      "price_ngn": "NGN650,000",
+      "url": "https://selar.com/6q7y22070w",
+      "affiliate_url": "https://selar.com/me/product/6q7y22070w/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "73o741m01q",
+      "title": "AeroPilot 2026: OmniPrice Sentinel Real-Time Arbitrage & Competitor Monitor",
+      "price_ngn": "NGN365,000",
+      "url": "https://selar.com/73o741m01q",
+      "affiliate_url": "https://selar.com/me/product/73o741m01q/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "41c7le8299",
+      "title": "AeroPilot 2026: Turnkey AI Micro-SaaS Monorepo (Next.js 16 + FastAPI + Stripe)",
+      "price_ngn": "NGN150,000",
+      "url": "https://selar.com/41c7le8299",
+      "affiliate_url": "https://selar.com/me/product/41c7le8299/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "4l68298j36",
+      "title": "AeroPilot 2026: Turnkey B2B Cold Email Agency Infrastructure & SOW Kit",
+      "price_ngn": "NGN22,500",
+      "url": "https://selar.com/4l68298j36",
+      "affiliate_url": "https://selar.com/me/product/4l68298j36/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "bl2877m992",
+      "title": "AeroPilot 2026: Ultimate AI Prompt Engineering & Autonomous Agent Master-Pack",
+      "price_ngn": "NGN14,500",
+      "url": "https://selar.com/bl2877m992",
+      "affiliate_url": "https://selar.com/me/product/bl2877m992/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "n1j0550k7f",
+      "title": "AeroPilot 2026: VaultRAG Air-Gapped Legal & Medical Knowledge Base",
+      "price_ngn": "NGN1,300,000",
+      "url": "https://selar.com/n1j0550k7f",
+      "affiliate_url": "https://selar.com/me/product/n1j0550k7f/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "450a0mvi0w",
+      "title": "AeroPilot 2026: VidRush AutoShorts Video Clipper & Viral Engine",
+      "price_ngn": "NGN450,000",
+      "url": "https://selar.com/450a0mvi0w",
+      "affiliate_url": "https://selar.com/me/product/450a0mvi0w/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "883bx88rc1",
+      "title": "AeroPilot 50-Record Verified Decision-Maker Starter Pack",
+      "price_ngn": "NGN25,000",
+      "url": "https://selar.com/883bx88rc1",
+      "affiliate_url": "https://selar.com/me/product/883bx88rc1/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "72y37222s7",
+      "title": "AI Page-to-Markdown & Readability Clipper Pro",
+      "price_ngn": "NGN15,000",
+      "url": "https://selar.com/72y37222s7",
+      "affiliate_url": "",
+      "affiliate_status": "FLAGSHIP",
+      "source": "canonical_flagship"
+    },
+    {
+      "code": "s232p3yo9q",
+      "title": "Canva Smartphone Design & Branding Kit (300+ Templates)",
+      "price_ngn": "NGN3,500",
+      "url": "https://selar.com/s232p3yo9q",
+      "affiliate_url": "https://selar.com/me/product/s232p3yo9q/affiliate-network-application",
+      "affiliate_status": "NEEDS_APPLICATION",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "muw38g8674",
+      "title": "Enterprise DMARC Enforcement & Pipeline Recovery OS",
+      "price_ngn": "NGN85,000",
+      "url": "https://selar.com/muw38g8674",
+      "affiliate_url": "https://selar.com/me/product/muw38g8674/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "55x56lq8cp",
+      "title": "Foreign Client Dollar Mastery: Upwork, Contra & Direct Cold Email Blueprint",
+      "price_ngn": "NGN5,500",
+      "url": "https://selar.com/55x56lq8cp",
+      "affiliate_url": "https://selar.com/me/product/55x56lq8cp/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "se68w7r970",
+      "title": "High-Ticket Ghostwriting for Foreign Clients Blueprint",
+      "price_ngn": "NGN5,000",
+      "url": "https://selar.com/se68w7r970",
+      "affiliate_url": "https://selar.com/me/product/se68w7r970/affiliate-network-application",
+      "affiliate_status": "NEEDS_APPLICATION",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "u1612l1000",
+      "title": "Real Estate PE & Family Office Investor Directory",
+      "price_ngn": "NGN95,000",
+      "url": "https://selar.com/u1612l1000",
+      "affiliate_url": "https://selar.com/me/product/u1612l1000/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "c7nf992a67",
+      "title": "SEO & SSL Security Audit Chrome Extension Pro",
+      "price_ngn": "NGN15,000",
+      "url": "https://selar.com/c7nf992a67",
+      "affiliate_url": "",
+      "affiliate_status": "FLAGSHIP",
+      "source": "canonical_flagship"
+    },
+    {
+      "code": "51211i3071",
+      "title": "Smartphone AI Video & Faceless Content Cash Machine (2026 Edition)",
+      "price_ngn": "NGN4,500",
+      "url": "https://selar.com/51211i3071",
+      "affiliate_url": "https://selar.com/me/product/51211i3071/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "601l257a79",
+      "title": "The 2026 Smartphone Digital Wealth 4-in-1 Master Bundle",
+      "price_ngn": "NGN10,000",
+      "url": "https://selar.com/601l257a79",
+      "affiliate_url": "https://selar.com/me/product/601l257a79/affiliate-network-application",
+      "affiliate_status": "NEEDS_APPLICATION",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "wce1n77927",
+      "title": "The Complete 10-Book Clinical Somatic, ADHD & Healing Workbook Master Suite (1,280 Pages)",
+      "price_ngn": "NGN35,000",
+      "url": "https://selar.com/wce1n77927",
+      "affiliate_url": "https://selar.com/me/product/wce1n77927/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "289739ro20",
+      "title": "UK & Canada Tech & Care Relocation (Japa) Dossier (2026 Edition)",
+      "price_ngn": "NGN5,000",
+      "url": "https://selar.com/289739ro20",
+      "affiliate_url": "https://selar.com/me/product/289739ro20/affiliate-network-application",
+      "affiliate_status": "NEEDS_APPLICATION",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "0725620747",
+      "title": "Verified 2,500 B2B Decision Makers Master Vault",
+      "price_ngn": "NGN14,500",
+      "url": "https://selar.com/0725620747",
+      "affiliate_url": "https://selar.com/me/product/0725620747/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "w7263en4o2",
+      "title": "VidRush AI YouTube Studio Pro (50 Faceless Niches)",
+      "price_ngn": "NGN49,000",
+      "url": "https://selar.com/w7263en4o2",
+      "affiliate_url": "https://selar.com/me/product/w7263en4o2/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "s968b989m6",
+      "title": "Web Scraping & Stealth Anti-Detect Playwright Suite",
+      "price_ngn": "NGN55,000",
+      "url": "https://selar.com/s968b989m6",
+      "affiliate_url": "https://selar.com/me/product/s968b989m6/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    },
+    {
+      "code": "971v486199",
+      "title": "WhatsApp 6-Figure Sales Machine: Status Views to Daily Bank Alerts",
+      "price_ngn": "NGN3,500",
+      "url": "https://selar.com/971v486199",
+      "affiliate_url": "https://selar.com/me/product/971v486199/affiliate-network-application",
+      "affiliate_status": "ALREADY_APPLIED",
+      "source": "selar_live_all_products_status"
+    }
+  ],
+  "gumroad": [
+    {
+      "slug": "kjstur",
+      "title": "1688 China Mini-Importation & Dropshipping Masterclass",
+      "price_usd": "$12",
+      "url": "https://bethelmind.gumroad.com/l/kjstur",
+      "selar_code": "u2971g17q2",
+      "completed": true,
+      "published_at": "2026-10-07 18:27:45"
+    },
+    {
+      "slug": "szhrhy",
+      "title": "2026 Commercial CleanTech & Energy Decision Makers Vault",
+      "price_usd": "$499",
+      "url": "https://bethelmind.gumroad.com/l/szhrhy",
+      "selar_code": "7f767345z8",
+      "completed": true,
+      "published_at": ""
+    },
+    {
+      "slug": "ewovd",
+      "title": "AeroPilot 2026: 1,000+ Viral Faceless AI Video Scripts, Prompts & Hooks Vault",
+      "price_usd": "$20",
+      "url": "https://bethelmind.gumroad.com/l/ewovd",
+      "selar_code": "0281896291",
+      "completed": true,
+      "published_at": "2026-10-07 18:28:45"
+    },
+    {
+      "slug": "hfiuezg",
+      "title": "AeroPilot 2026: Autonomous AI SDR Fleet (n8n & LangGraph Monorepo)",
+      "price_usd": "$35",
+      "url": "https://bethelmind.gumroad.com/l/hfiuezg",
+      "selar_code": "0l044w9f00",
+      "completed": true,
+      "published_at": "2026-10-07 18:30:32"
+    },
+    {
+      "slug": "fbyslq",
+      "title": "AeroPilot 2026: VidRush AutoShorts Video Clipper & Viral Engine",
+      "price_usd": "$28",
+      "url": "https://bethelmind.gumroad.com/l/fbyslq",
+      "selar_code": "450a0mvi0w",
+      "completed": true,
+      "published_at": "2026-10-07 18:31:11"
+    },
+    {
+      "slug": "tmoukk",
+      "title": "CleanTech & Enterprise B2B Decision Makers Starter Pack (50 Contacts)",
+      "price_usd": "$29",
+      "url": "https://bethelmind.gumroad.com/l/tmoukk",
+      "selar_code": "",
+      "completed": true,
+      "published_at": ""
+    },
+    {
+      "slug": "content",
+      "title": "Clinical Somatic Regulation & Executive Function 3-in-1 Master Compendium",
+      "price_usd": "$89",
+      "url": "https://bethelmind.gumroad.com/l/content",
+      "selar_code": "",
+      "completed": true,
+      "published_at": "2026-10-29T13:35:35.304024"
+    },
+    {
+      "slug": "ektbu",
+      "title": "Faceless TikTok & Reels Video Cash Machine",
+      "price_usd": "$12",
+      "url": "https://bethelmind.gumroad.com/l/ektbu",
+      "selar_code": "51211i3071",
+      "completed": true,
+      "published_at": "2026-10-07 18:29:28"
+    },
+    {
+      "slug": "wiomsc",
+      "title": "Smartphone Video Editing & CapCut Creator Kit",
+      "price_usd": "$10",
+      "url": "https://bethelmind.gumroad.com/l/wiomsc",
+      "selar_code": "m/oyelakintosin",
+      "completed": true,
+      "published_at": "2026-10-07 18:30:04"
+    },
+    {
+      "slug": "jjyanx",
+      "title": "The Remote Dollar Blueprint (Upwork & Direct Clients)",
+      "price_usd": "$16",
+      "url": "https://bethelmind.gumroad.com/l/jjyanx",
+      "selar_code": "55x56lq8cp",
+      "completed": true,
+      "published_at": "2026-10-07 18:27:18"
+    },
+    {
+      "slug": "ohhyjq",
+      "title": "The UK & Canada Tech & Care Relocation (Japa) Dossier",
+      "price_usd": "$20",
+      "url": "https://bethelmind.gumroad.com/l/ohhyjq",
+      "selar_code": "t29900299r",
+      "completed": true,
+      "published_at": "2026-10-07 18:24:35"
+    },
+    {
+      "slug": "mbvulj",
+      "title": "Turnkey AI SaaS & Micro-Service Starter Architecture",
+      "price_usd": "$89",
+      "url": "https://bethelmind.gumroad.com/l/mbvulj",
+      "selar_code": "",
+      "completed": true,
+      "published_at": "2026-09-22T16:37:37.214678"
+    },
+    {
+      "slug": "pwnxf",
+      "title": "WhatsApp Income & Status Monetization OS",
+      "price_usd": "$12",
+      "url": "https://bethelmind.gumroad.com/l/pwnxf",
+      "selar_code": "971v486199",
+      "completed": true,
+      "published_at": "2026-10-07 18:28:16"
+    }
+  ],
+  "contra": [
+    {
+      "title": "48-Hour Financial Model Audit & Optimization",
+      "price_usd": 175,
+      "url": "https://contra.com/s/BLUOE7mL-48-hour-financial-model-audit-and-optimization?r=oyelakin_tosin_etgh3zta",
+      "status": "live"
+    },
+    {
+      "title": "Private Equity LBO Model & Carried Interest Waterfall",
+      "price_usd": 499,
+      "url": "https://contra.com/s/Y3AE7Lcq-private-equity-lbo-model-and-carried-interest-waterfall?r=oyelakin_tosin_etgh3zta",
+      "status": "live"
+    },
+    {
+      "title": "Healthcare Clinic & ASC Financial Feasibility Model",
+      "price_usd": 449,
+      "url": "https://contra.com/s/WLqr2lPr-healthcare-clinic-and-asc-financial-feasibility-model?r=oyelakin_tosin_etgh3zta",
+      "status": "live"
+    },
+    {
+      "title": "Real Estate Multifamily Underwriting & Acquisition Model",
+      "price_usd": 449,
+      "url": "https://contra.com/s/rBmbeXme-real-estate-multifamily-underwriting-and-acquisition-model?r=oyelakin_tosin_etgh3zta",
+      "status": "live"
+    },
+    {
+      "title": "Self-Storage Facility Development & Acquisition Model",
+      "price_usd": 399,
+      "url": "https://contra.com/s/lmLkXZFm-self-storage-facility-development-and-acquisition-model?r=oyelakin_tosin_etgh3zta",
+      "status": "live"
+    },
+    {
+      "title": "B2B SaaS & AI Metric Model (Cohort Churn & Rule of 40)",
+      "price_usd": 399,
+      "url": "https://contra.com/s/l6omXOA6-b2-b-saa-s-and-ai-metric-model-cohort-churn-and-rule-of-40?r=oyelakin_tosin_etgh3zta",
+      "status": "live"
+    }
+  ],
+  "payhip": [
+    {
+      "title": "Headless Scraping & Social Media OSINT Toolkit (...",
+      "code": "NxP5T",
+      "edit_url": "https://payhip.com/product/edit/NxP5T",
+      "public_url": "https://payhip.com/b/NxP5T",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Clinical Somatic Regulation Master Compendium (3...",
+      "code": "o5M09",
+      "edit_url": "https://payhip.com/product/edit/o5M09",
+      "public_url": "https://payhip.com/b/o5M09",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Somatic Sleep Scaffolding & Cortisol Reset Proto...",
+      "code": "2kzun",
+      "edit_url": "https://payhip.com/product/edit/2kzun",
+      "public_url": "https://payhip.com/b/2kzun",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Polyvagal Nervous System Reset & Burnout Recover...",
+      "code": "q6Z2Y",
+      "edit_url": "https://payhip.com/product/edit/q6Z2Y",
+      "public_url": "https://payhip.com/b/q6Z2Y",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "The 90-Day Adult ADHD Executive Function Scaffol...",
+      "code": "JIctK",
+      "edit_url": "https://payhip.com/product/edit/JIctK",
+      "public_url": "https://payhip.com/b/JIctK",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Crypto & Quant Algorithmic Backtesting Spreadshe...",
+      "code": "PCES2",
+      "edit_url": "https://payhip.com/product/edit/PCES2",
+      "public_url": "https://payhip.com/b/PCES2",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Agency Unit Economics & Client Profitability Tra...",
+      "code": "0yRjV",
+      "edit_url": "https://payhip.com/product/edit/0yRjV",
+      "public_url": "https://payhip.com/b/0yRjV",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "SaaS Financial Operating Model & Burn-Rate Scena...",
+      "code": "ief3q",
+      "edit_url": "https://payhip.com/product/edit/ief3q",
+      "public_url": "https://payhip.com/b/ief3q",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "PropTech & Commercial Real Estate Decision-Maker...",
+      "code": "fciw4",
+      "edit_url": "https://payhip.com/product/edit/fciw4",
+      "public_url": "https://payhip.com/b/fciw4",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Enterprise RAG Customer Support & Internal Docum...",
+      "code": "WB6zJ",
+      "edit_url": "https://payhip.com/product/edit/WB6zJ",
+      "public_url": "https://payhip.com/b/WB6zJ",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Local Business AI WhatsApp & Voice Appointment B...",
+      "code": "uJc26",
+      "edit_url": "https://payhip.com/product/edit/uJc26",
+      "public_url": "https://payhip.com/b/uJc26",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Micro-SaaS Acquisition & Valuation Technical Due...",
+      "code": "6p3XT",
+      "edit_url": "https://payhip.com/product/edit/6p3XT",
+      "public_url": "https://payhip.com/b/6p3XT",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "Autonomous AI SDR & Inbound Growth Engine (Compl...",
+      "code": "ng8lN",
+      "edit_url": "https://payhip.com/product/edit/ng8lN",
+      "public_url": "https://payhip.com/b/ng8lN",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "2026 Commercial CleanTech M&A Deal Screener & Co...",
+      "code": "uUrE0",
+      "edit_url": "https://payhip.com/product/edit/uUrE0",
+      "public_url": "https://payhip.com/b/uUrE0",
+      "http_status": 403,
+      "live": false
+    },
+    {
+      "title": "FastAPI + Supabase + Stripe Micro-SaaS Productio...",
+      "code": "pbzmt",
+      "edit_url": "https://payhip.com/product/edit/pbzmt",
+      "public_url": "https://payhip.com/b/pbzmt",
+      "http_status": 403,
+      "live": false
+    }
+  ],
+  "eloquens": [
+    {
+      "id": "01_AI_SaaS_Cohort_Metrics",
+      "draft_id": "14713",
+      "title": "AI SaaS Metric OS: Cohort Churn, LTV/CAC & NRR Financial Model",
+      "business_price_usd": "89",
+      "consulting_price_usd": "178",
+      "nonprofit_price_usd": "45",
+      "draft_url": "https://www.eloquens.com/contributions/14713/edit-draft",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "01_AI_SaaS_Cohort_Metrics_FINAL_SUBMITTED_PROOF.png",
+      "published_at": "2026-11-07T13:54:43.186469",
+      "verified_at": "2026-11-27T13:33:10Z"
+    },
+    {
+      "id": "02_CleanTech_MA_LBO_Valuation",
+      "draft_id": "14714",
+      "title": "Institutional CleanTech M&A Screener & Renewable LBO Valuation OS",
+      "business_price_usd": "149",
+      "consulting_price_usd": "298",
+      "nonprofit_price_usd": "75",
+      "draft_url": "https://www.eloquens.com/contributions/14714/edit-draft",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "02_CleanTech_MA_LBO_Valuation_FINAL_SUBMITTED_PROOF.png",
+      "published_at": "2026-11-07T13:54:57.527422",
+      "version_id": 26196,
+      "pic_media_id": "187943",
+      "doc_media_id": "187944",
+      "date_submitted_utc": "2026-11-27 13:31:26",
+      "verified_at": "2026-11-27T13:33:10Z"
+    },
+    {
+      "id": "03_CRE_Multifamily_Underwriting",
+      "draft_id": "14715",
+      "title": "Commercial Real Estate (CRE) Multifamily Underwriting & Waterfall Pro-Forma",
+      "business_price_usd": "99",
+      "consulting_price_usd": "198",
+      "nonprofit_price_usd": "49",
+      "draft_url": "https://www.eloquens.com/contributions/14715/edit-draft",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "03_CRE_Multifamily_Underwriting_FINAL_SUBMITTED_PROOF.png",
+      "published_at": "2026-11-07T13:55:25.172863",
+      "version_id": 26197,
+      "pic_media_id": "187945",
+      "doc_media_id": "187946",
+      "date_submitted_utc": "2026-11-27 13:31:47",
+      "verified_at": "2026-11-27T13:33:10Z"
+    },
+    {
+      "id": "07_DTC_Ecommerce_Retail_Model",
+      "title": "DTC E-Commerce & Omnichannel Retail 5-Year Financial Pro-Forma OS",
+      "business_price_usd": "79",
+      "consulting_price_usd": "158",
+      "nonprofit_price_usd": "39",
+      "draft_url": "https://www.eloquens.com/contributions/14720/edit-draft",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "07_DTC_Ecommerce_Retail_Model_eloquens_live_proof.png",
+      "published_at": "2026-11-07T17:02:52.294771",
+      "draft_id": "14720",
+      "version_id": 26202,
+      "pic_media_id": "187950",
+      "doc_media_id": "187951",
+      "date_submitted_utc": "2026-11-27 13:32:43",
+      "verified_at": "2026-11-27T13:33:10Z"
+    },
+    {
+      "id": "08_Healthcare_Outpatient_Surgical_Model",
+      "title": "Healthcare Clinic & Outpatient Surgical Center (ASC) Financial Model",
+      "business_price_usd": "119",
+      "consulting_price_usd": "238",
+      "nonprofit_price_usd": "59",
+      "draft_url": "https://www.eloquens.com/contributions/14721/edit-draft",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "08_Healthcare_Outpatient_Surgical_Model_eloquens_live_proof.png",
+      "published_at": "2026-11-07T17:03:51.231550",
+      "draft_id": "14721",
+      "verified_at": "2026-11-27T13:33:10Z"
+    },
+    {
+      "id": "05_PE_Carry_Waterfall_Fund_Model",
+      "title": "Private Equity (PE) Fund Model & Multi-Tier Carry Waterfall OS (European & American)",
+      "business_price_usd": "149",
+      "consulting_price_usd": "298",
+      "nonprofit_price_usd": "75",
+      "draft_url": "https://www.eloquens.com/contributions/14717/edit-draft",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "05_PE_Carry_Waterfall_Fund_Model_eloquens_live_proof.png",
+      "published_at": "2026-11-07T20:42:14.834082",
+      "draft_id": "14717",
+      "version_id": 26199,
+      "pic_media_id": "188020",
+      "doc_media_id": "188019",
+      "date_submitted_utc": "2026-11-27 13:32:05",
+      "verified_at": "2026-11-27T13:33:10Z"
+    },
+    {
+      "id": "06_Self_Storage_Acquisition_Development",
+      "title": "Self-Storage Facility Acquisition & Development Underwriting Model",
+      "business_price_usd": "99",
+      "consulting_price_usd": "198",
+      "nonprofit_price_usd": "49",
+      "draft_url": "https://www.eloquens.com/contributions/14718/edit-draft#library",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "06_Self_Storage_Acquisition_Development_eloquens_live_proof.png",
+      "published_at": "2026-11-07T20:48:51.184021",
+      "draft_id": "14718",
+      "version_id": 26200,
+      "pic_media_id": "188022",
+      "doc_media_id": "188021",
+      "date_submitted_utc": "2026-11-27 13:32:23",
+      "verified_at": "2026-11-27T13:33:10Z"
+    },
+    {
+      "id": "09_SaaS_Cap_Table_Dilution_Waterfall",
+      "title": "Startup Cap Table & Multi-Round Equity Dilution Waterfall OS (Seed to Series C)",
+      "business_price_usd": "89",
+      "consulting_price_usd": "178",
+      "nonprofit_price_usd": "45",
+      "draft_url": "https://www.eloquens.com/contributions/14725/edit-draft#library",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "09_SaaS_Cap_Table_Dilution_Waterfall_eloquens_live_proof.png",
+      "published_at": "2026-11-07T20:49:52.422661",
+      "draft_id": "14725",
+      "version_id": 26207,
+      "pic_media_id": "188023",
+      "doc_media_id": "188024",
+      "date_submitted_utc": "2026-11-27 13:33:01",
+      "verified_at": "2026-11-27T13:33:10Z"
+    },
+    {
+      "id": "04_FinTech_Neobank_Financial_Model",
+      "title": "FinTech & Neobank 5-Year Financial Model: Unit Economics, Interchange & Credit Facility OS",
+      "business_price_usd": "129",
+      "consulting_price_usd": "258",
+      "nonprofit_price_usd": "65",
+      "draft_url": "https://www.eloquens.com/contributions/14727/edit-draft#library",
+      "status": "PENDING_VALIDATION",
+      "proof_screenshot": "04_FinTech_Neobank_Financial_Model_eloquens_live_proof.png",
+      "published_at": "2026-11-07T20:59:31.619601",
+      "draft_id": "14727",
+      "verified_at": "2026-11-27T13:33:10Z"
+    }
+  ],
+  "appsumo": [
+    {
+      "name": "FastAPI Micro-SaaS Production Boilerplate",
+      "live_url": "https://appsumo.com/products/fastapi-micro-saas-production-boilerplate/",
+      "is_live": true,
+      "detected_at": "2026-11-09 19:21:28 UTC",
+      "deal_id": 266246
+    },
+    {
+      "name": "2026 Commercial CleanTech M&A Deal Screener",
+      "live_url": "https://appsumo.com/products/2026-commercial-cleantech-ma-deal-screener/",
+      "is_live": true,
+      "detected_at": "2026-11-09 19:22:16 UTC",
+      "deal_id": 266245
+    },
+    {
+      "name": "Complete Clinical Somatic & ADHD Master Suite",
+      "live_url": "https://appsumo.com/products/complete-clinical-somatic-adhd-master-suite/",
+      "is_live": true,
+      "detected_at": "2026-11-09 19:22:45 UTC",
+      "deal_id": null
+    },
+    {
+      "name": "Micro-SaaS Day-1 Architecture & M&A Diligence OS",
+      "live_url": "https://appsumo.com/products/micro-saas-day-1-architecture-ma-diligence-os/",
+      "is_live": true,
+      "detected_at": "2026-11-09 19:22:53 UTC",
+      "deal_id": null
+    },
+    {
+      "name": "AeroPilot: 360+ n8n AI Agent Empire Pack",
+      "live_url": "https://appsumo.com/products/aeropilot-360-n8n-ai-agent-empire-pack/",
+      "is_live": true,
+      "detected_at": "2026-11-10 04:40:58 UTC",
+      "deal_id": 266110
+    }
+  ],
+  "lulu": [
+    {
+      "id": 1,
+      "project_id": "lulu_proj_01",
+      "title": "The 60-Day Adult ADHD Focus & Executive Function Scaffolding Workbook",
+      "price_usd": 36.99,
+      "interior": "adhd_workbook_interior_120p.pdf",
+      "cover": "adhd_workbook_lulu_coil_cover.pdf",
+      "access": "GENERAL_ACCESS",
+      "status": "PUBLISHED",
+      "proof_screenshot": "C:\\Users\\OYELAKIN OLUYEMISI\\Desktop\\automated browser\\workspace\\account_setup_audits\\lulu_live_runs\\lulu_book_01_published_proof.png",
+      "timestamp": "2026-11-19T19:59:08.055409"
+    },
+    {
+      "id": 2,
+      "title": "The Vagus Nerve Somatic Reset Workbook",
+      "price_usd": 36.99,
+      "interior": "vagus_nerve_workbook_interior_120p.pdf",
+      "cover": "vagus_nerve_workbook_lulu_coil_cover.pdf",
+      "status": "COMPLETED_STAGED",
+      "proof_screenshot": "C:\\Users\\OYELAKIN OLUYEMISI\\Desktop\\automated browser\\workspace\\account_setup_audits\\lulu_live_runs\\lulu_book_02_proof.png",
+      "timestamp": "2026-11-10T12:12:57.846472"
+    },
+    {
+      "id": 3,
+      "title": "The Somatic Trauma Release & Nervous System Regulation Journal",
+      "price_usd": 36.99,
+      "interior": "somatic_trauma_journal_interior_124p.pdf",
+      "cover": "somatic_trauma_journal_lulu_coil_cover.pdf",
+      "status": "COMPLETED_STAGED",
+      "proof_screenshot": "C:\\Users\\OYELAKIN OLUYEMISI\\Desktop\\automated browser\\workspace\\account_setup_audits\\lulu_live_runs\\lulu_book_03_proof.png",
+      "timestamp": "2026-11-10T12:15:34.051036"
+    },
+    {
+      "id": 4,
+      "project_id": "lulu_proj_04",
+      "title": "The Neurodivergent Burnout Recovery Workbook",
+      "price_usd": 36.99,
+      "interior": "burnout_workbook_interior_120p.pdf",
+      "cover": "burnout_workbook_lulu_coil_cover.pdf",
+      "access": "GENERAL_ACCESS",
+      "status": "PUBLISHED",
+      "proof_screenshot": "C:\\Users\\OYELAKIN OLUYEMISI\\Desktop\\automated browser\\workspace\\account_setup_audits\\lulu_live_runs\\lulu_book_04_published_proof.png",
+      "timestamp": "2026-11-19T20:07:55.552727"
+    },
+    {
+      "id": 5,
+      "project_id": "lulu_proj_05",
+      "title": "The Dopamine Detox & Deep Work Scaffolding Guide",
+      "price_usd": 36.99,
+      "interior": "dopamine_detox_interior_120p.pdf",
+      "cover": "dopamine_detox_lulu_coil_cover.pdf",
+      "access": "GENERAL_ACCESS",
+      "status": "PUBLISHED",
+      "proof_screenshot": "C:\\Users\\OYELAKIN OLUYEMISI\\Desktop\\automated browser\\workspace\\account_setup_audits\\lulu_live_runs\\lulu_book_05_published_proof.png",
+      "timestamp": "2026-11-19T20:11:10.007632"
+    },
+    {
+      "id": 6,
+      "project_id": "lulu_proj_06",
+      "title": "Clinical Somatic Regulation & Executive Function Compendium",
+      "price_usd": 59.99,
+      "interior": "somatic_compendium_3in1_interior_376p.pdf",
+      "cover": "somatic_compendium_3in1_lulu_coil_cover.pdf",
+      "access": "GENERAL_ACCESS",
+      "status": "PUBLISHED",
+      "proof_screenshot": "C:\\Users\\OYELAKIN OLUYEMISI\\Desktop\\automated browser\\workspace\\account_setup_audits\\lulu_live_runs\\lulu_book_06_published_proof.png",
+      "timestamp": "2026-11-19T20:02:29.356808"
+    },
+    {
+      "id": 3,
+      "project_id": "w46yk4y",
+      "title": "The Somatic Trauma Release & Nervous System Regulation Journal",
+      "status": "PUBLISHED",
+      "published_at": "2026-11-11T17:54:00+01:00",
+      "price_usd": 36.99
+    },
+    {
+      "id": 2,
+      "project_id": "45g5mn4",
+      "title": "The Vagus Nerve Somatic Reset Workbook",
+      "status": "PUBLISHED",
+      "published_at": "2026-11-12T21:10:00+01:00",
+      "access": "GENERAL_ACCESS",
+      "price_usd": 36.99
+    }
+  ],
+  "bn": [
+    {
+      "id": 1,
+      "title": "The 60-Day Adult ADHD Focus & Executive Function Scaffolding Workbook",
+      "price_usd": "36.99",
+      "interior": "adhd_workbook_interior_120p.pdf",
+      "cover": "bn_cover_adhd_focus_workbook.pdf",
+      "status": "PUBLISHED",
+      "timestamp": 1793458263.6936653
+    },
+    {
+      "id": 2,
+      "title": "The Vagus Nerve Somatic Reset Workbook",
+      "price_usd": "36.99",
+      "interior": "polyvagal_workbook_interior_120p.pdf",
+      "cover": "polyvagal_workbook_cover_wrap_fixed.pdf",
+      "status": "PUBLISHED",
+      "timestamp": 1793458381.3684375
+    },
+    {
+      "id": 3,
+      "title": "The Somatic Trauma Release & Nervous System Regulation Journal",
+      "price_usd": "36.99",
+      "interior": "trauma_release_interior_124p.pdf",
+      "cover": "trauma_release_paperback_cover_wrap.pdf",
+      "status": "PUBLISHED",
+      "timestamp": 1793458498.9741848
+    },
+    {
+      "id": 4,
+      "title": "Clinical Somatic Regulation & Executive Function 3-in-1 Master Compendium",
+      "price_usd": "89.99",
+      "interior": "somatic_compendium_3in1_interior_376p.pdf",
+      "cover": "somatic_compendium_3in1_cover_wrap.pdf",
+      "status": "PUBLISHED",
+      "timestamp": 1793458616.343007
+    }
+  ],
+  "polar": {
+    "organization_id": "16fcc221-798f-4ce8-a78b-b32c9e49d01b",
+    "organization_slug": "bethelmind-analytics",
+    "account_status": "approved_and_stripe_payouts_connected",
+    "total_live_products": 6,
+    "total_checkout_links": 6,
+    "products": [
+      {
+        "id": "0dc6050e-8d2e-4886-943a-953a70ed0cb8",
+        "name": "Autonomous AI Agent & Cursor Rules MegaKit 2026",
+        "price_usd": 49.0,
+        "media_count": 1,
+        "benefits_count": 1,
+        "benefit_types": [
+          "downloadables"
+        ]
+      },
+      {
+        "id": "d39da0eb-4679-43bb-9bab-ca6145c5e6e0",
+        "name": "Self-Hosted n8n & Python Automation Blueprints (361 Workflows)",
+        "price_usd": 89.0,
+        "media_count": 1,
+        "benefits_count": 1,
+        "benefit_types": [
+          "downloadables"
+        ]
+      },
+      {
+        "id": "4b48b055-8397-4324-b7fa-f5d53e21b92e",
+        "name": "FastAPI + Supabase + Stripe Micro-SaaS Production Boilerplate",
+        "price_usd": 149.0,
+        "media_count": 1,
+        "benefits_count": 1,
+        "benefit_types": [
+          "downloadables"
+        ]
+      },
+      {
+        "id": "1654dbdf-e948-4f98-939a-6ac97a343fd2",
+        "name": "Enterprise AI Engineering & Production LLM System Design Kit",
+        "price_usd": 79.0,
+        "media_count": 1,
+        "benefits_count": 1,
+        "benefit_types": [
+          "downloadables"
+        ]
+      },
+      {
+        "id": "8f1357e2-6b44-4bfe-b184-1ca932a3162f",
+        "name": "Autonomous AI Browser Agent & Python Stealth Scraping Harness",
+        "price_usd": 129.0,
+        "media_count": 1,
+        "benefits_count": 1,
+        "benefit_types": [
+          "downloadables"
+        ]
+      },
+      {
+        "id": "c468db89-816e-468e-8ad2-6f6b7ceff2d8",
+        "name": "AeroPilot Developer Software Engineering & Code Automation Suite",
+        "price_usd": 499.0,
+        "media_count": 1,
+        "benefits_count": 2,
+        "benefit_types": [
+          "custom",
+          "downloadables"
+        ]
+      }
+    ],
+    "checkout_links": [
+      {
+        "id": "f6981a88-78a8-4442-b04a-d94b4f3e34bd",
+        "url": "https://buy.polar.sh/polar_cl_b3VadLaKzEaiO1BTc0igR4xT5p9B55hrrSUPL4EIRXU",
+        "product_names": [
+          "AeroPilot Developer Software Engineering & Code Automation Suite"
+        ]
+      },
+      {
+        "id": "1502125d-da62-48c0-9cdf-30c47e146923",
+        "url": "https://buy.polar.sh/polar_cl_Hb1eqZDQs5rrwbsbw8Ou6SqdfOt9TXBj3pc861yJSzs",
+        "product_names": [
+          "Autonomous AI Browser Agent & Python Stealth Scraping Harness"
+        ]
+      },
+      {
+        "id": "f7bfb762-f1b3-49da-9fe4-39c06a704c3d",
+        "url": "https://buy.polar.sh/polar_cl_qdH2zokRIjWtKarbioU72Ae0VUaPclHRJKF2f1vWb7c",
+        "product_names": [
+          "Enterprise AI Engineering & Production LLM System Design Kit"
+        ]
+      },
+      {
+        "id": "ade2d6d8-f0e5-495e-93fa-5a8a19106c3b",
+        "url": "https://buy.polar.sh/polar_cl_jlW7Fi9RH1fB4oiSjXbiVNvFoUQTDIlNsk5HD3xSIzX",
+        "product_names": [
+          "FastAPI + Supabase + Stripe Micro-SaaS Production Boilerplate"
+        ]
+      },
+      {
+        "id": "aa04d6ef-702b-4efc-9943-703483cf6417",
+        "url": "https://buy.polar.sh/polar_cl_Za6X4c4096U9SkdptbgWwpAOVbbX5gaZ7KlKi1Zu12h",
+        "product_names": [
+          "Self-Hosted n8n & Python Automation Blueprints (361 Workflows)"
+        ]
+      },
+      {
+        "id": "226eaf81-8dc5-4057-ad2c-a2d5c0a3786b",
+        "url": "https://buy.polar.sh/polar_cl_cqifH5zogvGYJmKxR6xw6BITwKTWhJRFRkHgt0KOt9J",
+        "product_names": [
+          "Autonomous AI Agent & Cursor Rules MegaKit 2026"
+        ]
+      }
+    ],
+    "batch_log": [
+      {
+        "name": "Autonomous AI Browser Agent & Python Stealth Scraping Harness",
+        "id": "8f1357e2-6b44-4bfe-b184-1ca932a3162f",
+        "price_usd": 129.0,
+        "media_id": "fbf19f18-b07f-4a4f-bf35-aa56af65cf3b",
+        "zip_file_id": "13f40f34-b8d2-4182-9992-c599067fdfc2",
+        "benefit_id": "6216cc52-293d-4cde-9e2b-f32b07aec7f2",
+        "checkout_url": "https://buy.polar.sh/polar_cl_Hb1eqZDQs5rrwbsbw8Ou6SqdfOt9TXBj3pc861yJSzs"
+      },
+      {
+        "name": "Enterprise AI Engineering & Production LLM System Design Kit",
+        "id": "1654dbdf-e948-4f98-939a-6ac97a343fd2",
+        "price_usd": 79.0,
+        "media_id": "c0e7fd3f-5530-49ca-9e5a-bf702fc3f609",
+        "zip_file_id": "9d71ebe4-065a-45bb-9192-d6725a12fbaf",
+        "benefit_id": "fcb59ae9-19f6-489b-8010-e6317c526b9e",
+        "checkout_url": "https://buy.polar.sh/polar_cl_qdH2zokRIjWtKarbioU72Ae0VUaPclHRJKF2f1vWb7c"
+      },
+      {
+        "name": "FastAPI + Supabase + Stripe Micro-SaaS Production Boilerplate",
+        "id": "4b48b055-8397-4324-b7fa-f5d53e21b92e",
+        "price_usd": 149.0,
+        "media_id": "63016c76-d3da-4a29-bcf4-48e8a0468148",
+        "zip_file_id": "092265ab-9b83-46f7-940e-c89f9916f7fa",
+        "benefit_id": "19e0a426-4399-433e-8e5d-02a042d3395d",
+        "checkout_url": "https://buy.polar.sh/polar_cl_jlW7Fi9RH1fB4oiSjXbiVNvFoUQTDIlNsk5HD3xSIzX"
+      },
+      {
+        "name": "Self-Hosted n8n & Python Automation Blueprints (361 Workflows)",
+        "id": "d39da0eb-4679-43bb-9bab-ca6145c5e6e0",
+        "price_usd": 89.0,
+        "media_id": "a1dc0cd3-d647-4619-a121-0e7701ac1d84",
+        "zip_file_id": "6326bc05-c133-4631-8775-b0887ef453c9",
+        "benefit_id": "bc2d11a6-e87a-41dc-8f0a-f3a6942060ae",
+        "checkout_url": "https://buy.polar.sh/polar_cl_Za6X4c4096U9SkdptbgWwpAOVbbX5gaZ7KlKi1Zu12h"
+      },
+      {
+        "name": "Autonomous AI Agent & Cursor Rules MegaKit 2026",
+        "id": "0dc6050e-8d2e-4886-943a-953a70ed0cb8",
+        "price_usd": 49.0,
+        "media_id": "ca2c1064-031b-42d7-acda-c530036081b7",
+        "zip_file_id": "a22a0843-388c-442f-b8ce-a4e7b16f5eb9",
+        "benefit_id": "f3a689de-12c5-459e-bba1-315757ef4861",
+        "checkout_url": "https://buy.polar.sh/polar_cl_cqifH5zogvGYJmKxR6xw6BITwKTWhJRFRkHgt0KOt9J"
+      }
+    ]
+  },
+  "extensions": [
+    {
+      "folder": "chrome_extension",
+      "name": "AeroPilot Chrome HyperSpeed Copilot",
+      "version": "1.0.0",
+      "checkout_url": "",
+      "api_base_url": "",
+      "has_popup": true
+    },
+    {
+      "folder": "chrome_extension_academic_assistant",
+      "name": "Academic Citation & Readability Assistant",
+      "version": "1.0.0",
+      "checkout_url": "https://selar.com/r7e7yi9928",
+      "api_base_url": "",
+      "has_popup": true,
+      "registry_key": "academic_citation_assistant",
+      "registry_status": "pending_chrome_approval",
+      "registry_selar_url": "https://selar.com/8tgs275064"
+    },
+    {
+      "folder": "chrome_extension_b2b_verifier",
+      "name": "B2B Lead & Domain Verifier",
+      "version": "1.1.0",
+      "checkout_url": "https://selar.com/r7e7yi9928",
+      "api_base_url": "http://169.58.182.92:8088",
+      "has_popup": true,
+      "registry_key": "b2b_lead_verifier",
+      "registry_status": "live",
+      "registry_selar_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "folder": "chrome_extension_markdown_clipper",
+      "name": "AI Page-to-Markdown & Readability Clipper",
+      "version": "1.0.0",
+      "checkout_url": "https://selar.com/72y37222s7",
+      "api_base_url": "http://169.58.182.92:8090",
+      "has_popup": true,
+      "registry_key": "ai_page_to_markdown_clipper",
+      "registry_status": "live",
+      "registry_selar_url": "https://selar.com/72y37222s7"
+    },
+    {
+      "folder": "chrome_extension_qr_clipper",
+      "name": "1-Click QR Code & Link Clipper",
+      "version": "1.0.0",
+      "checkout_url": "https://selar.com/r7e7yi9928",
+      "api_base_url": "http://169.58.182.92:8090",
+      "has_popup": true
+    },
+    {
+      "folder": "chrome_extension_seo_ssl",
+      "name": "SEO, Redirect & SSL Security Inspector",
+      "version": "1.0.0",
+      "checkout_url": "https://selar.com/c7nf992a67",
+      "api_base_url": "http://169.58.182.92:8090",
+      "has_popup": true
+    }
+  ],
+  "tools": [
+    {
+      "slug": "1688-landed-cost-calculator",
+      "title": "1688 China Mini-Importation Landed Cost & Profit Calculator | Bethelmind",
+      "local_path": "/tools/1688-landed-cost-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/1688-landed-cost-calculator.html"
+    },
+    {
+      "slug": "arbitrage",
+      "title": "AlphaRadar™ — Whale Accumulation & Crypto Arbitrage OS | Bethelmind Analytics",
+      "local_path": "/tools/arbitrage.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/arbitrage.html"
+    },
+    {
+      "slug": "band-a-solar-payback",
+      "title": "2026 Band A Tariff vs Solar & Diesel Payback Calculator | Bethelmind CleanTech",
+      "local_path": "/tools/band-a-solar-payback.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/band-a-solar-payback.html"
+    },
+    {
+      "slug": "biohack-longevity",
+      "title": "BiohackLongevity™ — Fasting Window & Cortisol Optimizer | Bethelmind Analytics",
+      "local_path": "/tools/biohack-longevity.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/biohack-longevity.html"
+    },
+    {
+      "slug": "canva-pricing-calculator",
+      "title": "Canva Graphic Designer Rate & Client Retainer Calculator | Bethelmind",
+      "local_path": "/tools/canva-pricing-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/canva-pricing-calculator.html"
+    },
+    {
+      "slug": "customs-duty-estimator",
+      "title": "Nigerian Customs Service (NCS) 2026 VIN Duty & Terminal Surcharge Calculator | Bethelmind Auto",
+      "local_path": "/tools/customs-duty-estimator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/customs-duty-estimator.html"
+    },
+    {
+      "slug": "deal-calculator",
+      "title": "DealCheck Pro™ — Real Estate Cashflow & Cap Rate Screener | Bethelmind Analytics",
+      "local_path": "/tools/deal-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/deal-calculator.html"
+    },
+    {
+      "slug": "faceless-youtube-revenue",
+      "title": "Faceless YouTube Niche CPM & Projected Revenue Calculator | VidRush AI",
+      "local_path": "/tools/faceless-youtube-revenue.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/faceless-youtube-revenue.html"
+    },
+    {
+      "slug": "japa-pof-calculator",
+      "title": "Global Japa Relocation & Proof of Funds (POF) Calculator | Bethelmind",
+      "local_path": "/tools/japa-pof-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/japa-pof-calculator.html"
+    },
+    {
+      "slug": "kids-learning",
+      "title": "TinyLearners 3D™ — Activity & Phonics Activity Generator | Bethelmind Analytics",
+      "local_path": "/tools/kids-learning.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/kids-learning.html"
+    },
+    {
+      "slug": "meta-ads-roas-calculator",
+      "title": "Smart Money Meta Ads ROAS & CAC Profitability Simulator | Bethelmind",
+      "local_path": "/tools/meta-ads-roas-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/meta-ads-roas-calculator.html"
+    },
+    {
+      "slug": "prayer-journal",
+      "title": "Daily Grace & WhispersOfHope™ — Scripture & Prayer Journal | Bethelmind Analytics",
+      "local_path": "/tools/prayer-journal.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/prayer-journal.html"
+    },
+    {
+      "slug": "saas-directory-matcher",
+      "title": "Startup Directory Launch & Backlink Authority Forecaster | Bethelmind",
+      "local_path": "/tools/saas-directory-matcher.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/saas-directory-matcher.html"
+    },
+    {
+      "slug": "saas-drain-calculator",
+      "title": "SaaS Subscription Drain & Open-Source Cost Slasher | Bethelmind Tech",
+      "local_path": "/tools/saas-drain-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/saas-drain-calculator.html"
+    },
+    {
+      "slug": "script-generator",
+      "title": "Viral Video Studio AI™ — Shorts & Reels Script Engine | Bethelmind Analytics",
+      "local_path": "/tools/script-generator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/script-generator.html"
+    },
+    {
+      "slug": "solar",
+      "title": "SolarSave AI™ — Home Solar & Battery ROI Sizing Tool | Bethelmind Analytics",
+      "local_path": "/tools/solar.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/solar.html"
+    },
+    {
+      "slug": "solutions",
+      "title": "ClientAcquisition OS™ — WhatsApp Lead & Sales Engine | Bethelmind Analytics",
+      "local_path": "/tools/solutions.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/solutions.html"
+    },
+    {
+      "slug": "somatic-burnout-radar",
+      "title": "Somatic Nervous System & ADHD Burnout Self-Assessment | Bethelmind Clinical Suite",
+      "local_path": "/tools/somatic-burnout-radar.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/somatic-burnout-radar.html"
+    },
+    {
+      "slug": "speed-to-lead-calculator",
+      "title": "Speed-to-Lead Response Time & Revenue Leakage Calculator | Bethelmind B2B",
+      "local_path": "/tools/speed-to-lead-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/speed-to-lead-calculator.html"
+    },
+    {
+      "slug": "sure-score",
+      "title": "SureScore AI™ — Football Prediction & Acca Builder | Bethelmind Analytics",
+      "local_path": "/tools/sure-score.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/sure-score.html"
+    },
+    {
+      "slug": "surebet-arbitrage-calc",
+      "title": "SureBet Arbitrage Spread & Kelly Staking Calculator | SureScore AI™",
+      "local_path": "/tools/surebet-arbitrage-calc.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/surebet-arbitrage-calc.html"
+    },
+    {
+      "slug": "upwork-proposal-grader",
+      "title": "Upwork Proposal AI Hook & Win-Probability Grader | Foreign Client Dollar Mastery",
+      "local_path": "/tools/upwork-proposal-grader.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/upwork-proposal-grader.html"
+    },
+    {
+      "slug": "wealth-calculator",
+      "title": "WealthPulse Pro™ — Compound Growth & Dividend OS | Bethelmind Analytics",
+      "local_path": "/tools/wealth-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/wealth-calculator.html"
+    },
+    {
+      "slug": "website-grader",
+      "title": "SaaSVault™ — Software Alternatives & Performance Grader | Bethelmind Analytics",
+      "local_path": "/tools/website-grader.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/website-grader.html"
+    },
+    {
+      "slug": "whatsapp-status-calculator",
+      "title": "WhatsApp Status Monetization & Sales Funnel Calculator | Bethelmind",
+      "local_path": "/tools/whatsapp-status-calculator.html",
+      "live_url": "https://www.bethelmindanalytics.com/tools/whatsapp-status-calculator.html"
+    }
+  ],
+  "zyla_apis": [
+    {
+      "id": "16027",
+      "product_key": "bethelmind-b2b-lead-domain-verifier",
+      "name": "B2B Lead and Domain Verifier API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/b2b+lead+and+domain+verifier+api/16027",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "short_description": "5-layer B2B email deliverability verifier (RFC-5322, disposable check, MX, SPF, DMARC) and company domain SSL and metadata inspector.",
+      "endpoints": [
+        {
+          "name": "Verify B2B Email",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8088/v1/verify-email",
+          "status": "live"
+        },
+        {
+          "name": "Inspect Company Domain",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8088/v1/inspect-domain",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16028",
+      "product_key": "bethelmind-ssl-dns-security-audit",
+      "name": "Website Security SSL and DNS Audit API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/website+security+ssl+and+dns+audit+api/16028",
+      "selar_pro_url": "https://selar.com/c7nf992a67",
+      "short_description": "Audit any domain SSL/TLS certificate expiry, HTTP security headers (HSTS, CSP), and DNS SPF/DMARC/CAA records with a security grade.",
+      "endpoints": [
+        {
+          "name": "Audit Domain Security",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/ssl-dns-security-audit/v1/audit-domain",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16029",
+      "product_key": "bethelmind-seo-redirect-meta",
+      "name": "SEO Redirect Tracer and Schema API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/seo+redirect+tracer+and+schema+api/16029",
+      "selar_pro_url": "https://selar.com/c7nf992a67",
+      "short_description": "Trace full HTTP 301/302 redirect chains, extract OpenGraph/Twitter tags, canonical URLs, JSON-LD Schema.org blocks, and robots.txt status.",
+      "endpoints": [
+        {
+          "name": "Inspect SEO and Redirects",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/url-redirect-seo-meta/v1/inspect-seo",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16030",
+      "product_key": "bethelmind-html-to-markdown",
+      "name": "HTML and URL to LLM Markdown API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/html+and+url+to+llm+markdown+api/16030",
+      "selar_pro_url": "https://selar.com/72y37222s7",
+      "short_description": "Convert any live webpage URL or raw HTML into clean LLM-ready Markdown for RAG pipelines and AI agents with word count and links.",
+      "endpoints": [
+        {
+          "name": "Convert HTML or URL to Markdown",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/html-to-markdown-cleaner/v1/to-markdown",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16031",
+      "product_key": "bethelmind-ip-rdap-threat-intel",
+      "name": "IP Reverse DNS and RDAP Intel API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/ip+reverse+dns+and+rdap+intel+api/16031",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "short_description": "Resolve IPv4/IPv6 reverse DNS PTR records, RDAP network owner, country, and cloud/datacenter provider detection for fraud checks.",
+      "endpoints": [
+        {
+          "name": "Lookup IP Intelligence",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/ip-asn-threat-intel/v1/ip-intel",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16063",
+      "product_key": "bethelmind-phone-iban-vat-validator",
+      "name": "Phone E164 IBAN and VAT Validator API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/phone+e164+iban+and+vat+validator+api/16063",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "short_description": "Format international E.164 phone numbers with WhatsApp links, validate IBAN ISO-13616 mod-97 checksums, EU VAT syntax, and Luhn digits.",
+      "endpoints": [
+        {
+          "name": "Validate IBAN",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/phone-iban-vat-validator/v1/validate-iban",
+          "status": "live"
+        },
+        {
+          "name": "Validate Phone E164",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/phone-iban-vat-validator/v1/validate-phone",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16064",
+      "product_key": "bethelmind-csv-data-normalizer",
+      "name": "Messy CSV and Lead Normalizer API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/messy+csv+and+lead+normalizer+api/16064",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "short_description": "Auto-detect CSV delimiters, trim whitespace, standardize email and URL columns, and deduplicate messy B2B lead lists into clean JSON.",
+      "endpoints": [
+        {
+          "name": "Normalize CSV Text",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/csv-json-data-normalizer/v1/normalize-csv",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16065",
+      "product_key": "bethelmind-global-fx-rates",
+      "name": "Global Fiat FX Exchange Rates API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/global+fiat+fx+exchange+rates+api/16065",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "short_description": "Cached real-time global foreign exchange fiat currency rates for USD, EUR, GBP, NGN, and 30+ international currencies with 60-second edge caching.",
+      "endpoints": [
+        {
+          "name": "Get FX Exchange Rates",
+          "method": "GET",
+          "base_url": "http://169.58.182.92:8090/crypto-defi-market-pulse/v1/fx-rates",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16066",
+      "product_key": "bethelmind-svg-qr-generator",
+      "name": "Instant SVG QR Code Generator API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/instant+svg+qr+code+generator+api/16066",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "short_description": "Generate crisp, scalable vector SVG and Base64 Data-URI QR codes for URLs, vCards, Wi-Fi credentials, and payment links.",
+      "endpoints": [
+        {
+          "name": "Generate QR Code SVG",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/qr-barcode-svg-generator/v1/generate-qr-svg",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "id": "16067",
+      "product_key": "bethelmind-nlp-text-readability",
+      "name": "NLP Entity and Readability API",
+      "status": "public",
+      "zyla_url": "https://zylalabs.com/api-marketplace/other/nlp+entity+and+readability+api/16067",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "short_description": "Extract emails, URLs, currency amounts, hashtags, top keywords, and Flesch reading ease readability scores from any text.",
+      "endpoints": [
+        {
+          "name": "Analyze Text and Entities",
+          "method": "POST",
+          "base_url": "http://169.58.182.92:8090/text-nlp-readability-extractor/v1/analyze-text",
+          "status": "live"
+        }
+      ]
+    }
+  ],
+  "rapidapi_apis": [
+    {
+      "slug": "crypto-defi-market-pulse",
+      "name": "Crypto Defi Market Pulse",
+      "vps_base": "http://169.58.182.92:8090/crypto-defi-market-pulse",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "csv-json-data-normalizer",
+      "name": "Csv Json Data Normalizer",
+      "vps_base": "http://169.58.182.92:8090/csv-json-data-normalizer",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "html-to-markdown-cleaner",
+      "name": "Html To Markdown Cleaner",
+      "vps_base": "http://169.58.182.92:8090/html-to-markdown-cleaner",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "ip-asn-threat-intel",
+      "name": "Ip Asn Threat Intel",
+      "vps_base": "http://169.58.182.92:8090/ip-asn-threat-intel",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "phone-iban-vat-validator",
+      "name": "Phone Iban Vat Validator",
+      "vps_base": "http://169.58.182.92:8090/phone-iban-vat-validator",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "qr-barcode-svg-generator",
+      "name": "Qr Barcode Svg Generator",
+      "vps_base": "http://169.58.182.92:8090/qr-barcode-svg-generator",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "ssl-dns-security-audit",
+      "name": "Ssl Dns Security Audit",
+      "vps_base": "http://169.58.182.92:8090/ssl-dns-security-audit",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "text-nlp-readability-extractor",
+      "name": "Text Nlp Readability Extractor",
+      "vps_base": "http://169.58.182.92:8090/text-nlp-readability-extractor",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "url-redirect-seo-meta",
+      "name": "Url Redirect Seo Meta",
+      "vps_base": "http://169.58.182.92:8090/url-redirect-seo-meta",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    },
+    {
+      "slug": "b2b-lead-domain-verifier",
+      "name": "B2B Lead & Domain Verifier API",
+      "vps_base": "http://169.58.182.92:8088",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    }
+  ],
+  "mcp_servers": [
+    {
+      "name": "b2b-lead-domain-verifier",
+      "transport": "streamable-http",
+      "url": "http://169.58.182.92:8089/mcp",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    }
+  ],
+  "apify_actors": [
+    {
+      "name": "B2B Lead & Domain Verifier Apify Actor",
+      "folder": "apify_actor_b2b_verifier",
+      "selar_pro_url": "https://selar.com/r7e7yi9928"
+    }
+  ],
+  "registry": {
+    "b2b_lead_verifier": {
+      "name": "B2B Lead & Domain Verifier",
+      "chrome_web_store_url": "https://chromewebstore.google.com/search/B2B%20Lead%20Domain%20Verifier",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "zyla_api_url": "https://zylalabs.com/api-marketplace/other/b2b+lead+and+domain+verifier+api/16027",
+      "status": "live"
+    },
+    "all_access_api_suite": {
+      "name": "10-in-1 B2B Data, SEO, Security & AI API Suite (All-Access Pro Bundle)",
+      "selar_pro_url": "https://selar.com/r7e7yi9928",
+      "price_ngn": 75000,
+      "status": "live"
+    },
+    "llm_markdown_api": {
+      "name": "HTML and URL to LLM Markdown API",
+      "zyla_api_url": "https://zylalabs.com/api-marketplace/other/html+and+url+to+llm+markdown+api/16030",
+      "endpoint_url": "http://169.58.182.92:8090/html-to-markdown-cleaner/v1/to-markdown",
+      "selar_pro_url": "https://selar.com/72y37222s7",
+      "status": "live"
+    },
+    "ai_page_to_markdown_clipper": {
+      "name": "AI Page-to-Markdown & Readability Clipper",
+      "selar_pro_url": "https://selar.com/72y37222s7",
+      "price_ngn": 15000,
+      "status": "live"
+    },
+    "academic_citation_assistant": {
+      "name": "Academic Citation & Readability Assistant",
+      "chrome_web_store_url": "PENDING_CHROME_APPROVAL",
+      "selar_pro_url": "https://selar.com/8tgs275064",
+      "price_ngn": 15000,
+      "chrome_approved": false,
+      "status": "pending_chrome_approval"
+    },
+    "blog_portal_url": "https://www.bethelmindanalytics.com/blog"
+  },
+  "master_status": {
+    "system_name": "AeroPilot Enterprise 2026",
+    "daemon_status": "ONLINE_24_7",
+    "last_cycle_timestamp": "2026-11-16 15:18:35",
+    "cycle_number": 1345,
+    "total_portfolio_value_usd": 75358.0,
+    "total_minted_assets": 148,
+    "total_indexed_records": 12850,
+    "active_client_pipeline_count": 139,
+    "storefronts": {
+      "selar": {
+        "status": "LIVE",
+        "url": "https://selar.com/7f767345z8",
+        "price": "₦650,000 NGN"
+      },
+      "gumroad": {
+        "status": "LIVE",
+        "url": "https://bethelmind.gumroad.com/l/szhrhy",
+        "price": "$499 USD"
+      }
+    },
+    "direct_contracts": {
+      "status": "ACTIVE_0_CONNECTS",
+      "url": "https://www.upwork.com/nx/direct-contracts/create",
+      "default_rate": "$450.00 USD"
+    },
+    "recurring_retainer_offer": "$2,500.00 / month"
+  },
+  "storefront_health": {
+    "checked_at": "2026-12-08T22:14:01.606379",
+    "passed": 4,
+    "total": 9,
+    "all_healthy": false,
+    "checks": [
+      {
+        "name": "VPS Verifier API Health",
+        "url": "http://169.58.182.92:8088/health",
+        "status": 200,
+        "ok": true,
+        "snippet": "{\"status\":\"ok\"}"
+      },
+      {
+        "name": "VPS 9-API Suite Health",
+        "url": "http://169.58.182.92:8090/health",
+        "status": 200,
+        "ok": true,
+        "snippet": "{\"status\":\"ok\",\"apis_mounted\":9}"
+      },
+      {
+        "name": "VPS Pro Key Activation",
+        "url": "http://169.58.182.92:8088/v1/verify-license",
+        "status": 200,
+        "ok": true,
+        "snippet": "{\"valid\":true,\"tier\":\"pro\"}"
+      },
+      {
+        "name": "Selar Storefront",
+        "url": "https://selar.com/m/oyelakintosin",
+        "status": 200,
+        "ok": true,
+        "snippet": "<!DOCTYPE html><html  class=\"\" lang=\"en-US\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" conten"
+      },
+      {
+        "name": "Selar Flagship CleanTech",
+        "url": "https://selar.com/7f767345z8",
+        "status": "ERR",
+        "ok": false,
+        "snippet": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+      },
+      {
+        "name": "Selar DTC Kit (#1)",
+        "url": "https://selar.com/3b645q9564",
+        "status": "ERR",
+        "ok": false,
+        "snippet": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+      },
+      {
+        "name": "Selar Faceless Scripts (#2)",
+        "url": "https://selar.com/51211i3071",
+        "status": "ERR",
+        "ok": false,
+        "snippet": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+      },
+      {
+        "name": "Gumroad Faceless Scripts (#2)",
+        "url": "https://bethelmind.gumroad.com/l/tohous",
+        "status": "ERR",
+        "ok": false,
+        "snippet": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+      },
+      {
+        "name": "Gumroad AI SaaS (#9)",
+        "url": "https://bethelmind.gumroad.com/l/mbvulj",
+        "status": "ERR",
+        "ok": false,
+        "snippet": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+      }
+    ]
+  },
+  "extension_dock_parity": {
+    "in_sync": true,
+    "sha256": "b1721a994e64282d9019183f9e9b45ff685d43cb395275cfdb4760150985d938",
+    "bytes": 163607
+  },
+  "cross_linked_catalog": [
+    {
+      "id": "117i73293j",
+      "title": "1,000 Commercial Solar EPC Project Pipeline Directory",
+      "price_ngn": "NGN75,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/117i73293j",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "3b645q9564",
+      "title": "10,000 Verified E-Commerce Brand Founders Directory",
+      "price_ngn": "NGN72,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/3b645q9564",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "r7e7yi9928",
+      "title": "10-in-1 B2B Data, SEO, Security & AI API Suite (All-Access Pro)",
+      "price_ngn": "NGN75,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/r7e7yi9928",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "u2971g17q2",
+      "title": "1688 China Direct Factory Directory & Landed Cost Wealth Vault (2026 Edition)",
+      "price_ngn": "NGN4,500",
+      "price_usd": "$12",
+      "selar_url": "https://selar.com/u2971g17q2",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/kjstur",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "3960h04b7z",
+      "title": "1688 China Mini-Importation & Dropshipping Masterclass",
+      "price_ngn": "NGN4,500",
+      "price_usd": "$12",
+      "selar_url": "https://selar.com/3960h04b7z",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/kjstur",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "7f767345z8",
+      "title": "2026 Commercial CleanTech & Energy Decision Makers Vault upgraded",
+      "price_ngn": "NGN650,000",
+      "price_usd": "$499",
+      "selar_url": "https://selar.com/7f767345z8",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/szhrhy",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "8tgs275064",
+      "title": "Academic Citation & Readability Assistant Pro",
+      "price_ngn": "NGN15,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/8tgs275064",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "0281896291",
+      "title": "AeroPilot 2026: 1,000+ Viral Faceless AI Video Scripts, Prompts & Hooks Vault",
+      "price_ngn": "NGN19,500",
+      "price_usd": "$20",
+      "selar_url": "https://selar.com/0281896291",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/ewovd",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "97494687g9",
+      "title": "AeroPilot 2026: AI SaaS & Agency Operations Triple-Threat Suite",
+      "price_ngn": "NGN55,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/97494687g9",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "1eg4701077",
+      "title": "AeroPilot 2026: Apex B2B OSINT & Decision-Maker Intelligence Engine",
+      "price_ngn": "NGN650,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/1eg4701077",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "0l044w9f00",
+      "title": "AeroPilot 2026: Autonomous AI SDR Fleet (n8n & LangGraph Monorepo)",
+      "price_ngn": "NGN850,000",
+      "price_usd": "$35",
+      "selar_url": "https://selar.com/0l044w9f00",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/hfiuezg",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "2cl5w392z9",
+      "title": "AeroPilot 2026: Autonomous n8n AI Agent Empire Pack (361 Verified Workflows)",
+      "price_ngn": "NGN85,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/2cl5w392z9",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "s90988908b",
+      "title": "AeroPilot 2026: B2B Cold Email Deliverability Audit & Lost Revenue Recovery Suite",
+      "price_ngn": "NGN35,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/s90988908b",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "f7hp171999",
+      "title": "AeroPilot 2026: CleanTech M&A Deal-Screener OS & Corporate Targets Vault",
+      "price_ngn": "NGN65,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/f7hp171999",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "97k992i927",
+      "title": "AeroPilot 2026: Commercial Solar Rooftop Feasibility & 25-Year LBO Model Suite",
+      "price_ngn": "NGN49,500",
+      "price_usd": "",
+      "selar_url": "https://selar.com/97k992i927",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "7h49779970",
+      "title": "AeroPilot 2026: CrawlMaster Anti-Bot LLM Markdown Scraper",
+      "price_ngn": "NGN390,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/7h49779970",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "g00i00zxt5",
+      "title": "AeroPilot 2026: Docling Vision Financial & Legal Table Parser",
+      "price_ngn": "NGN590,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/g00i00zxt5",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "00016j0g70",
+      "title": "AeroPilot 2026: Global Clean Energy & Battery Supply Chain Vault (150,000 Records)",
+      "price_ngn": "NGN850,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/00016j0g70",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "p99tm699s6",
+      "title": "AeroPilot 2026: High-Ticket Freelance Agency & Upwork Arbitrage Operating System",
+      "price_ngn": "NGN35,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/p99tm699s6",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "761077m00u",
+      "title": "AeroPilot 2026: HyperVoice Real-Time Conversational AI Voice Assistant",
+      "price_ngn": "NGN980,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/761077m00u",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "6q7y22070w",
+      "title": "AeroPilot 2026: Local DeepResearch & Intelligence Appliance",
+      "price_ngn": "NGN650,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/6q7y22070w",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "73o741m01q",
+      "title": "AeroPilot 2026: OmniPrice Sentinel Real-Time Arbitrage & Competitor Monitor",
+      "price_ngn": "NGN365,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/73o741m01q",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "41c7le8299",
+      "title": "AeroPilot 2026: Turnkey AI Micro-SaaS Monorepo (Next.js 16 + FastAPI + Stripe)",
+      "price_ngn": "NGN150,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/41c7le8299",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "4l68298j36",
+      "title": "AeroPilot 2026: Turnkey B2B Cold Email Agency Infrastructure & SOW Kit",
+      "price_ngn": "NGN22,500",
+      "price_usd": "",
+      "selar_url": "https://selar.com/4l68298j36",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "bl2877m992",
+      "title": "AeroPilot 2026: Ultimate AI Prompt Engineering & Autonomous Agent Master-Pack",
+      "price_ngn": "NGN14,500",
+      "price_usd": "",
+      "selar_url": "https://selar.com/bl2877m992",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "n1j0550k7f",
+      "title": "AeroPilot 2026: VaultRAG Air-Gapped Legal & Medical Knowledge Base",
+      "price_ngn": "NGN1,300,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/n1j0550k7f",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "450a0mvi0w",
+      "title": "AeroPilot 2026: VidRush AutoShorts Video Clipper & Viral Engine",
+      "price_ngn": "NGN450,000",
+      "price_usd": "$28",
+      "selar_url": "https://selar.com/450a0mvi0w",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/fbyslq",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "883bx88rc1",
+      "title": "AeroPilot 50-Record Verified Decision-Maker Starter Pack",
+      "price_ngn": "NGN25,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/883bx88rc1",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "72y37222s7",
+      "title": "AI Page-to-Markdown & Readability Clipper Pro",
+      "price_ngn": "NGN15,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/72y37222s7",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "s232p3yo9q",
+      "title": "Canva Smartphone Design & Branding Kit (300+ Templates)",
+      "price_ngn": "NGN3,500",
+      "price_usd": "",
+      "selar_url": "https://selar.com/s232p3yo9q",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "muw38g8674",
+      "title": "Enterprise DMARC Enforcement & Pipeline Recovery OS",
+      "price_ngn": "NGN85,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/muw38g8674",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "55x56lq8cp",
+      "title": "Foreign Client Dollar Mastery: Upwork, Contra & Direct Cold Email Blueprint",
+      "price_ngn": "NGN5,500",
+      "price_usd": "$16",
+      "selar_url": "https://selar.com/55x56lq8cp",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/jjyanx",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "se68w7r970",
+      "title": "High-Ticket Ghostwriting for Foreign Clients Blueprint",
+      "price_ngn": "NGN5,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/se68w7r970",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "u1612l1000",
+      "title": "Real Estate PE & Family Office Investor Directory",
+      "price_ngn": "NGN95,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/u1612l1000",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "c7nf992a67",
+      "title": "SEO & SSL Security Audit Chrome Extension Pro",
+      "price_ngn": "NGN15,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/c7nf992a67",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "51211i3071",
+      "title": "Smartphone AI Video & Faceless Content Cash Machine (2026 Edition)",
+      "price_ngn": "NGN4,500",
+      "price_usd": "$12",
+      "selar_url": "https://selar.com/51211i3071",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/ektbu",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "601l257a79",
+      "title": "The 2026 Smartphone Digital Wealth 4-in-1 Master Bundle",
+      "price_ngn": "NGN10,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/601l257a79",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "wce1n77927",
+      "title": "The Complete 10-Book Clinical Somatic, ADHD & Healing Workbook Master Suite (1,280 Pages)",
+      "price_ngn": "NGN35,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/wce1n77927",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "289739ro20",
+      "title": "UK & Canada Tech & Care Relocation (Japa) Dossier (2026 Edition)",
+      "price_ngn": "NGN5,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/289739ro20",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "0725620747",
+      "title": "Verified 2,500 B2B Decision Makers Master Vault",
+      "price_ngn": "NGN14,500",
+      "price_usd": "",
+      "selar_url": "https://selar.com/0725620747",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "w7263en4o2",
+      "title": "VidRush AI YouTube Studio Pro (50 Faceless Niches)",
+      "price_ngn": "NGN49,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/w7263en4o2",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "s968b989m6",
+      "title": "Web Scraping & Stealth Anti-Detect Playwright Suite",
+      "price_ngn": "NGN55,000",
+      "price_usd": "",
+      "selar_url": "https://selar.com/s968b989m6",
+      "gumroad_url": "",
+      "platforms": [
+        "selar"
+      ]
+    },
+    {
+      "id": "971v486199",
+      "title": "WhatsApp 6-Figure Sales Machine: Status Views to Daily Bank Alerts",
+      "price_ngn": "NGN3,500",
+      "price_usd": "$12",
+      "selar_url": "https://selar.com/971v486199",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/pwnxf",
+      "platforms": [
+        "selar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "tmoukk",
+      "title": "CleanTech & Enterprise B2B Decision Makers Starter Pack (50 Contacts)",
+      "price_ngn": "",
+      "price_usd": "$29",
+      "selar_url": "",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/tmoukk",
+      "platforms": [
+        "gumroad"
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Clinical Somatic Regulation & Executive Function 3-in-1 Master Compendium",
+      "price_ngn": "",
+      "price_usd": "$89",
+      "selar_url": "",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/content",
+      "platforms": [
+        "gumroad"
+      ]
+    },
+    {
+      "id": "wiomsc",
+      "title": "Smartphone Video Editing & CapCut Creator Kit",
+      "price_ngn": "",
+      "price_usd": "$10",
+      "selar_url": "",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/wiomsc",
+      "platforms": [
+        "gumroad"
+      ]
+    },
+    {
+      "id": "ohhyjq",
+      "title": "The UK & Canada Tech & Care Relocation (Japa) Dossier",
+      "price_ngn": "",
+      "price_usd": "$20",
+      "selar_url": "",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/ohhyjq",
+      "platforms": [
+        "gumroad"
+      ]
+    },
+    {
+      "id": "mbvulj",
+      "title": "Turnkey AI SaaS & Micro-Service Starter Architecture",
+      "price_ngn": "",
+      "price_usd": "$89",
+      "selar_url": "",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/mbvulj",
+      "platforms": [
+        "gumroad"
+      ]
+    }
+  ]
+}

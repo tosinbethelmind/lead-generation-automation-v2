@@ -6,19 +6,22 @@ import {
   ArrowUpRight,
   Briefcase,
   Check,
-  Globe,
   Code2,
   Copy,
   Cpu,
+  Globe,
   Layers,
   Package,
+  Server,
   ShieldCheck,
   Sparkles,
   Terminal,
+  Wrench,
 } from 'lucide-react';
 import {
   apiPlaygroundSamples,
   ProductCategory,
+  syncSummary,
   unifiedProducts,
 } from '@/data/productsCatalog';
 
@@ -27,23 +30,34 @@ export type MatrixFilter = 'all' | ProductCategory;
 interface ProductApiMatrixProps {
   activeTab?: MatrixFilter;
   onTabChange?: (tab: MatrixFilter) => void;
+  maxItemsPerView?: number;
 }
 
 const tabs: { id: MatrixFilter; label: string; icon: typeof Layers }[] = [
-  { id: 'all', label: 'All', icon: Layers },
-  { id: 'extensions', label: 'Chrome Extensions', icon: Globe },
-  { id: 'apis', label: 'Zyla APIs (5 Live)', icon: Cpu },
-  { id: 'vaults', label: 'Digital Vaults', icon: Package },
-  { id: 'consulting', label: 'Consulting', icon: Briefcase },
+  { id: 'all', label: `All (${unifiedProducts.length})`, icon: Layers },
+  { id: 'apis', label: `Zyla APIs (${syncSummary.zyla_apis})`, icon: Cpu },
+  {
+    id: 'rapidapi_mcp',
+    label: `RapidAPI & MCP (${syncSummary.rapidapi_apis + syncSummary.mcp_servers + syncSummary.apify_actors})`,
+    icon: Server,
+  },
+  { id: 'extensions', label: `Extensions (${syncSummary.chrome_extensions})`, icon: Globe },
+  { id: 'tools', label: `Web Tools (${syncSummary.web_tools})`, icon: Wrench },
+  { id: 'vaults', label: `Storefront (${syncSummary.cross_linked_total + 1})`, icon: Package },
+  { id: 'platforms', label: 'Contra, Payhip & Books', icon: Briefcase },
+  { id: 'consulting', label: 'Upwork & Turnkey', icon: ShieldCheck },
 ];
 
 export default function ProductApiMatrix({
   activeTab: controlledTab,
   onTabChange,
+  maxItemsPerView = 12,
 }: ProductApiMatrixProps) {
   const [internalTab, setInternalTab] = useState<MatrixFilter>('all');
+  const [showAll, setShowAll] = useState(false);
   const activeTab = controlledTab ?? internalTab;
   const setActiveTab = (tab: MatrixFilter) => {
+    setShowAll(false);
     if (onTabChange) onTabChange(tab);
     else setInternalTab(tab);
   };
@@ -57,6 +71,10 @@ export default function ProductApiMatrix({
     activeTab === 'all'
       ? unifiedProducts
       : unifiedProducts.filter((item) => item.category === activeTab);
+
+  const visibleProducts = showAll
+    ? filteredProducts
+    : filteredProducts.slice(0, maxItemsPerView);
 
   const currentSample =
     apiPlaygroundSamples.find((s) => s.id === selectedSampleId) ??
@@ -83,20 +101,38 @@ export default function ProductApiMatrix({
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00F2FE]/10 border border-[#00F2FE]/25 text-[#00F2FE] text-xs font-mono uppercase tracking-widest mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Unified Products, Extensions &amp; APIs</span>
+        <div className="flex flex-col gap-6 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00F2FE]/10 border border-[#00F2FE]/25 text-[#00F2FE] text-xs font-mono uppercase tracking-widest mb-4">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Unified Multi-Platform Catalog ({unifiedProducts.length} Live Assets)</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-serif font-bold text-slate-50 tracking-tight">
+                Deploy Production Tools in{' '}
+                <span className="text-[#F59E0B]">Seconds</span>
+              </h2>
+              <p className="mt-3 text-slate-400 text-base sm:text-lg max-w-3xl leading-relaxed">
+                Synchronized directly from our verified single-source-of-truth manifest: {syncSummary.selar_products} Selar products, {syncSummary.gumroad_products} Gumroad assets, {syncSummary.zyla_apis} Zyla APIs, {syncSummary.rapidapi_apis} RapidAPIs, MCP + Apify, {syncSummary.chrome_extensions} Chrome extensions, and {syncSummary.web_tools} interactive web tools.
+              </p>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-serif font-bold text-slate-50 tracking-tight">
-              Deploy Production Tools in{' '}
-              <span className="text-[#F59E0B]">Seconds</span>
-            </h2>
-            <p className="mt-4 text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-              Every card below connects directly to a live Chrome extension, Zyla
-              API endpoint, verified digital vault, or 0%-escrow Contra sprint.
-            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/showcase"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-slate-100"
+              >
+                <span>Full Showcase</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/telegram/store"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F59E0B]/15 hover:bg-[#F59E0B]/25 border border-[#F59E0B]/30 text-xs font-semibold text-[#F59E0B]"
+              >
+                <span>48-Item Storefront</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
           <div
@@ -114,13 +150,13 @@ export default function ProductApiMatrix({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 ${
                     isActive
                       ? 'bg-[#F59E0B] text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)]'
                       : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-3.5 h-3.5" />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -129,8 +165,8 @@ export default function ProductApiMatrix({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProducts.map((item) => {
-            const isApi = item.category === 'apis';
+          {visibleProducts.map((item) => {
+            const isApi = item.category === 'apis' || item.category === 'rapidapi_mcp';
             const isLive = item.status === 'live';
 
             return (
@@ -166,18 +202,18 @@ export default function ProductApiMatrix({
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-50 group-hover:text-[#F59E0B] transition-colors mb-2.5">
+                  <h3 className="text-lg font-bold text-slate-50 group-hover:text-[#F59E0B] transition-colors mb-2">
                     {item.name}
                   </h3>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-5">
+                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
                     {item.description}
                   </p>
 
-                  <ul className="space-y-1.5 mb-6">
+                  <ul className="space-y-1.5 mb-5">
                     {item.highlights.map((h) => (
                       <li
                         key={h}
-                        className="flex items-center gap-2 text-xs text-slate-300 font-mono"
+                        className="flex items-center gap-2 text-xs text-slate-300 font-mono break-all"
                       >
                         <ShieldCheck className="w-3.5 h-3.5 text-[#00F2FE] shrink-0" />
                         <span>{h}</span>
@@ -187,33 +223,33 @@ export default function ProductApiMatrix({
                 </div>
 
                 <div className="pt-4 border-t border-white/[0.07]">
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between mb-3">
                     <span className="text-xs uppercase tracking-wider text-slate-500 font-semibold">
                       Pricing
                     </span>
-                    <span className="text-sm font-mono font-bold text-slate-100">
+                    <span className="text-xs sm:text-sm font-mono font-bold text-slate-100">
                       {item.priceLabel}
                     </span>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row gap-2.5">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     {item.isExternal ? (
                       <a
                         href={item.ctaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-[0_0_20px_rgba(245,158,11,0.2)]"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-xs transition-all"
                       >
                         <span>{item.ctaLabel}</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     ) : (
                       <Link
                         href={item.ctaUrl}
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-[0_0_20px_rgba(245,158,11,0.2)]"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-xs transition-all"
                       >
                         <span>{item.ctaLabel}</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
                     )}
 
@@ -222,7 +258,7 @@ export default function ProductApiMatrix({
                         href={item.secondaryCtaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 font-semibold text-xs transition-all"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 font-semibold text-xs transition-all"
                       >
                         <span>{item.secondaryCtaLabel}</span>
                       </a>
@@ -233,6 +269,22 @@ export default function ProductApiMatrix({
             );
           })}
         </div>
+
+        {filteredProducts.length > maxItemsPerView && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAll(!showAll)}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.06] hover:bg-[#F59E0B] hover:text-slate-950 border border-white/10 text-sm font-bold text-slate-100 transition-all"
+            >
+              <span>
+                {showAll
+                  ? 'Show Fewer Items'
+                  : `View All ${filteredProducts.length} Items in This Category`}
+              </span>
+            </button>
+          </div>
+        )}
 
         {/* Live Developer cURL & JSON Snippet Preview */}
         <div className="mt-16 rounded-3xl bg-[#0A0F1D]/90 border border-white/[0.08] backdrop-blur-xl overflow-hidden shadow-2xl">
