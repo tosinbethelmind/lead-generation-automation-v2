@@ -197,7 +197,7 @@ export default function HomePage() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#0A0F1D]/90 hover:bg-white/[0.08] border border-[#00F2FE]/30 text-slate-50 font-semibold text-sm sm:text-base transition-all backdrop-blur-xl"
               >
                 <Cpu className="w-5 h-5 text-[#00F2FE]" />
-                <span>Explore 10 Live Zyla APIs</span>
+                <span>Explore 15 Live Zyla APIs</span>
                 <ArrowRight className="w-4 h-4 text-[#00F2FE]" />
               </button>
             </div>
@@ -206,7 +206,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 py-4 rounded-2xl bg-[#0A0F1D]/70 border border-white/[0.08] backdrop-blur-xl text-xs sm:text-sm font-mono text-slate-300">
               <span className="inline-flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                10 Live APIs on Zyla
+                15 Live APIs on Zyla
               </span>
               <span className="text-slate-600 hidden sm:inline">•</span>
               <span className="inline-flex items-center gap-2">
@@ -219,7 +219,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-1.5 hover:text-[#F59E0B] transition-colors"
               >
                 <Layers className="w-4 h-4 text-[#F59E0B]" />
-                48 Storefront Assets
+                59+ Storefront Assets
               </Link>
               <span className="text-slate-600 hidden sm:inline">•</span>
               <a

@@ -79,7 +79,14 @@ export const zylaApiItems: UnifiedProductItem[] = (manifest.zyla_apis || []).map
   category: 'apis',
   categoryLabel: `Zyla API #${api.id}`,
   name: api.name,
-  badge: api.id === '16030' ? 'Flagship AI / RAG' : api.id === '16027' ? '<1% Bounce' : 'Live API',
+  badge:
+    api.id === '16030'
+      ? 'Flagship AI / RAG'
+      : api.id === '16027'
+      ? '<1% Bounce'
+      : Number(api.id) >= 16342
+      ? 'ESG Safeguard API'
+      : 'Live API',
   status: 'live',
   statusLabel: 'LIVE • 7-Day Trial',
   description: api.short_description || 'Production REST microservice on Zyla API Hub.',
