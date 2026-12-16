@@ -1,0 +1,85 @@
+{
+  "synced_at": "2026-12-16T07:09:59.087932+00:00",
+  "extensions_count": 6,
+  "copilot_fleet_parity": true,
+  "extensions": [
+    {
+      "folder": "chrome_extension",
+      "name": "AeroPilot Chrome HyperSpeed Copilot",
+      "version": "1.0.0",
+      "manifest_valid": true,
+      "has_popup": true,
+      "free_daily_limit": null,
+      "api_base_url": "",
+      "verify_license_url": "",
+      "selar_url": "https://selar.com/r7e7yi9928",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/szhrhy",
+      "health_status": "LOCAL_OK"
+    },
+    {
+      "folder": "chrome_extension_academic_assistant",
+      "name": "Academic Citation & Readability Assistant",
+      "version": "1.0.0",
+      "manifest_valid": true,
+      "has_popup": true,
+      "free_daily_limit": 5,
+      "api_base_url": "",
+      "verify_license_url": "http://169.58.182.92:8088/v1/verify-license",
+      "selar_url": "https://selar.com/8tgs275064",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/szhrhy",
+      "health_status": "LOCAL_OK"
+    },
+    {
+      "folder": "chrome_extension_b2b_verifier",
+      "name": "B2B Lead & Domain Verifier",
+      "version": "1.1.0",
+      "manifest_valid": true,
+      "has_popup": true,
+      "free_daily_limit": 5,
+      "api_base_url": "https://license.bethelmindanalytics.com",
+      "verify_license_url": "",
+      "selar_url": "https://selar.com/r7e7yi9928",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/szhrhy",
+      "health_status": "LOCAL_OK"
+    },
+    {
+      "folder": "chrome_extension_markdown_clipper",
+      "name": "AI Page-to-Markdown & Readability Clipper",
+      "version": "1.0.0",
+      "manifest_valid": true,
+      "has_popup": true,
+      "free_daily_limit": 5,
+      "api_base_url": "https://api.bethelmindanalytics.com",
+      "verify_license_url": "https://license.bethelmindanalytics.com/v1/verify-license",
+      "selar_url": "https://selar.com/72y37222s7",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/szhrhy",
+      "health_status": "LOCAL_OK"
+    },
+    {
+      "folder": "chrome_extension_qr_clipper",
+      "name": "1-Click QR Code & Link Clipper",
+      "version": "1.0.0",
+      "manifest_valid": true,
+      "has_popup": true,
+      "free_daily_limit": 5,
+      "api_base_url": "https://api.bethelmindanalytics.com",
+      "verify_license_url": "https://license.bethelmindanalytics.com/v1/verify-license",
+      "selar_url": "https://selar.com/r7e7yi9928",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/szhrhy",
+      "health_status": "LOCAL_OK"
+    },
+    {
+      "folder": "chrome_extension_seo_ssl",
+      "name": "SEO, Redirect & SSL Security Inspector",
+      "version": "1.0.0",
+      "manifest_valid": true,
+      "has_popup": true,
+      "free_daily_limit": 5,
+      "api_base_url": "https://api.bethelmindanalytics.com",
+      "verify_license_url": "https://license.bethelmindanalytics.com/v1/verify-license",
+      "selar_url": "https://selar.com/c7nf992a67",
+      "gumroad_url": "https://bethelmind.gumroad.com/l/szhrhy",
+      "health_status": "LOCAL_OK"
+    }
+  ]
+}

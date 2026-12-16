@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroPilot 2026 — Customer Management & Multi-Platform Reply Desk</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --accent: #00f2fe;
+      --accent2: #10b981;
+      --warn: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.1rem; color: #e2e8f0; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; background: #090e1a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; font-family: inherit;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #00f2fe, #4facfe);
+      color: #06101c; font-weight: 700; border: none; border-radius: 8px;
+      padding: 10px 16px; cursor: pointer; font-size: 0.9rem; margin-top: 12px;
+    }
+    .btn-secondary {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+    }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600; background: rgba(0, 242, 254, 0.14); color: var(--accent);
+    }
+    .badge-green { background: rgba(16, 185, 129, 0.16); color: var(--accent2); }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    pre.reply-box {
+      background: #060a12; border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; white-space: pre-wrap; word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem;
+      max-height: 340px; overflow-y: auto; color: #e2e8f0;
+    }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+    @media (max-width: 600px) { .demo-grid { grid-template-columns: 1fr; } }
+    .demo-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .demo-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .quote {
+      background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent);
+      padding: 8px 12px; font-size: 0.88rem; color: #cbd5e1; border-radius: 0 6px 6px 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>⚡ AeroPilot Customer Management & Multi-Platform Response Desk</h1>
+        <div class="sub">Verified Ground-Truth Support & Sales Automation for Selar, Gumroad, Contra, Upwork, WhatsApp & Email</div>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="loadDemonstrations()">🔄 Refresh All-Platform Demos</button>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-label">Customers Tracked</div><div class="kpi-val" id="kpi-customers">0</div></div>
+      <div class="kpi"><div class="kpi-label">Tickets Processed</div><div class="kpi-val" id="kpi-tickets">0</div></div>
+      <div class="kpi"><div class="kpi-label">Verified Catalog SKUs</div><div class="kpi-val" id="kpi-products">0</div></div>
+      <div class="kpi"><div class="kpi-label">Demo Scenarios</div><div class="kpi-val" id="kpi-demos">10</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h2>💬 Live Customer Inquiry Simulator</h2>
+        <label>Customer Name</label>
+        <input id="sim-name" value="Chinedu Okafor" />
+        <label>Customer Email</label>
+        <input id="sim-email" value="chinedu@lagossolar.ng" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label>Platform</label>
+            <select id="sim-platform">
+              <option value="">Auto-Detect</option>
+              <option value="selar">Selar (NGN / Global)</option>
+              <option value="gumroad">Gumroad (USD)</option>
+              <option value="contra">Contra (Escrow)</option>
+              <option value="upwork">Upwork ($65/hr)</option>
+            </select>
+          </div>
+          <div>
+            <label>Channel</label>
+            <select id="sim-channel">
+              <option value="email">Email</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="web">Web / Storefront</option>
+            </select>
+          </div>
+        </div>
+        <label>Incoming Customer Message</label>
+        <textarea id="sim-message">Hi Tosin, I bought the n8n 361 AI Agent workflows on Gumroad. How do I import the JSON files and set up my API credentials?</textarea>
+        <button class="btn" onclick="simulateReply()">⚡ Generate Verified Solution Reply</button>
+      </div>
+
+      <div class="panel">
+        <h2>✅ Generated Ground-Truth Solution Reply</h2>
+        <div class="demo-meta" id="sim-badges" style="margin-bottom:10px;">
+          <span class="badge">Ready</span>
+        </div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;" id="sim-subject">Subject: —</div>
+        <pre class="reply-box" id="sim-output">Click "Generate Verified Solution Reply" to test any Selar, Gumroad, or tool automation inquiry.</pre>
+        <button class="btn btn-secondary" onclick="copyText(document.getElementById('sim-output').textContent, this)">📋 Copy Reply</button>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:28px;">
+      <h2>🚀 All-Platform & Tool Automation Reply Demonstrations (Selar & Gumroad)</h2>
+      <div class="sub" style="margin-bottom:16px;">Every scenario below uses verified catalog pricing, exact HTTP-200 checkout URLs, and step-by-step technical troubleshooting solutions.</div>
+      <div class="demo-grid" id="demo-grid">Loading demonstrations...</div>
+    </div>
+
+    <div class="panel">
+      <h2>🗂️ Recent Customer Management Tickets (SQLite CRM)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket Ref</th>
+              <th>Customer</th>
+              <th>Platform</th>
+              <th>Intent</th>
+              <th>Matched Product</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tickets-tbody">
+            <tr><td colspan="6" style="color:var(--muted);">Loading tickets...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => btn.textContent = orig, 1500);
+      } catch (e) {
+        alert("Copy failed: " + e);
+      }
+    }
+
+    async function simulateReply() {
+      const payload = {
+        customer_name: document.getElementById("sim-name").value,
+        customer_email: document.getElementById("sim-email").value,
+        platform: document.getElementById("sim-platform").value || null,
+        channel: document.getElementById("sim-channel").value,
+        incoming_message: document.getElementById("sim-message").value,
+        save_ticket: true
+      };
+      const res = await fetch("/api/customer-response/reply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      const d = json.data;
+      document.getElementById("sim-badges").innerHTML = `
+        <span class="badge">${d.platform.toUpperCase()}</span>
+        <span class="badge badge-green">${d.intent}</span>
+        <span class="badge badge-warn">${d.matched_product_title}</span>
+      `;
+      document.getElementById("sim-subject").textContent = "Subject: " + d.reply_subject + " (" + d.ticket_ref + ")";
+      document.getElementById("sim-output").textContent = d.reply_body;
+      loadTickets();
+    }
+
+    async function loadDemonstrations() {
+      const res = await fetch("/api/customer-response/demo");
+      const json = await res.json();
+      const demos = json.data.demonstrations || [];
+      document.getElementById("kpi-demos").textContent = demos.length;
+      const grid = document.getElementById("demo-grid");
+      grid.innerHTML = demos.map((d, idx) => `
+        <div class="demo-card">
+          <div style="font-weight:700; color:#f8fafc;">${idx + 1}. ${d.scenario_title}</div>
+          <div class="demo-meta">
+            <span class="badge">${d.platform.toUpperCase()}</span>
+            <span class="badge badge-green">${d.intent}</span>
+            <span class="badge badge-warn">${d.channel}</span>
+          </div>
+          <div class="quote"><strong>Customer (${d.customer_name}):</strong> ${d.incoming_message}</div>
+          <div style="font-size:0.82rem; color:var(--muted);"><strong>Subject:</strong> ${d.reply_subject}</div>
+          <pre class="reply-box" id="demo-reply-${idx}">${d.reply_body.replace(/</g, "&lt;")}</pre>
+          <div>
+            <button class="btn btn-secondary" onclick="copyText(document.getElementById('demo-reply-${idx}').textContent, this)">📋 Copy Solution Reply</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadTickets() {
+      const res = await fetch("/api/customer-response/tickets?limit=20");
+      const json = await res.json();
+      const m = json.metrics || {};
+      document.getElementById("kpi-customers").textContent = m.total_customers || 0;
+      document.getElementById("kpi-tickets").textContent = m.total_tickets || 0;
+      document.getElementById("kpi-products").textContent = m.catalog_products_count || 0;
+
+      const rows = json.tickets || [];
+      const tbody = document.getElementById("tickets-tbody");
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">No tickets recorded yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><code>${r.ticket_ref}</code></td>
+          <td>${r.customer_name || ""} <span style="color:var(--muted);">&lt;${r.customer_email}&gt;</span></td>
+          <td><span class="badge">${(r.platform || "").toUpperCase()}</span></td>
+          <td><span class="badge badge-green">${r.detected_intent}</span></td>
+          <td>${r.matched_product_id || r.matched_category || "-"}</td>
+          <td>${r.status}</td>
+        </tr>
+      `).join("");
+    }
+
+    loadDemonstrations();
+    loadTickets();
+  </script>
+</body>
+</html>
