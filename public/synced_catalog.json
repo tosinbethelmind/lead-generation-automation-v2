@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-15T11:29:57.053890+00:00",
+  "synced_at": "2026-12-16T11:43:02.505518+00:00",
   "canonical_links": {
     "website": "https://www.bethelmindanalytics.com",
     "blog_portal": "https://www.bethelmindanalytics.com/blog",
@@ -13,6 +13,7 @@
     "upwork_profile": "https://www.upwork.com/freelancers/~01e3b6a95f87b8d601",
     "upwork_direct_contracts": "https://www.upwork.com/nx/direct-contracts/create",
     "mcp_server": "https://mcp.bethelmindanalytics.com/mcp",
+    "glama_mcp_connector": "https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite",
     "esg_api_docs": "https://esg.bethelmindanalytics.com/docs",
     "b2b_api_docs": "https://api.bethelmindanalytics.com/docs",
     "apify_esg_suite": "https://apify.com/thankful_flatworm/eu-esg-compliance-suite",
@@ -621,6 +622,7 @@
       "name": "Bethelmind AI B2B & ESG Suite (11+ Tools)",
       "transport": "streamable-http",
       "url": "https://mcp.bethelmindanalytics.com/mcp",
+      "glama_url": "https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite",
       "selar_pro_url": "https://selar.com/7f767345z8",
       "gumroad_url": "https://bethelmind.gumroad.com/l/szhrhy",
       "docs_esg": "https://esg.bethelmindanalytics.com/docs",

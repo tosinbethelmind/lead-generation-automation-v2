@@ -124,15 +124,20 @@ export const rapidApiAndMcpItems: UnifiedProductItem[] = [
     category: 'rapidapi_mcp' as const,
     categoryLabel: 'MCP Server',
     name: `B2B Lead & Domain Verifier MCP (${mcp.name})`,
-    badge: 'Streamable HTTP',
+    badge: 'Streamable HTTP • Glama',
     status: 'live' as const,
     statusLabel: 'LIVE MCP',
     description: `Model Context Protocol server (${mcp.transport}) at ${mcp.url}`,
     priceLabel: 'Selar Pro License',
     ctaLabel: 'Get MCP Access (Selar)',
     ctaUrl: sanitizeUrl(mcp.selar_pro_url, STORE_LINKS.selarProCheckout),
+    secondaryCtaLabel: 'Glama Connector',
+    secondaryCtaUrl: sanitizeUrl(
+      mcp.glama_url,
+      'https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite'
+    ),
     isExternal: true,
-    highlights: [mcp.url, `Transport: ${mcp.transport}`, 'AI Agent Ready'],
+    highlights: [mcp.url, `Transport: ${mcp.transport}`, 'Glama Public Connector'],
   })),
   ...(manifest.apify_actors || []).map((actor) => ({
     id: `apify-${actor.folder}`,
