@@ -1,9 +1,9 @@
 {
   "auto_respond_enabled": true,
   "sync_interval_hours": 24,
-  "last_sync_at": "2026-12-16T07:09:58.911166+00:00",
-  "next_sync_at": "2026-12-17T07:09:58.911166+00:00",
-  "sync_count": 8,
+  "last_sync_at": "2026-12-18T09:30:44.529007+00:00",
+  "next_sync_at": "2026-12-19T09:30:44.529007+00:00",
+  "sync_count": 13,
   "catalog_products_count": 18,
   "verified_links_count": 8,
   "playbooks_count": 10,
@@ -18,7 +18,7 @@
   "platform_summary": {
     "selar_products": 57,
     "gumroad_products": 13,
-    "cross_linked_total": 59,
+    "cross_linked_total": 60,
     "contra_services": 6,
     "payhip_products": 15,
     "eloquens_products": 9,

@@ -1,5 +1,5 @@
 # AeroPilot 2026 — Customer Management & Multi-Platform Reply Demonstration
-Generated: `2026-12-10T15:07:18.575280+00:00` | Scenarios: **10** | Platforms: `contra, gumroad, selar, selar_and_gumroad`
+Generated: `2026-12-18T09:30:44.525598+00:00` | Scenarios: **10** | Platforms: `contra, gumroad, selar, selar_and_gumroad`
 
 ## 1. Selar — CleanTech M&A & Solar EPC Decision-Makers Inquiry
 - **Customer:** Chinedu Okafor (`chinedu@lagossolarepc.ng`)
@@ -29,6 +29,8 @@ Let me know your preferred currency or platform and I can guide you through chec
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -57,6 +59,8 @@ If you hit any specific error message, paste the exact console line or screensho
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Engineering Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -85,6 +89,8 @@ If you hit any specific error message, paste the exact console line or screensho
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Engineering Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -117,6 +123,8 @@ If you still cannot access your file, reply with your transaction reference or p
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Support Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -152,6 +160,8 @@ Reply here if you would like a sample preview excerpt or have a specific workflo
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Lagos Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -186,6 +196,8 @@ Reply here if you would like a sample preview excerpt or have a specific workflo
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Lagos Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -216,6 +228,8 @@ If you still cannot access your file, reply with your transaction reference or p
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Support Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -239,7 +253,7 @@ Thanks for reaching out! Based on your inquiry, the exact solution for you is **
 **Verified Pricing:** 2,500 B2B Vault: ₦14,500 ($49) | 10k E-Com Founders: ₦72,000 ($50) | Deliverability Suite: ₦60,000 ($499)
 
 **Direct Verified Access Links:**
-• **Selar (NGN / Local Bank & Card):** https://selar.com/7f767345z8
+• **Selar (NGN / Local Bank & Card):** https://selar.com/0725620747
 • **Gumroad (USD / Card & PayPal):** https://bethelmind.gumroad.com/l/szhrhy
 
 **Quick Setup Preview:**
@@ -252,6 +266,8 @@ Reply here if you would like a sample preview excerpt or have a specific workflo
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Lagos Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -279,6 +295,8 @@ Once approved, you receive ready-to-post promotional assets, demo previews, and 
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Partner Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
@@ -309,6 +327,8 @@ Reply with your target workflow and timeline, and we will share a 48-hour stagin
 Best regards,
 Oyelakin Tosin
 Bethelmind Analytics Lagos Desk
+
+📣 **5 Free Telegram Bots & Daily Tools:** https://t.me/BethelmindGrowth | **All-Access API Key ($29/mo):** https://selar.com/98i8q790p0
 ```
 
 ---
