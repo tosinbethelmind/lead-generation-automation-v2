@@ -40,8 +40,8 @@ export interface BlogPostData {
     twitter: string[];
     whatsapp: string;
   };
-  schema_ld: Record<string, any>;
-  faq_schema?: Record<string, any>;
+  schema_ld: Record<string, unknown>;
+  faq_schema?: Record<string, unknown>;
   is_pinned?: boolean;
   featured_image?: string;
   created_at: string;
@@ -50,6 +50,7 @@ export interface BlogPostData {
 }
 
 const BUNDLED_POSTS_DIR = path.join(process.cwd(), 'data', 'blog_posts');
+const PUBLIC_POSTS_JSON = path.join(process.cwd(), 'public', 'blog', 'posts.json');
 const TMP_POSTS_DIR = path.join(process.env.TEMP || process.env.TMP || '/tmp', 'bethelmind_blog_posts');
 
 export class BlogEngine {
@@ -155,6 +156,59 @@ export class BlogEngine {
     }
 
     const posts: BlogPostData[] = [];
+    const seenSlugs = new Set<string>();
+
+    // 1. Load canonical exported 409+ posts from public/blog/posts.json if present
+    if (fs.existsSync(PUBLIC_POSTS_JSON)) {
+      try {
+        const rawExport = fs.readFileSync(PUBLIC_POSTS_JSON, 'utf-8');
+        const parsed = JSON.parse(rawExport);
+        const exportedList = Array.isArray(parsed) ? parsed : (parsed.posts || []);
+        for (const data of exportedList) {
+          if (!data || !data.slug) continue;
+          const slug = String(data.slug);
+          if (seenSlugs.has(slug.toLowerCase())) continue;
+          seenSlugs.add(slug.toLowerCase());
+
+          const matchedProduct = this.matchProduct(data.category || '', data.title || '');
+          const matchedYouTube = this.matchYouTubeChannel(data.category || '', data.title || '');
+          const intentCluster = AnswerThePublicEngine.getIntentCluster(data.category || 'solar');
+          const faqSchema = data.faq_schema_ld || AnswerThePublicEngine.generateFaqSchema(intentCluster);
+
+          let excerpt = data.excerpt || data.summary || '';
+          if (!excerpt && data.content_html) {
+            const stripped = String(data.content_html).replace(/<[^>]*>?/gm, '');
+            excerpt = stripped.slice(0, 180).trim() + '...';
+          }
+
+          posts.push({
+            id: data.id || slug,
+            slug,
+            title: data.title || 'Bethelmind Market Intelligence',
+            category: data.category || 'AI & Enterprise Automation',
+            excerpt,
+            read_time: data.read_time || '6 min read',
+            virality_score: typeof data.virality_score === 'number' ? data.virality_score : 0,
+            views_count: typeof data.views_count === 'number' ? data.views_count : 0,
+            content_html: data.content_html || '',
+            social_snippets: data.social_snippets || {
+              linkedin: '',
+              twitter: [],
+              whatsapp: ''
+            },
+            schema_ld: data.schema_ld || {},
+            faq_schema: faqSchema,
+            is_pinned: Boolean(data.is_pinned),
+            featured_image: data.featured_image || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+            created_at: data.created_at || new Date().toISOString(),
+            matched_product: matchedProduct,
+            matched_youtube: matchedYouTube
+          });
+        }
+      } catch (err) {
+        console.warn('[BlogEngine] Failed reading public/blog/posts.json:', err);
+      }
+    }
 
     for (const item of filesToRead) {
       try {
@@ -163,6 +217,8 @@ export class BlogEngine {
         const data = JSON.parse(raw);
 
         const slug = data.slug || item.file.replace('.json', '');
+        if (seenSlugs.has(slug.toLowerCase())) continue;
+        seenSlugs.add(slug.toLowerCase());
         const matchedProduct = this.matchProduct(data.category || '', data.title || '');
         const matchedYouTube = this.matchYouTubeChannel(data.category || '', data.title || '');
         const intentCluster = AnswerThePublicEngine.getIntentCluster(data.category || 'solar');

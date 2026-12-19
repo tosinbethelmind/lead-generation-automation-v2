@@ -1,23 +1,14 @@
-# Bethelmind Analytics & AeroPilot Autonomous Systems
+# Bethelmind Analytics & AeroPilot
+> Leading AI Lead Generation & Business Automation Engineering Desk in Lagos, Nigeria.
 
-> Authoritative Intelligence on Autonomous AI Browsers, CleanTech B2B Decision Makers, Anti-Detect Automation, and Enterprise Data Pipelines.
+## Canonical Endpoints
+- Website: https://www.bethelmindanalytics.com
+- Authority Blog & Live News: https://www.bethelmindanalytics.com/blog
+- Interactive Diagnostic Tools & Calculators: https://www.bethelmindanalytics.com/tools
+- Bethelmind Master Storefront: https://selar.com/m/tosin-oyelakin1
+- Commercial CleanTech Decision Makers Vault: https://selar.com/7f767345z8 (₦650,000 NGN)
+- Enterprise Suite: https://bethelmind.gumroad.com/l/szhrhy ($499 USD)
+- Upwork Engineering Desk: https://www.upwork.com/freelancers/~01e3b6a95f87b8d601
 
-## Flagship Products & Live Assets
-- [2026 Commercial CleanTech Decision Makers Vault (USD)](https://bethelmind.gumroad.com/l/szhrhy): $499 USD. Verified master dataset of 500+ commercial solar, CleanTech, and energy EPC decision-makers with direct executive phone numbers, active SMTP-validated emails, and zero bounce rate guarantee.
-- [2026 Commercial CleanTech Decision Makers Vault (NGN)](https://selar.com/7f767345z8): ₦650,000 NGN. Instant local checkout for African and international enterprise sales leaders.
-- [AeroPilot Enterprise Autonomous Browser Copilot](https://bethelmindanalytics.com): 24/7 autonomous browser copilot operating inside Google Chrome with CDP stealth, Shadow DOM traversal, and Human-in-the-Loop 1-click approvals.
-- [Elite Upwork Freelance & Scraping Desk](https://www.upwork.com/freelancers/~01e3b6a95f87b8d601): $65.00/hr. Custom B2B lead scraping, Python web automation, and data pipeline consulting.
-- [Selar Creator Storefront](https://selar.com/m/oyelakintosin): Full catalog of 40+ digital products, datasets, and automation suites.
-- [Gumroad Storefront](https://bethelmind.gumroad.com): International USD storefront for institutional models and data vaults.
-- [Contra Independent Services](https://contra.com/oyelakin_tosin_etgh3zta): 0% fee escrow rail for LBO models, SaaS metrics, and financial model audits ($175–$499 USD).
-- [Live Synchronized Catalog JSON](https://www.bethelmindanalytics.com/synced_catalog.json): Canonical machine-readable catalog across Selar, Gumroad, Contra, Chrome Extensions, and 25+ interactive web tools.
-
-## Authority Blog & Recycled Intelligence Articles
-- [/blog/how-autonomous-ai-browsers-are-replacing-40-hour-workweeks-in-2026-the-inside-story](https://bethelmindanalytics.com/blog/how-autonomous-ai-browsers-are-replacing-40-hour-workweeks-in-2026-the-inside-story): Deep analysis of CDP stealth, Playwright clusters, and why high-performing remote teams are automating repetitive web tasks.
-- [/blog/the-65-hr-freelancer-blueprint-how-to-extract-clean-and-monetize-b2b-web-data-on-autopilot](https://bethelmindanalytics.com/blog/the-65-hr-freelancer-blueprint-how-to-extract-clean-and-monetize-b2b-web-data-on-autopilot): How top-rated data engineers and lead generation specialists build 6-figure consulting operations using automated scraping pipelines.
-- [/blog/google-s-2026-core-algorithm-shift-why-recycled-curated-authority-news-outranks-generic-content](https://bethelmindanalytics.com/blog/google-s-2026-core-algorithm-shift-why-recycled-curated-authority-news-outranks-generic-content): Deep breakdown of EEAT, Information Gain scores, and direct-answer snippets winning top placement on Google AI Overviews and ChatGPT.
-- [/blog/from-lagos-to-silicon-valley-building-a-650-000-499-digital-product-empire-with-cleantech-data](https://bethelmindanalytics.com/blog/from-lagos-to-silicon-valley-building-a-650-000-499-digital-product-empire-with-cleantech-data): Case study on packaging 500+ commercial solar decision-makers into an ultra-high-converting digital asset live on Selar and Gumroad.
-
-## Technical Specifications
-- Anti-Detect Stealth: Native Chrome DevTools Protocol (CDP) injection, Canvas/WebGL noise, WebRTC leak suppression.
-- Email Deliverability: RFC syntax compliance, live DNS MX handshake pinging, catch-all detection.
+## Publications & Authority Insights
+Over 30+ Google-ranked technical breakdowns covering B2B lead generation, anti-detect browser fleets, headless scraping, and high-ticket freelance operations.
