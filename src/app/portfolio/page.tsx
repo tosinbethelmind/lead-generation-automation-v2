@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/home/Footer';
+import MasterNarrativeFunnel from '@/components/home/MasterNarrativeFunnel';
 import { ArrowRight, Globe, MessageSquare, BarChart3, ShieldCheck } from 'lucide-react';
 import { BRAND_IDENTITY } from '@/lib/commerce/brandIdentity';
 
@@ -90,6 +91,7 @@ export default function PortfolioPage() {
           })}
         </div>
       </main>
+      <MasterNarrativeFunnel />
       <Footer />
     </div>
   );

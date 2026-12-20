@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-18T15:14:17.744242+00:00",
+  "synced_at": "2026-12-20T13:43:45.337089+00:00",
   "canonical_links": {
     "website": "https://www.bethelmindanalytics.com",
     "blog_portal": "https://www.bethelmindanalytics.com/blog",
@@ -17,6 +17,7 @@
     "esg_api_docs": "https://esg.bethelmindanalytics.com/docs",
     "b2b_api_docs": "https://api.bethelmindanalytics.com/docs",
     "apify_esg_suite": "https://apify.com/thankful_flatworm/eu-esg-compliance-suite",
+    "huggingface_space": "https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite",
     "telegram_channel": "https://t.me/BethelmindGrowth",
     "all_access_api_key_monthly": "https://selar.com/98i8q790p0",
     "executive_email": "bethelmindrecruit@gmail.com"

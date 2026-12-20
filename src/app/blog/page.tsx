@@ -6,6 +6,7 @@ import { MASTER_PAYOUT } from '@/data/monetizationCatalog';
 import { FeaturedMonetizationVault } from '@/components/blog/FeaturedMonetizationVault';
 import { InteractiveBlogExplorer } from '@/components/blog/InteractiveBlogExplorer';
 import { SmeWebsiteGraderWidget } from '@/components/blog/SmeWebsiteGraderWidget';
+import MasterNarrativeFunnel from '@/components/home/MasterNarrativeFunnel';
 
 export const metadata: Metadata = {
   title: 'B2B Commercial Intelligence & Growth Blog | Bethelmind Digital Solutions',
@@ -86,8 +87,8 @@ export default function BlogIndexPage() {
       className="min-h-screen text-slate-100 selection:bg-amber-400 selection:text-slate-950"
       style={{ background: 'linear-gradient(160deg, #030712 0%, #070a14 40%, #0a0f1e 100%)' }}
     >
-      {/* ─── HERO MASTHEAD ─── */}
-      <section className="relative overflow-hidden pt-16 pb-12 lg:pt-24 lg:pb-16 border-b border-white/5">
+        {/* ─── HERO MASTHEAD ─── */}
+        <section className="relative overflow-hidden pt-16 pb-12 lg:pt-24 lg:pb-16 border-b border-white/5">
         {/* Ambient glow orbs */}
         <div
           className="pointer-events-none absolute -top-40 left-1/4 w-[600px] h-[600px] rounded-full"
@@ -367,6 +368,7 @@ export default function BlogIndexPage() {
             </div>
           </div>
         </section>
+        <MasterNarrativeFunnel />
       </main>
     </div>
   );

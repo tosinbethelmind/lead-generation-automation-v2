@@ -21,6 +21,7 @@ import {
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/home/Footer';
 import ProductApiMatrix, { MatrixFilter } from '@/components/home/ProductApiMatrix';
+import MasterNarrativeFunnel from '@/components/home/MasterNarrativeFunnel';
 import registry from '@/data/consolidated_products_registry.json';
 import { crossSectorPillars, STORE_LINKS } from '@/data/productsCatalog';
 import { BRAND_IDENTITY } from '@/lib/commerce/brandIdentity';
@@ -234,6 +235,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* MASTER PRODUCT NARRATIVE & 3-STEP FUNNEL */}
+        <MasterNarrativeFunnel />
 
         {/* INTERACTIVE PRODUCT & API MATRIX */}
         <ProductApiMatrix activeTab={matrixTab} onTabChange={setMatrixTab} />

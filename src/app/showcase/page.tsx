@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/home/Footer';
 import ProductApiMatrix from '@/components/home/ProductApiMatrix';
+import MasterNarrativeFunnel from '@/components/home/MasterNarrativeFunnel';
 import { syncSummary, STORE_LINKS } from '@/data/productsCatalog';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 
@@ -51,6 +52,7 @@ export default function ShowcasePage() {
           </div>
         </section>
 
+        <MasterNarrativeFunnel />
         <ProductApiMatrix maxItemsPerView={100} />
       </main>
       <Footer />
