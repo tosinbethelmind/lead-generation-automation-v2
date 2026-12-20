@@ -1,15 +1,15 @@
 {
-  "cat_idx": 16,
+  "cat_idx": 9,
   "page_offsets": {
-    "solar-energy": 321,
-    "construction-services": 321,
-    "estate-agents": 321,
-    "doctors-and-clinics": 321,
-    "vehicle-services": 321,
-    "architects": 321,
-    "schools": 321,
-    "hotels": 321,
-    "lawyers": 321,
+    "solar-energy": 322,
+    "construction-services": 322,
+    "estate-agents": 322,
+    "doctors-and-clinics": 322,
+    "vehicle-services": 322,
+    "architects": 322,
+    "schools": 322,
+    "hotels": 322,
+    "lawyers": 322,
     "restaurants": 321,
     "beauty-salons": 321,
     "supermarkets": 321,
@@ -17,11 +17,11 @@
     "event-management": 320,
     "cleaning-services": 320,
     "bakeries": 320,
-    "furniture": 319,
-    "security-services": 319,
-    "printing-services": 319,
-    "courier-services": 319,
-    "travel-agencies": 320,
-    "computer-dealers": 320
+    "furniture": 320,
+    "security-services": 320,
+    "printing-services": 320,
+    "courier-services": 320,
+    "travel-agencies": 321,
+    "computer-dealers": 321
   }
 }
