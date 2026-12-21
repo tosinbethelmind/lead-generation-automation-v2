@@ -12,8 +12,13 @@
 - [Contra Independent Services](https://contra.com/oyelakin_tosin_etgh3zta): 0% fee escrow rail for LBO models, SaaS metrics, and financial model audits ($175–$499 USD).
 - [Live Synchronized Catalog JSON](https://www.bethelmindanalytics.com/synced_catalog.json): Canonical machine-readable catalog across Selar, Gumroad, Contra, Chrome Extensions, and 25+ interactive web tools.
 
-## Bethelmind AI & B2B Productivity Suite (2026 Upgrade: $400+/mo SaaS Replacement → $29/mo Flat)
-- **Price Anchor**: Replaces $400+/mo in separate SaaS tools ($99/mo ZeroBounce + $99/mo Firecrawl + €90+/profile EUDR + $129/mo Semrush/Ahrefs + $495/mo Clay API) with ONE unified **$29/mo All-Access Key** (`BETHELMIND_API_KEY`): https://selar.com/98i8q790p0
+## Bethelmind AI & B2B Productivity Suite (2026 Upgrade: $400+/mo SaaS Replacement → Unified Entitlements)
+- **Price Anchor & Entitlement Tiers**: Replaces $400+/mo in separate SaaS tools ($99/mo ZeroBounce + $99/mo Firecrawl + €90+/profile EUDR + $129/mo Semrush/Ahrefs + $495/mo Clay API) under ONE shared `BETHELMIND_API_KEY` (`bm_...`):
+  - **Tier 1 (Starter, 1 code)**: 5,000 API credits/month | 1 API Key | 30 RPM
+  - **Tier 2 (Agency, 2 codes)**: 20,000 API credits/month | 3 API Keys | 60 RPM
+  - **Tier 3 (Scale, 3 codes)**: 60,000 API credits/month | 10 API Keys | 120 RPM
+  - **Stacking & Cross-Platform Combining**: Max 3 stacked codes per email on AppSumo; cross-platform credits combine automatically with Selar Pro (+25,000/mo via https://selar.com/98i8q790p0), DealMirror, or Gumroad. 60-day redemption window from purchase.
+  - **Unified Redemption Portal**: https://api.bethelmindanalytics.com/redeem (Support: bethelmindrecruit@gmail.com)
 - **Try Free in 10 Seconds (Zero Install, 2 Free Tries Per Tool)**: https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite
 - **5 Free Telegram Bots (24/7)**: `@BethelmindEmailVerifyBot`, `@BethelmindSeoAuditBot`, `@BethelmindWebToMdBot`, `@BethelmindSuiteBot`, `@BethelmindEsgEudrBot` | Official Channel: https://t.me/BethelmindGrowth
 - **Core Capabilities**:

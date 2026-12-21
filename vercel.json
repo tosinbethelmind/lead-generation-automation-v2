@@ -2,6 +2,18 @@
   "framework": "nextjs",
   "cleanUrls": false,
   "ignoreCommand": "git log -1 --pretty=%B | grep -qE 'chore\\((cloud-engine|cloud-harvester)\\):' && exit 0 || exit 1",
+  "redirects": [
+    {
+      "source": "/redeem",
+      "destination": "https://api.bethelmindanalytics.com/redeem",
+      "permanent": false
+    },
+    {
+      "source": "/redeem/:path*",
+      "destination": "https://api.bethelmindanalytics.com/redeem",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/mcp-eudr",
@@ -22,14 +34,6 @@
     {
       "source": "/thank-you",
       "destination": "/thank-you.html"
-    },
-    {
-      "source": "/redeem",
-      "destination": "/redeem.html"
-    },
-    {
-      "source": "/redeem/(.*)",
-      "destination": "/redeem.html"
     },
     {
       "source": "/affiliates",

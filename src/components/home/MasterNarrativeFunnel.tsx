@@ -70,14 +70,15 @@ export default function MasterNarrativeFunnel() {
                 <span>Replace $400+/mo in Fragmented SaaS</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-serif font-bold text-slate-50 tracking-tight mb-4">
-                Start 100% Free. Unlock Unlimited Cloud Scale for{' '}
-                <span className="text-[#F59E0B]">$29/mo</span>.
+                Start 100% Free. Scale Cross-Platform from{' '}
+                <span className="text-[#F59E0B]">$29/mo</span> or Lifetime Tiers.
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 Stop paying $400+/mo across disconnected subscriptions. The{' '}
                 <strong className="text-white">Bethelmind AI &amp; B2B Productivity Suite</strong>{' '}
                 unifies B2B email verification, RAG Web-to-Markdown, GEO/SEO auditing, and EU EUDR
-                compliance behind one <code className="text-[#00F2FE]">BETHELMIND_API_KEY</code>.
+                compliance behind one shared <code className="text-[#00F2FE]">BETHELMIND_API_KEY</code>{' '}
+                (<code className="text-[#00F2FE]">bm_...</code>).
               </p>
             </div>
 
@@ -144,24 +145,34 @@ export default function MasterNarrativeFunnel() {
             <div className="rounded-2xl p-5 bg-[#030712]/80 border border-[#F59E0B]/40 flex flex-col justify-between">
               <div>
                 <div className="text-xs font-mono uppercase tracking-wider text-[#F59E0B] mb-2">
-                  Step 3 • Unlimited Cloud Scale
+                  Step 3 • Unified Entitlements
                 </div>
-                <h3 className="text-lg font-bold text-slate-50 mb-2">Upgrade for $29/mo</h3>
+                <h3 className="text-lg font-bold text-slate-50 mb-2">Selar Pro ($29/mo) &amp; Lifetime Tiers</h3>
                 <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                  10,000 API Requests/mo + Unlimited Web Dashboard with your{' '}
-                  <code className="text-slate-200">BETHELMIND_API_KEY</code>.
+                  Selar Pro adds <strong className="text-slate-200">+25,000 API credits/mo</strong>, or stack up to 3 AppSumo/DealMirror codes (5,000 / 20,000 / 60,000 credits/mo) under one <code className="text-slate-200">bm_...</code> key.
                 </p>
               </div>
-              <a
-                href="https://selar.com/98i8q790p0"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-xs transition-all"
-              >
-                <Zap className="w-4 h-4" />
-                <span>Unlock $29/mo on Selar</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              <div className="flex flex-col gap-2">
+                <a
+                  href="https://selar.com/98i8q790p0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-xs transition-all"
+                >
+                  <Zap className="w-4 h-4" />
+                  <span>Get Selar Pro ($29/mo)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://api.bethelmindanalytics.com/redeem"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-100 font-semibold text-xs transition-all"
+                >
+                  <span>Redeem AppSumo / DealMirror Code</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -193,6 +204,49 @@ export default function MasterNarrativeFunnel() {
           ))}
         </div>
 
+        {/* Unified Cross-Platform Entitlement Tiers */}
+        <div className="rounded-2xl p-6 bg-[#0A0F1D]/85 border border-white/[0.08] space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-lg font-bold text-slate-50">
+                Unified Cross-Platform Entitlement Tiers (AppSumo • DealMirror • Selar • Gumroad)
+              </h3>
+              <p className="text-xs text-slate-400">
+                Max 3 stacked codes per email on AppSumo • 60-day redemption window • Cross-platform credits combine automatically with Selar Pro (+25,000/mo), DealMirror, or Gumroad under one <code className="text-[#00F2FE]">BETHELMIND_API_KEY</code> (<code className="text-[#00F2FE]">bm_...</code>).
+              </p>
+            </div>
+            <a
+              href="https://api.bethelmindanalytics.com/redeem"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-xs shrink-0"
+            >
+              <span>Redeem Code</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+            <div className="p-4 rounded-xl bg-[#030712]/80 border border-white/[0.07]">
+              <div className="text-[#00F2FE] font-bold mb-1">Tier 1 — Starter (1 Code)</div>
+              <div className="text-slate-200">5,000 API credits/month • 1 API Key • 30 RPM</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#030712]/80 border border-white/[0.07]">
+              <div className="text-[#F59E0B] font-bold mb-1">Tier 2 — Agency (2 Codes)</div>
+              <div className="text-slate-200">20,000 API credits/month • 3 API Keys • 60 RPM</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#030712]/80 border border-white/[0.07]">
+              <div className="text-emerald-400 font-bold mb-1">Tier 3 — Scale (3 Codes)</div>
+              <div className="text-slate-200">60,000 API credits/month • 10 API Keys • 120 RPM</div>
+            </div>
+          </div>
+
+          <div className="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06]">
+            <span>Refunds revoke only the refunded code via our unified entitlement engine.</span>
+            <span>Support: <a href="mailto:bethelmindrecruit@gmail.com" className="text-[#00F2FE] hover:underline">bethelmindrecruit@gmail.com</a></span>
+          </div>
+        </div>
+
         <div className="rounded-2xl p-5 bg-[#0A0F1D]/90 border border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-300">
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5 text-[#00F2FE]">
@@ -205,6 +259,14 @@ export default function MasterNarrativeFunnel() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="https://api.bethelmindanalytics.com/redeem"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F59E0B]/15 hover:bg-[#F59E0B]/25 border border-[#F59E0B]/30 text-[#F59E0B]"
+            >
+              <span>Redemption Portal</span>
+            </a>
             <a
               href="https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite"
               target="_blank"
