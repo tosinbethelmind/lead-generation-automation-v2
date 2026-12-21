@@ -4,6 +4,18 @@
   "ignoreCommand": "git log -1 --pretty=%B | grep -qE 'chore\\((cloud-engine|cloud-harvester)\\):' && exit 0 || exit 1",
   "rewrites": [
     {
+      "source": "/mcp-eudr",
+      "destination": "/mcp-eudr.html"
+    },
+    {
+      "source": "/mcp-cbam",
+      "destination": "/mcp-cbam.html"
+    },
+    {
+      "source": "/mcp-b2b-verifier",
+      "destination": "/mcp-b2b-verifier.html"
+    },
+    {
       "source": "/customer-desk",
       "destination": "/static/customer_response_desk.html"
     },

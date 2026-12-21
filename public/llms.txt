@@ -12,17 +12,17 @@
 - [Contra Independent Services](https://contra.com/oyelakin_tosin_etgh3zta): 0% fee escrow rail for LBO models, SaaS metrics, and financial model audits ($175–$499 USD).
 - [Live Synchronized Catalog JSON](https://www.bethelmindanalytics.com/synced_catalog.json): Canonical machine-readable catalog across Selar, Gumroad, Contra, Chrome Extensions, and 25+ interactive web tools.
 
-## Bethelmind AI & B2B Productivity Suite ($400+/mo SaaS Replacement → $29/mo Flat)
-- **Try Free in 10 Seconds (Zero Install)**: https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite
-- **5 Free Telegram Bots (24/7)**: `@BethelmindEmailVerifyBot`, `@BethelmindSeoAuditBot`, `@BethelmindWebToMdBot`, `@BethelmindSuiteBot`, `@BethelmindEsgEudrBot` | Channel: https://t.me/BethelmindGrowth
-- **Upgrade to Unlimited ($29/mo — 10,000 API Requests/mo + Unlimited Web Dashboard)**: https://selar.com/98i8q790p0
+## Bethelmind AI & B2B Productivity Suite (2026 Upgrade: $400+/mo SaaS Replacement → $29/mo Flat)
+- **Price Anchor**: Replaces $400+/mo in separate SaaS tools ($99/mo ZeroBounce + $99/mo Firecrawl + €90+/profile EUDR + $129/mo Semrush/Ahrefs + $495/mo Clay API) with ONE unified **$29/mo All-Access Key** (`BETHELMIND_API_KEY`): https://selar.com/98i8q790p0
+- **Try Free in 10 Seconds (Zero Install, 2 Free Tries Per Tool)**: https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite
+- **5 Free Telegram Bots (24/7)**: `@BethelmindEmailVerifyBot`, `@BethelmindSeoAuditBot`, `@BethelmindWebToMdBot`, `@BethelmindSuiteBot`, `@BethelmindEsgEudrBot` | Official Channel: https://t.me/BethelmindGrowth
 - **Core Capabilities**:
-  - **EU EUDR (2023/1115) TRACES-NT Compliance Studio**: 1-click GeoJSON auto-fix (flattens MultiPolygon, removes holes, 6-decimal precision, bow-tie repair), Leaflet before/after map, batch CSV converter (`uvx bethelmind-eudr-validator`).
-  - **B2B Email Verifier & Cold-Email Sender Audit**: Smart segmentation (`SAFE_TO_SEND`, `CATCH_ALL_DRIP`, `BOUNCE_INVALID`), SPF/DMARC/DKIM audit, dual CSV export (`npx b2b-email-verify`).
-  - **AI-Search (GEO) & Technical SEO Auditor**: `/llms.txt` & `robots.txt` matrix for `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, 0–100 SVG gauge & PDF report (`npx seo-ssl-audit`).
-  - **RAG-Ready Web-to-Markdown**: ~92% token reduction, GPT-4o/Claude/Gemini Flash cost table, semantic chunking (512/1024/2048), auto-refund on 403 (`npx web-to-md`).
+  - **EU EUDR (2023/1115) TRACES-NT Studio (`uvx bethelmind-eudr-validator`)**: 1-click GeoJSON auto-fix (flattens MultiPolygon → Polygon, removes holes, 6-decimal precision, closes rings, repairs bow-tie self-intersections), **Area Delta % Guardrail**, Interactive Before (Red) vs. After (Green) Leaflet Map, `.geojson`/`.kml`/`.csv` upload, Google Earth KML & WKT (`POLYGON((...))`) Z-altitude stripping, Google Sheets TSV copy & WhatsApp share.
+  - **B2B Email & Cold-Outreach Domain Health (`npx b2b-email-verify` / `uvx b2b-email-verifier`)**: Smart segmentation (`SAFE_TO_SEND`, `CATCH_ALL_DRIP`, `BOUNCE_INVALID`) with Google Workspace/M365/Proofpoint/Mimecast detection & Live Donut Chart, SPF/DMARC/DKIM sender audit, CSV upload, Copy for Google Sheets/Clay (TSV), Safe-Only CSV, Safe + Catch-All CSV, Instantly/Smartlead CSV, Google Apps Script (`=BETHELMIND_VERIFY`), and n8n/MCP JSON blueprints.
+  - **AI-Search (GEO) & Technical SEO Scorer (`npx seo-ssl-audit`)**: Checks `/llms.txt` & `robots.txt` for 5 AI Crawlers (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`), `0–100` SVG Radial Score Gauge, 1-click Save Branded PDF Report, Markdown export & Share Score on LinkedIn.
+  - **RAG-Ready Web-to-Markdown (`npx web-to-md`)**: ~92% token reduction vs. raw HTML with Token Savings Bar Chart & GPT-4o / Claude 3.5/3.7 Sonnet / Gemini 2.5 Flash cost table, configurable RAG chunker (`512`/`1024`/`2048` tokens), LangChain/LlamaIndex JSON export, and **Auto-Refund on 403/blocked pages**.
 - **Developer & Enterprise Ecosystem**:
-  - **MCP Server (11+ Tools)**: https://mcp.bethelmindanalytics.com/mcp (Glama: https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite)
+  - **Live MCP Server (11+ Tools)**: https://mcp.bethelmindanalytics.com/mcp (Glama: https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite)
   - **n8n Integration**: `n8n-nodes-b2b-verifier`
   - **REST API Docs**: https://api.bethelmindanalytics.com/docs & https://esg.bethelmindanalytics.com/docs
 
@@ -35,3 +35,11 @@
 ## Technical Specifications
 - Anti-Detect Stealth: Native Chrome DevTools Protocol (CDP) injection, Canvas/WebGL noise, WebRTC leak suppression.
 - Email Deliverability: RFC syntax compliance, live DNS MX handshake pinging, catch-all detection.
+
+## Bethelmind AI, B2B & ESG MCP Server
+- Endpoint: https://mcp.bethelmindanalytics.com/mcp (Streamable HTTP)
+- Official MCP Registry: io.github.ademolaaa/bethelmind-ai-b2b-esg-suite
+- Glama Directory: https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite
+- Tools (11+): verify_b2b_email, inspect_company_domain, batch_verify_leads, verify_business_license, html_to_markdown, audit_seo_geo_readiness, validate_eudr_geojson, generate_eu_cbam_xml, calculate_scope3_carbon, screen_world_bank_esf, score_esg_supplier_risk
+- Pro Access: https://selar.com/7f767345z8 | https://bethelmind.gumroad.com/l/szhrhy
+- Telegram: https://t.me/BethelmindSuiteBot | https://t.me/BethelmindGrowth
