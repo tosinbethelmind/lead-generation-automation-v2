@@ -16,6 +16,10 @@
   ],
   "rewrites": [
     {
+      "source": "/mcp-analytics",
+      "destination": "/mcp-analytics.html"
+    },
+    {
       "source": "/mcp-eudr",
       "destination": "/mcp-eudr.html"
     },

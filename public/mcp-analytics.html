@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Analytics Dashboard | Bethelmind AI &amp; ESG Suite</title>
+  <meta name="description" content="Live telemetry, endpoint health, and catalog synchronization dashboard for the Bethelmind AI &amp; ESG MCP Server (11+ tools, EUDR, CBAM, B2B Email Verifier)." />
+  <link rel="canonical" href="https://www.bethelmindanalytics.com/mcp-analytics" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bethelmind MCP Analytics Dashboard",
+    "url": "https://www.bethelmindanalytics.com/mcp-analytics",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "provider": {
+      "@type": "Organization",
+      "name": "Bethelmind Digital Solutions",
+      "url": "https://www.bethelmindanalytics.com"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1624;
+      --surface-elevated: #161f33;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #38bdf8;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #111c33 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--gold-soft); border: 1px solid rgba(234, 179, 8, 0.4);
+      display: grid; place-items: center; font-weight: 800; color: var(--gold);
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.875rem; color: var(--muted); }
+    .nav a {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); transition: 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); border-color: rgba(234, 179, 8, 0.45); }
+    .hero {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 20px; margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem;
+      font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--emerald-soft); color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3); margin-bottom: 12px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); max-width: 680px; margin-top: 8px; font-size: 0.975rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+      border-radius: 10px; font-weight: 600; font-size: 0.875rem; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-primary { background: var(--gold); color: #090d16; border-color: var(--gold); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .card-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .card-value { font-size: 1.9rem; font-weight: 800; margin-top: 6px; color: var(--text); }
+    .card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .section-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 10px; background: var(--surface-elevated);
+      border: 1px solid var(--border); font-size: 0.875rem;
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem; color: var(--cyan); word-break: break-all;
+    }
+    .status-tag {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--emerald-soft); color: var(--emerald); white-space: nowrap;
+    }
+    .status-tag.warn { background: var(--gold-soft); color: var(--gold); }
+    .status-tag.err { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .footer {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">BM</div>
+        <div>
+          <div style="font-weight:700;">Bethelmind Digital Solutions</div>
+          <div style="font-size:0.78rem;color:var(--muted);">CAC Reg: 9912717 • MCP &amp; API Telemetry</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/mcp-eudr">MCP EUDR</a>
+        <a href="/mcp-cbam">MCP CBAM</a>
+        <a href="/mcp-b2b-verifier">MCP B2B Verifier</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="pill"><span class="dot"></span> Live Synced Telemetry</div>
+        <h1>MCP Analytics Dashboard</h1>
+        <p class="subtitle">
+          Real-time distribution, connector endpoints, and cross-platform catalog sync metrics for the
+          Bethelmind AI, B2B Verification &amp; EU ESG/EUDR MCP Server.
+        </p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="refreshBtn" type="button">Refresh Live Metrics</button>
+        <a class="btn" href="https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite" target="_blank" rel="noopener">Glama Connector</a>
+        <a class="btn" href="https://api.bethelmindanalytics.com/docs" target="_blank" rel="noopener">REST API Docs</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-label">MCP Servers</div>
+        <div class="card-value" id="mcpCount">--</div>
+        <div class="card-sub">Live Model Context Protocol endpoints</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Zyla APIs</div>
+        <div class="card-value" id="zylaCount">--</div>
+        <div class="card-sub">B2B + ESG published microservices</div>
+      </div>
+      <div class="card">
+        <div class="card-label">RapidAPI + Apify</div>
+        <div class="card-value" id="rapidApifyCount">--</div>
+        <div class="card-sub">RapidAPI endpoints &amp; Apify actors</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Selar &amp; Cross-Linked</div>
+        <div class="card-value" id="catalogCount">--</div>
+        <div class="card-sub" id="syncTimeSub">Loading sync timestamp...</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="section-title">MCP Endpoints &amp; AI Discovery</div>
+        <div class="list">
+          <div class="list-item">
+            <div>
+              <div style="font-weight:600;">Primary MCP Streamable HTTP</div>
+              <div class="code">https://mcp.bethelmindanalytics.com/mcp</div>
+            </div>
+            <span class="status-tag">Active</span>
+          </div>
+          <div class="list-item">
+            <div>
+              <div style="font-weight:600;">Glama Public Connector</div>
+              <div class="code" id="glamaUrl">https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite</div>
+            </div>
+            <span class="status-tag">Verified</span>
+          </div>
+          <div class="list-item">
+            <div>
+              <div style="font-weight:600;">Unified Entitlement &amp; Redeem</div>
+              <div class="code">https://api.bethelmindanalytics.com/redeem</div>
+            </div>
+            <span class="status-tag">Live</span>
+          </div>
+          <div class="list-item">
+            <div>
+              <div style="font-weight:600;">AI Agent Index (GEO)</div>
+              <div class="code">https://www.bethelmindanalytics.com/llms.txt</div>
+            </div>
+            <a class="status-tag" href="/llms.txt">Open</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Dedicated MCP Landing Pages</div>
+        <div class="list">
+          <a class="list-item" href="/mcp-eudr">
+            <div>
+              <div style="font-weight:600;">EU EUDR (2023/1115) GeoJSON &amp; TRACES-NT MCP</div>
+              <div class="code">/mcp-eudr</div>
+            </div>
+            <span class="status-tag">HTTP 200</span>
+          </a>
+          <a class="list-item" href="/mcp-cbam">
+            <div>
+              <div style="font-weight:600;">EU CBAM Carbon Border Compliance MCP</div>
+              <div class="code">/mcp-cbam</div>
+            </div>
+            <span class="status-tag">HTTP 200</span>
+          </a>
+          <a class="list-item" href="/mcp-b2b-verifier">
+            <div>
+              <div style="font-weight:600;">B2B Email Verifier &amp; Lead Enrichment MCP</div>
+              <div class="code">/mcp-b2b-verifier</div>
+            </div>
+            <span class="status-tag">HTTP 200</span>
+          </a>
+          <a class="list-item" href="https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite" target="_blank" rel="noopener">
+            <div>
+              <div style="font-weight:600;">Interactive Web Studio (2 Free Tries)</div>
+              <div class="code">huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite</div>
+            </div>
+            <span class="status-tag warn">Try Free</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Live Synced Platform Breakdown</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Endpoint / Feed</th>
+              <th>Status</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="telemetryBody">
+            <tr>
+              <td class="code">/api/platforms/sync?refresh=true</td>
+              <td><span class="status-tag warn">Loading</span></td>
+              <td>Fetching live catalog summary...</td>
+            </tr>
+            <tr>
+              <td class="code">/api/customer-response/sync-status</td>
+              <td><span class="status-tag warn">Loading</span></td>
+              <td>Fetching customer response desk sync status...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Bethelmind Digital Solutions • Support: bethelmindrecruit@gmail.com</div>
+      <div><a href="https://esg.bethelmindanalytics.com/docs" target="_blank" rel="noopener">ESG API Docs</a> • <a href="https://api.bethelmindanalytics.com/docs" target="_blank" rel="noopener">B2B API Docs</a></div>
+    </footer>
+  </div>
+
+  <script>
+    async function loadTelemetry() {
+      const tbody = document.getElementById("telemetryBody");
+      const rows = [];
+
+      try {
+        const res = await fetch("/api/platforms/sync?refresh=true");
+        const data = await res.json();
+        const s = data.summary || {};
+
+        document.getElementById("mcpCount").textContent = s.mcp_servers ?? "--";
+        document.getElementById("zylaCount").textContent = s.zyla_apis ?? "--";
+        const rapid = Number(s.rapidapi_apis || 0);
+        const apify = Number(s.apify_actors || 0);
+        document.getElementById("rapidApifyCount").textContent = (rapid || apify) ? `${rapid} + ${apify}` : "--";
+        document.getElementById("catalogCount").textContent = s.cross_linked_total ?? s.selar_products ?? "--";
+
+        if (data.canonical_links && data.canonical_links.glama_mcp_connector) {
+          document.getElementById("glamaUrl").textContent = data.canonical_links.glama_mcp_connector;
+        }
+
+        rows.push(`<tr>
+          <td class="code">/api/platforms/sync?refresh=true</td>
+          <td><span class="status-tag">HTTP ${res.status}</span></td>
+          <td>Selar: ${s.selar_products ?? "--"} | Gumroad: ${s.gumroad_products ?? "--"} | Chrome Ext: ${s.chrome_extensions ?? "--"} | Web Tools: ${s.web_tools ?? "--"}</td>
+        </tr>`);
+      } catch (err) {
+        rows.push(`<tr>
+          <td class="code">/api/platforms/sync?refresh=true</td>
+          <td><span class="status-tag err">Error</span></td>
+          <td>Unable to load live platform sync feed.</td>
+        </tr>`);
+      }
+
+      try {
+        const res2 = await fetch("/api/customer-response/sync-status");
+        const data2 = await res2.json();
+        const sync = data2.sync || {};
+        document.getElementById("syncTimeSub").textContent = sync.last_sync_at
+          ? `Last sync: ${sync.last_sync_at}`
+          : "Customer desk sync active";
+
+        rows.push(`<tr>
+          <td class="code">/api/customer-response/sync-status</td>
+          <td><span class="status-tag">HTTP ${res2.status}</span></td>
+          <td>Catalog items: ${sync.catalog_products_count ?? "--"} | Verified links: ${sync.verified_links_count ?? "--"}</td>
+        </tr>`);
+      } catch (err) {
+        document.getElementById("syncTimeSub").textContent = "Sync status unavailable";
+        rows.push(`<tr>
+          <td class="code">/api/customer-response/sync-status</td>
+          <td><span class="status-tag err">Error</span></td>
+          <td>Unable to load customer desk sync status.</td>
+        </tr>`);
+      }
+
+      tbody.innerHTML = rows.join("");
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", loadTelemetry);
+    loadTelemetry();
+  </script>
+</body>
+</html>
