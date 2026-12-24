@@ -43,3 +43,13 @@ output_apk
 output_apk_latest
 data/dossiers/**
 data/traffic-queue/**
+archive
+factory_delivery_pack
+agency-agents
+video
+docs
+handover_bundle
+sessions
+huggingface
+templates
+cloud
