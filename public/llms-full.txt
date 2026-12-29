@@ -16,7 +16,7 @@
   * https://www.bethelmindanalytics.com/tools/web-to-markdown-for-rag
 - B2B REST API Docs: https://api.bethelmindanalytics.com/docs
 - ESG OpenAPI 3.1 Docs (20 paths): https://esg.bethelmindanalytics.com/docs
-- Remote MCP Endpoint (Streamable HTTP, 11 tools): https://mcp.bethelmindanalytics.com/mcp
+- Remote MCP Endpoint (Streamable HTTP, 11 tools · 5,905 bytes · ~1,476 tokens total (~134 tokens/tool)): https://mcp.bethelmindanalytics.com/mcp
 - Pro API Checkout ($29/mo): https://selar.com/98i8q790p0
 - AppSumo / DealMirror Redemption: https://api.bethelmindanalytics.com/redeem
 
@@ -53,17 +53,18 @@
 5. `audit_seo_geo_readiness(url, api_key="")`
    - Checks TLS, meta/OG, robots.txt, sitemap.xml, `/llms.txt` with SSRF blocklist & safe redirect guards.
 6. `validate_eudr_geojson(geojson, commodity, auto_repair=true, api_key="")`
-   - Checks ring closure, self-intersection repair, >=6 decimal precision for EU TRACES NT, `cattle = Point`, 25 MB guard.
+   - Regulation (EU) 2025/2650 deadlines: Large & Medium Operators December 30, 2026; Micro & Small Enterprises (SMEs) June 30, 2027.
+   - Checks ring closure, self-intersection repair, >=6 decimal precision for EU TRACES NT, plots `> 4 ha` require Polygon, `<= 4 ha` allow Point, `cattle = Point`, 25 MB guard.
    - Explicitly returns `deforestation_screening_performed: false`.
-7. `generate_eu_cbam_xml(emitter_id, cn_code, embedded_emissions_tco2e, api_key="")`
+7. `generate_eu_cbam_xml(emitter_id, cn_code, embedded_emissions_tco2e, reporting_period="", declarant_eori="", goods_mass_tonnes=None, carbon_price_paid_origin_eur=None, eu_ets_price_eur_per_tco2e=70.0, api_key="")`
    - Starter XML payload (`payload_type: "starter_cbam_snippet"`). Normalizes 8-digit CN codes, rejects negative emissions, rounds to 4 decimals.
+   - Optional 2026+ definitive-phase fields: `reporting_period`, `declarant_eori`, `goods_mass_tonnes` (auto-computes `SpecificEmbeddedEmissions` in `tCO2e/t`), `carbon_price_paid_origin_eur`, and `eu_ets_price_eur_per_tco2e` (indicative reference benchmark default `€70.00`). Verify official weekly EU ETS prices before filing.
    - Redacts any `bm_*` token accidentally passed in `cn_code` as `[REDACTED_TOKEN]`.
 8. `calculate_scope3_carbon(spend_usd, category, region="GLOBAL", api_key="")`
-   - 7 categories × 7 regional multipliers; rejects negative spend and unknown category/region.
+   - 7 categories x 7 regional multipliers; rejects negative spend and unknown category/region.
 9. `screen_world_bank_esf(project_name, country, sector, esia_text, framework_profile="BOTH", api_key="")`
-   - Returns separate `WB ESF (ESS1–10)` and `IFC PS (PS1–8)` 4-state applicability matrices + `AfDB ISS` / `EBRD PR` crosswalk.
+   - Forwards `assessment_id`, `review_status`, `confidence_level`, `executive_brief` (`HOLD_INSUFFICIENT_EVIDENCE` on `<1,200` chars), `wb_esf_matrix`, `ifc_ps_matrix`, `contradictions_detected`, `consent_evidence_audit`, `prompt_injection_audit`, and `certification_refused`.
    - Negation-aware controls (`"No RAP"`, `"no LMP"`, `"no BMP"` flagged as gaps).
-   - Texts under 1,200 chars with no triggered findings return `HOLD_INSUFFICIENT_EVIDENCE` (`LOW` confidence).
 
 ## 5. Independent External Audits & Benchmarks
 - Qualys SSL Labs: A+ on both `esg.bethelmindanalytics.com` and `mcp.bethelmindanalytics.com`.

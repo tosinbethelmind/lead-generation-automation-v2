@@ -58,6 +58,18 @@ export default function EsgPage() {
             <strong>Important Scope Disclosure (ISEP / IAIA 2025–2026):</strong> All ESIA, EUDR, and CBAM outputs are{" "}
             <strong>AI-assisted / rule-based preliminary screenings</strong> — NOT World Bank, IFC, AfDB, or EU institutional approval or certification. Qualified human specialist review and sign-off remain mandatory.
           </div>
+
+          <div className="rounded-xl border border-teal-400/30 bg-teal-950/20 p-4 text-xs text-teal-100 max-w-3xl leading-relaxed space-y-1">
+            <div>
+              <strong>EU EUDR Deadlines — Regulation (EU) 2025/2650:</strong> Large &amp; Medium Operators:{" "}
+              <strong>December 30, 2026</strong> &bull; Micro &amp; Small Enterprises (SMEs):{" "}
+              <strong>June 30, 2027</strong>.
+            </div>
+            <div className="text-teal-200/90">
+              Geometry rule: plots <code>&gt; 4 ha</code> require Polygon; <code>&lt;= 4 ha</code> allow Point;{" "}
+              <code>cattle = Point</code>. Geometry/schema check only (<code>deforestation_screening_performed: false</code>).
+            </div>
+          </div>
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -70,16 +82,44 @@ export default function EsgPage() {
               <li>Stub-document guard: inputs under <code>1,200</code> chars return <code>HOLD_INSUFFICIENT_EVIDENCE</code> (LOW confidence).</li>
               <li>Exports editable <strong>ESMP/ESAP <code>.docx</code></strong> (indicative USD costs + EPC clauses) &amp; <strong>4-sheet GRM <code>.xlsx</code></strong>.</li>
             </ul>
+            <div className="pt-2 flex flex-wrap gap-2 text-xs">
+              <a
+                href="https://tosinoye-bethelmind-ai-b2b-suite.static.hf.space/samples/Bethelmind_WB_ESF_4Sheet_GRM_Template_2026.xlsx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-teal-500/15 border border-teal-400/30 text-teal-200 hover:bg-teal-500/25 font-medium"
+              >
+                Download 4-Sheet GRM Workbook (.xlsx) &rarr;
+              </a>
+              <a
+                href="https://tosinoye-bethelmind-ai-b2b-suite.static.hf.space/samples/Bethelmind_Sample_ESMP_ESAP_Matrix.docx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-teal-500/15 border border-teal-400/30 text-teal-200 hover:bg-teal-500/25 font-medium"
+              >
+                Download Sample ESMP/ESAP Matrix (.docx) &rarr;
+              </a>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-[#0A0F1D] p-6 space-y-3">
             <h2 className="text-lg font-bold text-[#F59E0B]">EU EUDR TRACES NT, CBAM XML &amp; Scope 3</h2>
             <ul className="space-y-2 text-sm text-slate-300 list-disc pl-5">
-              <li><strong>EUDR GeoJSON Validator:</strong> Ring closure, self-intersection auto-repair, 6-decimal check, <code>cattle = Point</code>, 25 MB guard. Clearly returns <code>deforestation_screening_performed: false</code>.</li>
-              <li><strong>EU CBAM XML Starter:</strong> Validates emitter ID, &gt;=0 emissions (4-decimal rounding), normalized 8-digit CN codes (<code>starter_cbam_snippet</code>).</li>
+              <li><strong>EUDR GeoJSON Validator (Reg. (EU) 2025/2650):</strong> Ring closure, self-intersection auto-repair, 6-decimal check, <code>&gt; 4 ha</code> Polygon / <code>&lt;= 4 ha</code> Point / <code>cattle = Point</code>, 25 MB guard. Clearly returns <code>deforestation_screening_performed: false</code>.</li>
+              <li><strong>EU CBAM XML Starter (2026+ Definitive Phase):</strong> Validates emitter ID, &gt;=0 emissions (4-decimal rounding), normalized 8-digit CN codes (<code>starter_cbam_snippet</code>), plus optional <code>reporting_period</code>, <code>declarant_eori</code>, <code>goods_mass_tonnes</code> (auto-computes <code>SpecificEmbeddedEmissions</code> in <code>tCO2e/t</code>), <code>carbon_price_paid_origin_eur</code>, and <code>eu_ets_price_eur_per_tco2e</code> (default benchmark <code>€70.00</code>). Verify official weekly EU ETS prices before filing.</li>
               <li><strong>Scope 3 Carbon:</strong> 7 category base factors &times; 7 regional multipliers; rejects negative spend &amp; unknown categories.</li>
               <li><strong>Audited Live:</strong> Muse Automations Round 1 &amp; Round 2 both re-verified live (0 key leaks).</li>
             </ul>
+            <div className="pt-2 flex flex-wrap gap-2 text-xs">
+              <a
+                href="https://tosinoye-bethelmind-ai-b2b-suite.static.hf.space/samples/eudr_plain_english_summary.txt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-[#F59E0B]/15 border border-[#F59E0B]/30 text-amber-200 hover:bg-[#F59E0B]/25 font-medium"
+              >
+                Download Plain-English EUDR Summary (.txt) &rarr;
+              </a>
+            </div>
           </div>
         </section>
 

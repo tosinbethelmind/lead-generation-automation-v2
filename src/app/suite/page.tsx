@@ -51,7 +51,9 @@ export default function SuitePage() {
             </span>
             <div>
               <div className="font-bold text-sm">Bethelmind API &amp; MCP Suite</div>
-              <div className="text-xs text-slate-400 font-mono">Qualys SSL Labs A+ &bull; 11 Remote MCP Tools</div>
+              <div className="text-xs text-slate-400 font-mono">
+                Qualys SSL Labs A+ &bull; 11 tools &middot; 5,905 bytes &middot; ~1,476 tokens total (~134 tokens/tool)
+              </div>
             </div>
           </div>
           <nav className="flex items-center gap-4 text-xs font-semibold text-slate-300">
@@ -176,6 +178,24 @@ export default function SuitePage() {
             </span>
           </div>
           <SuiteClient mode="samples" />
+          <div className="pt-2 flex flex-wrap gap-3 text-xs border-t border-white/10">
+            <a
+              href="https://tosinoye-bethelmind-ai-b2b-suite.static.hf.space/samples/b2b_email_output_sample.csv"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-lg bg-[#F59E0B]/15 border border-[#F59E0B]/30 text-amber-200 hover:bg-[#F59E0B]/25 font-medium"
+            >
+              Download Excel B2B Email Output (.csv) &rarr;
+            </a>
+            <a
+              href="https://tosinoye-bethelmind-ai-b2b-suite.static.hf.space/samples/seo_audit_summary_sample.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-lg bg-[#00F2FE]/15 border border-[#00F2FE]/30 text-sky-200 hover:bg-[#00F2FE]/25 font-medium"
+            >
+              Download Readable SEO Audit Summary (.md) &rarr;
+            </a>
+          </div>
         </section>
 
         {/* External Audits & Privacy/SLA */}

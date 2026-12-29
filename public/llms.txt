@@ -14,7 +14,7 @@
 - [Web-to-Markdown for RAG](https://www.bethelmindanalytics.com/tools/web-to-markdown-for-rag): Strips scripts, styles, navs, and cookie banners with SSRF protection.
 
 ## Live Technical Endpoints & Sandboxes
-- Remote MCP Server (Streamable HTTP, 11 tools): https://mcp.bethelmindanalytics.com/mcp
+- Remote MCP Server (Streamable HTTP, 11 tools · 5,905 bytes · ~1,476 tokens total (~134 tokens/tool)): https://mcp.bethelmindanalytics.com/mcp
 - B2B API Docs: https://api.bethelmindanalytics.com/docs
 - ESG OpenAPI Docs (20 paths): https://esg.bethelmindanalytics.com/docs
 - B2B & AI-Agent Sandbox (Hugging Face): https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite

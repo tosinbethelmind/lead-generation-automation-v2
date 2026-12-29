@@ -35,14 +35,15 @@ export default function ToolPage() {
         accentHex: "#2DD4BF",
         h1: "EU CBAM XML Starter Generator & CN-8 Validator",
         directAnswer:
-          "Bethelmind's EU CBAM XML Generator produces a clean starter XML snippet (starter_cbam_snippet) after validating non-empty emitter IDs, non-negative embedded emissions rounded to 4 decimals, and normalized 8-digit EU CN codes (stripping spaces and dots like 7208 51 00 to 72085100). Add reporting period, declarant EORI, and mass fields before final EU registry filing.",
+          "Bethelmind's EU CBAM XML Generator produces a clean starter XML snippet (starter_cbam_snippet) with normalized 8-digit CN codes, 4-decimal emissions, and 2026+ definitive-phase optional fields (reporting_period, declarant_eori, goods_mass_tonnes auto-computing SpecificEmbeddedEmissions in tCO2e/t, carbon_price_paid_origin_eur, and indicative €70.00 default eu_ets_price_eur_per_tco2e). Starter snippet & indicative estimate only — verify official weekly EU ETS prices before filing.",
         sandboxUrl: "https://huggingface.co/spaces/tosinoye/bethelmind-esg-safeguard-pro",
         endpointText: "https://mcp.bethelmindanalytics.com/mcp (generate_eu_cbam_xml)",
         specs: [
           { label: "CN-8 normalization", detail: "Converts '7208 51 00' and '7208.51.00' cleanly to '72085100'." },
+          { label: "2026+ definitive fields", detail: "Optional reporting_period, declarant_eori, and goods_mass_tonnes (auto-computes SpecificEmbeddedEmissions in tCO2e/t)." },
+          { label: "Carbon & ETS pricing", detail: "Supports carbon_price_paid_origin_eur and eu_ets_price_eur_per_tco2e (indicative reference benchmark default €70.00)." },
           { label: "Negative emission guard", detail: "Rejects embedded_emissions_tco2e < 0 with a clear validation error." },
-          { label: "XML escaping", detail: "Safely escapes &, <, >, and quotes in emitter_id." },
-          { label: "Token redaction", detail: "Masks accidental bm_* tokens inside cn_code errors as [REDACTED_TOKEN]." },
+          { label: "XML escaping & redaction", detail: "Escapes &, <, >, quotes in emitter_id and masks accidental bm_* tokens as [REDACTED_TOKEN]." },
         ],
         faqs: [
           {
