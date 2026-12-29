@@ -43,6 +43,7 @@ output_apk
 output_apk_latest
 data/dossiers/**
 data/traffic-queue/**
+_archive
 archive
 factory_delivery_pack
 agency-agents

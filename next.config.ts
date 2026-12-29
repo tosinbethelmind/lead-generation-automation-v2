@@ -174,6 +174,31 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/academic-research',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/academic-research/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/foods',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/foods/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/home',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/demo',
         destination: '/walkthrough',
         permanent: true,
