@@ -8,6 +8,12 @@
 - B2B Growth, SEO/GEO & AI-Agent Suite: https://www.bethelmindanalytics.com/suite
 - EU ESG & WB ESF / IFC PS Safeguards: https://www.bethelmindanalytics.com/esg
 - Full Integrations & Marketplace Index: https://www.bethelmindanalytics.com/integrations
+- Dedicated Tool Pages:
+  * https://www.bethelmindanalytics.com/tools/eudr-geojson-validator
+  * https://www.bethelmindanalytics.com/tools/eu-cbam-xml-generator
+  * https://www.bethelmindanalytics.com/tools/wb-esf-esia-checklist
+  * https://www.bethelmindanalytics.com/tools/b2b-email-mx-spf-dmarc-checker
+  * https://www.bethelmindanalytics.com/tools/web-to-markdown-for-rag
 - B2B REST API Docs: https://api.bethelmindanalytics.com/docs
 - ESG OpenAPI 3.1 Docs (20 paths): https://esg.bethelmindanalytics.com/docs
 - Remote MCP Endpoint (Streamable HTTP, 11 tools): https://mcp.bethelmindanalytics.com/mcp

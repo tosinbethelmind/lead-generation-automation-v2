@@ -6,6 +6,13 @@
 - [B2B Growth, SEO/GEO & AI-Agent Suite](https://www.bethelmindanalytics.com/suite): 5-layer B2B email verification (RFC-5322, disposable check, live DNS MX, SPF/DMARC policy parsing, no-MX detection), SSRF-safe SEO/GEO readiness audits, and RAG-ready Web-to-Markdown.
 - [EU ESG & WB ESF / IFC PS Safeguards](https://www.bethelmindanalytics.com/esg): Rule-based pre-screening for World Bank ESF (ESS1–10), IFC PS (PS1–8), AfDB ISS, EBRD PR, EU EUDR TRACES NT GeoJSON, EU CBAM XML starter snippets, and Scope 3 Carbon.
 
+## Dedicated Tool Pages
+- [EU EUDR GeoJSON Validator](https://www.bethelmindanalytics.com/tools/eudr-geojson-validator): Polygon ring closure, self-intersection repair, 6-decimal check (`deforestation_screening_performed: false`).
+- [EU CBAM XML Starter Generator](https://www.bethelmindanalytics.com/tools/eu-cbam-xml-generator): Generates `starter_cbam_snippet` with normalized 8-digit CN codes and 4-decimal rounding.
+- [WB ESF & IFC PS ESIA Pre-Screener](https://www.bethelmindanalytics.com/tools/wb-esf-esia-checklist): Preliminary rule-based ESS1–10 & PS1–8 gap detection (`HOLD_INSUFFICIENT_EVIDENCE` under 1,200 chars).
+- [5-Layer B2B Email Verifier](https://www.bethelmindanalytics.com/tools/b2b-email-mx-spf-dmarc-checker): RFC-5322, live DNS MX, SPF/DMARC policies, and `is_corporate: false` / `no MX record found` detection.
+- [Web-to-Markdown for RAG](https://www.bethelmindanalytics.com/tools/web-to-markdown-for-rag): Strips scripts, styles, navs, and cookie banners with SSRF protection.
+
 ## Live Technical Endpoints & Sandboxes
 - Remote MCP Server (Streamable HTTP, 11 tools): https://mcp.bethelmindanalytics.com/mcp
 - B2B API Docs: https://api.bethelmindanalytics.com/docs

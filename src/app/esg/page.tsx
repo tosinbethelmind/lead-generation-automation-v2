@@ -101,6 +101,46 @@ export default function EsgPage() {
           </div>
         </section>
 
+        {/* Dedicated ESG Tool Pages (Hub-and-Spoke Silo) */}
+        <section className="rounded-2xl border border-white/10 bg-[#0A0F1D] p-6 space-y-4">
+          <h2 className="text-lg font-bold">Dedicated ESG &amp; Safeguards Tool Guides</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a
+              href="/tools/eudr-geojson-validator"
+              className="rounded-xl border border-white/10 bg-[#030712] p-4 hover:border-teal-400/50 transition space-y-1"
+            >
+              <div className="text-sm font-bold text-teal-300">
+                EU EUDR TRACES NT GeoJSON Validator &rarr;
+              </div>
+              <p className="text-xs text-slate-400">
+                Auto-repair ring closure, self-intersections, and 6-decimal precision (deforestation_screening_performed: false).
+              </p>
+            </a>
+            <a
+              href="/tools/eu-cbam-xml-generator"
+              className="rounded-xl border border-white/10 bg-[#030712] p-4 hover:border-[#F59E0B]/50 transition space-y-1"
+            >
+              <div className="text-sm font-bold text-[#F59E0B]">
+                EU CBAM XML Starter Generator &rarr;
+              </div>
+              <p className="text-xs text-slate-400">
+                Generate starter_cbam_snippet XML with normalized 8-digit CN codes and 4-decimal emission rounding.
+              </p>
+            </a>
+            <a
+              href="/tools/wb-esf-esia-checklist"
+              className="rounded-xl border border-white/10 bg-[#030712] p-4 hover:border-sky-400/50 transition space-y-1"
+            >
+              <div className="text-sm font-bold text-sky-300">
+                WB ESF &amp; IFC PS ESIA Pre-Screener &rarr;
+              </div>
+              <p className="text-xs text-slate-400">
+                Negation-aware ESS1&ndash;10 &amp; PS1&ndash;8 gap checks with ESMP .docx and 4-sheet GRM .xlsx exports.
+              </p>
+            </a>
+          </div>
+        </section>
+
         <footer className="border-t border-white/10 pt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <span>&copy; 2026 Bethelmind Analytics</span>
           <span>

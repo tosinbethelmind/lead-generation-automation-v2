@@ -10,11 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/esg`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${BASE}/integrations`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
-    // Uncomment each programmatic tool page as you publish it:
-    // { url: `${BASE}/tools/eudr-geojson-validator`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
-    // { url: `${BASE}/tools/eu-cbam-xml-generator`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
-    // { url: `${BASE}/tools/wb-esf-esia-checklist`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
-    // { url: `${BASE}/tools/b2b-email-mx-spf-dmarc-checker`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
-    // { url: `${BASE}/tools/web-to-markdown-for-rag`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/tools/eudr-geojson-validator`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/tools/eu-cbam-xml-generator`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/tools/wb-esf-esia-checklist`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/tools/b2b-email-mx-spf-dmarc-checker`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/tools/web-to-markdown-for-rag`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
   ];
 }

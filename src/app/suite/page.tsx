@@ -222,6 +222,35 @@ export default function SuitePage() {
           </div>
         </section>
 
+        {/* Dedicated Tool Pages (Hub-and-Spoke Silo) */}
+        <section className="rounded-2xl border border-white/10 bg-[#0A0F1D] p-6 space-y-4">
+          <h2 className="text-lg font-bold">Dedicated Tool Specifications &amp; Guides</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a
+              href="/tools/b2b-email-mx-spf-dmarc-checker"
+              className="rounded-xl border border-white/10 bg-[#030712] p-4 hover:border-[#F59E0B]/50 transition space-y-1"
+            >
+              <div className="text-sm font-bold text-[#F59E0B]">
+                5-Layer B2B Email Verifier (MX, SPF, DMARC &amp; No-MX Detection) &rarr;
+              </div>
+              <p className="text-xs text-slate-400">
+                Inspect RFC-5322 syntax, disposable filtering, live DNS MX, SPF/DMARC policy parsing, and no-MX rejection rules.
+              </p>
+            </a>
+            <a
+              href="/tools/web-to-markdown-for-rag"
+              className="rounded-xl border border-white/10 bg-[#030712] p-4 hover:border-[#00F2FE]/50 transition space-y-1"
+            >
+              <div className="text-sm font-bold text-[#00F2FE]">
+                Web-to-Markdown Converter for RAG &amp; AI Agents &rarr;
+              </div>
+              <p className="text-xs text-slate-400">
+                Strip scripts, stylesheets, navigation bars, and cookie banners into clean Markdown with SSRF protection.
+              </p>
+            </a>
+          </div>
+        </section>
+
         {/* Cross-link to ESG */}
         <section className="rounded-2xl border border-sky-500/30 bg-sky-950/20 p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-2xl">
