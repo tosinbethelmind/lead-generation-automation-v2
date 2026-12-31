@@ -20,8 +20,18 @@
 - B2B & AI-Agent Sandbox (Hugging Face): https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite
 - Dedicated ESG Safeguard Pro Sandbox (Hugging Face): https://huggingface.co/spaces/tosinoye/bethelmind-esg-safeguard-pro
 - GitHub Repository: https://github.com/ademolaaa/bethelmind-ai-b2b-esg-suite
-- npm n8n Node: https://www.npmjs.com/package/n8n-nodes-b2b-verifier
+- npm n8n Node (`n8n-nodes-b2b-verifier@1.0.3`): https://www.npmjs.com/package/n8n-nodes-b2b-verifier
 - Glama MCP Connector: https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite
+
+## Free 13-Template Safeguards, Green Energy & Climate Library (361 LibreOffice-Verified Formulas, 0 Errors)
+- GitHub Template Mirror: https://github.com/ademolaaa/bethelmind-ai-b2b-esg-suite/tree/main/templates
+- Live Browser Upload Tester: https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite
+- 8 WB ESF / IFC PS Templates (manual offline Excel/Word): Living ESCP, ESS5 Resettlement, 4-Sheet GRM, Consultation Log, Contractor Checklist, Supplier ESG RFP, ESMP/ESAP, Board Brief
+- 5 Green Energy & Climate Templates (live automated via API): Scope 1-2-3 GHG, Solar+BESS Mini-Grid, EU CBAM Supplier XML, IFRS S2 / Nigeria FRC SRG 1, Green Finance DFI Concept Note
+- Live Template Automation Endpoint:
+  * GET https://esg.bethelmindanalytics.com/v1/template-automate/supported
+  * POST https://esg.bethelmindanalytics.com/v1/template-automate (multipart/form-data field: file, max 5 MB)
+  * Docs: https://esg.bethelmindanalytics.com/docs
 
 ## Pricing & Rate Limits
 - Static Sample Previews: $0 (0 credits used)
@@ -39,6 +49,7 @@
 - EUDR GeoJSON validation checks geometry/schema for EU TRACES NT only (`deforestation_screening_performed: false`). Satellite deforestation screening must be performed separately.
 - EU CBAM XML generates a starter XML snippet (`starter_cbam_snippet`) with normalized 8-digit CN codes and 4-decimal rounding.
 - World Bank ESF / IFC PS ESIA screening is AI-assisted / rule-based preliminary screening only — NOT World Bank, IFC, AfDB, or EU approval or certification. Documents under 1,200 characters return `HOLD_INSUFFICIENT_EVIDENCE` (LOW confidence). Scanned PDFs require OCR first.
+- Solar+BESS Mini-Grid template is pre-feasibility only; IFRS S2 / Nigeria FRC SRG 1 template is an internal readiness tracker only.
 - Privacy: In-memory request processing with zero permanent payload retention. API keys (`bm_` / `bm_contrib_`) are never echoed in validation errors.
 
 ## Contact

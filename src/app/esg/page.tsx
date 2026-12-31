@@ -123,21 +123,149 @@ export default function EsgPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-[#0A0F1D] p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-xl border border-white/10 p-4 bg-[#030712]">
-            <div className="text-xs font-mono text-teal-300">Self-Serve Evaluation</div>
-            <div className="text-2xl font-bold mt-1">$0</div>
-            <p className="text-xs text-slate-400 mt-1">Downloadable sample inputs/outputs + 15 free MCP calls/day per IP.</p>
+        {/* Free 13-Template Safeguards, Green Energy & Climate Library + Live Automation Endpoint */}
+        <section className="rounded-2xl border border-teal-400/25 bg-[#0A0F1D] p-6 space-y-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-1.5 max-w-3xl">
+              <div className="text-xs font-mono uppercase tracking-wider text-teal-300">
+                361 LibreOffice-Verified Formulas &bull; 0 Errors
+              </div>
+              <h2 className="text-xl font-bold text-slate-50">
+                Free 13-Template Safeguards, Green Energy &amp; Climate Library
+              </h2>
+              <p className="text-sm text-slate-300">
+                Download open Excel/Word templates from GitHub or upload filled workbooks into our live template automation sandbox.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <a
+                href="https://github.com/ademolaaa/bethelmind-ai-b2b-esg-suite/tree/main/templates"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 hover:border-teal-400/50 text-slate-100 font-semibold"
+              >
+                GitHub Template Mirror &rarr;
+              </a>
+              <a
+                href="https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded-lg bg-teal-500/15 border border-teal-400/40 hover:bg-teal-500/25 text-teal-200 font-semibold"
+              >
+                Live Browser Upload Tester &rarr;
+              </a>
+            </div>
           </div>
-          <div className="rounded-xl border border-[#F59E0B]/40 p-4 bg-[#F59E0B]/5">
-            <div className="text-xs font-mono text-[#F59E0B]">Pro API Key (bm_)</div>
-            <div className="text-2xl font-bold mt-1">$29/mo</div>
-            <p className="text-xs text-slate-300 mt-1">25,000 credits/mo at 60 RPM via Selar checkout.</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-xl border border-white/10 bg-[#030712] p-4 space-y-2">
+              <div className="text-xs font-mono font-bold text-teal-300">
+                8 WB ESF / IFC PS Templates (Manual Offline Excel/Word)
+              </div>
+              <ul className="text-xs text-slate-300 space-y-1 list-disc pl-4">
+                <li>Living ESCP, ESS5 Resettlement, 4-Sheet GRM, Consultation Log</li>
+                <li>Contractor Checklist, Supplier ESG RFP, ESMP/ESAP, Board Brief</li>
+              </ul>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#030712] p-4 space-y-2">
+              <div className="text-xs font-mono font-bold text-[#F59E0B]">
+                5 Green Energy &amp; Climate Templates (Live Automated via API)
+              </div>
+              <ul className="text-xs text-slate-300 space-y-1 list-disc pl-4">
+                <li>Scope 1-2-3 GHG, Solar+BESS Mini-Grid, EU CBAM Supplier XML</li>
+                <li>IFRS S2 / Nigeria FRC SRG 1, Green Finance DFI Concept Note</li>
+              </ul>
+            </div>
           </div>
-          <div className="rounded-xl border border-white/10 p-4 bg-[#030712]">
-            <div className="text-xs font-mono text-sky-400">Batch Screening Turnaround</div>
-            <div className="text-2xl font-bold mt-1">$250&ndash;$500</div>
-            <p className="text-xs text-slate-400 mt-1">24-hour pre-submission gap report on public/redacted ESIAs or plot batches.</p>
+
+          <div className="rounded-xl border border-white/10 bg-[#030712] p-4 space-y-2">
+            <div className="text-xs font-mono font-bold text-sky-300">
+              Live Template Automation Endpoint (Max 5 MB)
+            </div>
+            <div className="text-xs font-mono text-slate-200 space-y-1 break-all">
+              <div>GET &nbsp;https://esg.bethelmindanalytics.com/v1/template-automate/supported</div>
+              <div>POST https://esg.bethelmindanalytics.com/v1/template-automate (multipart/form-data field: file, max 5 MB)</div>
+            </div>
+            <div className="text-xs text-slate-400">
+              Docs:{" "}
+              <a
+                href="https://esg.bethelmindanalytics.com/docs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-teal-300 hover:underline"
+              >
+                https://esg.bethelmindanalytics.com/docs
+              </a>{" "}
+              &bull; Honest scope: EUDR geometry-only (<code>deforestation_screening_performed: false</code>), ESIA preliminary, CBAM <code>starter_cbam_snippet</code>, Solar+BESS pre-feasibility only, IFRS S2 / FRC internal tracker only.
+            </div>
+          </div>
+        </section>
+
+        {/* Free vs Pro vs Done-For-You Comparison Table */}
+        <section className="rounded-2xl border border-white/10 bg-[#0A0F1D] p-6 space-y-4">
+          <h2 className="text-xl font-bold">Free vs. $29/mo Pro vs. Done-For-You Review</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/10 text-xs uppercase text-slate-400">
+                  <th className="py-2.5 pr-4">Tier</th>
+                  <th className="py-2.5 pr-4">Price</th>
+                  <th className="py-2.5 pr-4">Includes</th>
+                  <th className="py-2.5">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-slate-200">
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-teal-300">Free Self-Serve</td>
+                  <td className="py-3 pr-4 font-bold">$0</td>
+                  <td className="py-3 pr-4 text-xs sm:text-sm text-slate-300">
+                    All 13 Excel/Word templates + HF upload tester + 15 free MCP calls/day per IP
+                  </td>
+                  <td className="py-3">
+                    <a
+                      href="https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-teal-300 hover:underline text-xs font-semibold"
+                    >
+                      Try Free &rarr;
+                    </a>
+                  </td>
+                </tr>
+                <tr className="bg-[#F59E0B]/5">
+                  <td className="py-3 pr-4 font-bold text-[#F59E0B]">Pro API Key (bm_)</td>
+                  <td className="py-3 pr-4 font-bold text-[#F59E0B]">$29/mo</td>
+                  <td className="py-3 pr-4 text-xs sm:text-sm text-slate-200">
+                    25,000 credits/mo at 60 RPM across all 20 ESG paths, template automation &amp; 11 MCP tools
+                  </td>
+                  <td className="py-3">
+                    <a
+                      href="https://selar.com/98i8q790p0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-400 hover:underline text-xs font-bold"
+                    >
+                      Checkout &rarr;
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-sky-300">Done-For-You Review</td>
+                  <td className="py-3 pr-4 font-bold">$250&ndash;$500 fixed</td>
+                  <td className="py-3 pr-4 text-xs sm:text-sm text-slate-300">
+                    24-hour pre-submission gap report on public/redacted ESIAs, EUDR plot batches, or CBAM packs
+                  </td>
+                  <td className="py-3">
+                    <a
+                      href="mailto:tosin@bethelmindanalytics.com?subject=Done-For-You%20ESG%20Review%20Inquiry"
+                      className="text-sky-300 hover:underline text-xs font-semibold"
+                    >
+                      Email Tosin &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 

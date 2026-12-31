@@ -228,6 +228,26 @@ export default function SuitePage() {
                   Muse Automations Round 2 (CBAM, Scope 3, B2B &amp; Security — 0 key leaks) &rarr;
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://www.npmjs.com/package/n8n-nodes-b2b-verifier"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#F59E0B] hover:underline font-medium"
+                >
+                  npm: n8n-nodes-b2b-verifier@1.0.3 (1,400+/wk downloads) &rarr;
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/ademolaaa/bethelmind-ai-b2b-esg-suite/tree/main/templates"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-300 hover:underline font-medium"
+                >
+                  Free 13-Template ESG &amp; Climate Library (361 verified formulas) &rarr;
+                </a>
+              </li>
             </ul>
           </div>
 
